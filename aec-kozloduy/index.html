@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="light"/>
+<title>Анимация 1.3 | АЕЦ „Козлодуй“ — финална авторска версия</title>
+<meta name="author" content="доц. д-р инж. Величко Атанасов"/>
+<meta name="copyright" content="© 2026 доц. д-р инж. Величко Атанасов. Всички права запазени."/>
+<meta name="rights" content="Всички права запазени. Възпроизвеждане, преработка и разпространение само с писмено разрешение на автора."/>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<!-- © 2026 доц. д-р инж. Величко Атанасов. Всички права запазени.
+     Самостоятелен учебен HTML файл. Не се разрешава преработване,
+     разпространяване или публикуване без съгласие на автора.
+     Защитата в браузър има технически ограничения. -->
+<style>
+:root {--ink:#172b3b;--muted:#526c7d;--blue:#245f86;--light:#f4f7fa;--panel:#fff;--line:#d5e0e8;--hot:#b95438;--cold:#98645a;--steam:#1381b4;--feed:#477b9a;--cool:#119d95;--electric:#c88a20}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f8;color:var(--ink);font:15px/1.48 'Segoe UI',Inter,Arial,sans-serif}
+main{max-width:1710px;margin:0 auto;padding:18px 22px 18px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.preline{color:#3f7290;letter-spacing:1.55px;font-weight:800;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(23px,2.1vw,32px);line-height:1.2;margin:4px 0 4px;letter-spacing:-.3px}
+.subtitle{color:var(--muted);font-size:14px;margin:0}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:610px;margin-left:auto}
+.meta span{font-size:12px;color:#40576a;font-weight:650;background:#eaf1f6;border:1px solid #d6e3ec;border-radius:20px;padding:8px 11px}
+.panel{background:white;border:1px solid #d4dfe8;border-radius:12px;box-shadow:0 6px 23px #294a6120;overflow:hidden}
+.board{padding:10px 12px 0;overflow:auto;position:relative;background:linear-gradient(180deg,#fff 0%,#f7fafb 90%)}
+svg.diagram{width:100%;height:auto;min-width:1050px;display:block}
+svg text{font-family:'Segoe UI',Arial,sans-serif}
+.zone-title{font-size:15px;font-weight:800;fill:#375d75;letter-spacing:.35px}
+.zone-sub{font-size:12px;fill:#718596}
+.object-label{font-size:16px;font-weight:800;fill:#20384a;letter-spacing:.1px}
+.object-sub{font-size:13px;font-weight:500;fill:#52697a}
+.object-tiny{font-size:11.5px;fill:#557184}
+.pipe{fill:none;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+.trace{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:11 22;animation:travel 1.55s linear infinite}
+.flow-hot{stroke:#ffe8ce}.flow-cold{stroke:#ffdecb}.flow-steam{stroke:#e6f9ff}.flow-feed{stroke:#c8f0ff}.flow-cool{stroke:#d9fff8}.flow-electric{stroke:#fff4bb}
+@keyframes travel{to{stroke-dashoffset:-66}}
+@keyframes bubble{0%{transform:translateY(12px);opacity:0}30%{opacity:.68}90%{opacity:.45}100%{transform:translateY(-28px);opacity:0}}
+.bubble{animation:bubble 2.8s linear infinite;transform-box:fill-box}
+.bubble:nth-child(2n){animation-duration:3.5s;animation-delay:-.75s}.bubble:nth-child(3n){animation-duration:2.2s;animation-delay:-1.6s}
+@keyframes rotor{to{transform:rotate(360deg)}}.spin{transform-box:fill-box;transform-origin:center;animation:rotor 3s linear infinite}
+/* Both turbine and two-pole electromagnetic field rotate in synchronism. On-screen period intentionally slowed. */
+.turbine-spin,.generator-spin{transform-box:fill-box;transform-origin:center;animation:rotor 2.3s linear infinite;will-change:transform}
+.turbine-spin{filter:drop-shadow(0 0 1px #8bafbd)}
+.generator-spin{filter:drop-shadow(0 0 1px #9caab4)}
+@keyframes roll{to{stroke-dashoffset:-28}}.shaft-stripe{stroke-dasharray:4 10;animation:roll 0.6s linear infinite}
+@keyframes heatpulse{50%{opacity:.3}}.heat-shine{animation:heatpulse 2.4s ease-in-out infinite}
+.paused .trace,.paused .bubble,.paused .spin,.paused .heat-shine,.paused .shaft-stripe,.paused .turbine-spin,.paused .generator-spin{animation-play-state:paused!important}
+.no-flow .trace,.no-flow .bubble{display:none}
+.no-labels .object-label,.no-labels .object-sub,.no-labels .object-tiny,.no-labels .line-label{display:none}
+.device{cursor:pointer;outline:none;transition:opacity .28s,filter .28s}
+.device:hover .keyline,.device:focus-visible .keyline{stroke:#e4a036;stroke-width:3}
+.in-step .device:not(.active){opacity:.55}
+.in-step .device.active{filter:drop-shadow(0 1px 5px #efbb6385)}
+.in-step .pathgroup:not(.active){opacity:.32}
+.in-step .pathgroup.active{opacity:1}
+.device:focus-visible{outline:2px solid #da8c24;outline-offset:3px}
+.footer-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:11px 15px;border-top:1px solid #dee7ee;background:#f8fafc}
+.legend{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap}
+.legend span{font-size:12px;color:#344b5c;font-weight:700;white-space:nowrap}
+.legend i{width:20px;height:7px;display:inline-block;border-radius:5px;margin-right:6px;vertical-align:1px}
+.foot-badge{font-size:12px;color:#5a7180}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:13px 15px;background:#fff;border-top:1px solid #dbe5ed}
+button{background:white;border:1px solid #b7cbd7;color:#23455b;font-size:14px;padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:700;box-shadow:0 2px 3px #183c550a}
+button:hover{background:#edf5fa;border-color:#6298b7}
+button:focus-visible{outline:3px solid #db9b3a;outline-offset:2px}
+button.primary{color:white;background:#235c7d;border-color:#1e4f6c}.primary:hover{background:#32769a}
+button[aria-pressed=false]{background:#f2f4f5;color:#6b7981}
+#status{margin-left:auto;font-size:13px;color:#4b6a7c;font-weight:650}
+.bottom{display:grid;grid-template-columns: minmax(0,1.65fr) minmax(290px,1fr);gap:12px;margin-top:12px}
+.box{background:#fff;border:1px solid #d5e1e9;border-radius:10px;padding:16px 19px}
+h2{font-size:19px;margin:0 0 6px}
+#stageText{margin:0;color:#41596b;min-height:54px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:14px}
+.steps button{font-size:12px;min-height:46px;padding:7px 8px;text-align:left;background:#f8fbfd;line-height:1.2}
+.steps button.active{background:#dceef8;border-color:#4488ac;color:#154564}
+.detail{display:flex;align-items:flex-start;gap:10px;color:#506476;font-size:13px;margin-top:9px}
+.marker{border-left:4px solid #2e7799;padding-left:9px}
+.disclaimer{font-size:12px;color:#667e8d;margin:13px 0 0}
+.author{color:#435d70;font-size:12px;margin:8px 0 0;text-align:center;font-weight:750}
+.copyright-bar{background:#eaf0f4;border:1px solid #cbd8e2;border-radius:7px;padding:10px 14px;margin-top:12px;text-align:center;font-size:12px;color:#344f61;font-weight:700}
+.copyright-note{display:block;font-size:11px;color:#657d8c;font-weight:500;margin-top:3px}
+.board::after{content:"© 2026 Величко Атанасов";position:sticky;left:calc(100% - 220px);bottom:6px;display:block;width:max-content;margin:-28px 8px 8px auto;padding:3px 9px;background:#ffffffda;border:1px solid #cddbe3;border-radius:5px;font-size:11px;color:#506b7d;pointer-events:none;z-index:5}
+svg.diagram{user-select:none;-webkit-user-select:none}
+@media (max-width:1100px){main{padding:10px}.bottom{grid-template-columns:1fr}.steps{grid-template-columns:repeat(4,minmax(0,1fr))}#status{width:100%;margin-left:0}.meta{justify-content:flex-start}}
+@media(max-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.controls button{padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.trace,.bubble,.spin,.heat-shine,.shaft-stripe,.turbine-spin,.generator-spin{animation:none!important}}
+@media print{body{background:#fff} main{max-width:100%;padding:0}.board{overflow:visible}.diagram{min-width:0!important}.controls,.steps{display:none}.panel,.box{box-shadow:none}.bottom{grid-template-columns:1fr 1fr}.meta{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+<div><div class="preline">Глава 1 · Производство на електрическа енергия</div>
+<h1>Анимация 1.3 · Принцип на работа на АЕЦ „Козлодуй“</h1>
+<p class="subtitle">Инженерен технологичен разрез • Реактор ВВЕР-1000 • Два водно-парни контура и независимо охлаждане</p></div>
+<div class="meta"><span>4 циркулационни контура в действителния блок</span><span>≈ 15,7 MPa • първи контур</span><span>Схема: 1 представителен контур</span></div>
+</header>
+<section class="panel" aria-label="Технологична анимация">
+<div id="board" class="board">
+<svg class="diagram" viewBox="0 0 1900 730" role="img" aria-label="Технологичен разрез на реактор ВВЕР-1000, хоризонтален парогенератор, компенсатор на налягането, турбина, генератор, кондензатор, три изолирани водни кръга, въртящи се ротори и стоманорешетъчен стълб 400 kV.">
+<defs>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#e9f0f3"/><stop offset=".2" stop-color="#abb9c5"/><stop offset=".46" stop-color="#f9fcff"/><stop offset=".74" stop-color="#879aa7"/><stop offset="1" stop-color="#d6e1e7"/></linearGradient>
+<linearGradient id="steelV" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f9fcfe"/><stop offset=".17" stop-color="#9baeba"/><stop offset=".45" stop-color="#e6edf2"/><stop offset=".78" stop-color="#7a8e9c"/><stop offset="1" stop-color="#d9e3ea"/></linearGradient>
+<linearGradient id="steelDark" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#678192"/><stop offset=".5" stop-color="#334c5d"/><stop offset="1" stop-color="#98aab6"/></linearGradient>
+<linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efbd7c"/><stop offset=".5" stop-color="#cf6c47"/><stop offset="1" stop-color="#b4513e"/></linearGradient>
+<linearGradient id="sgwater" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8edf8" stop-opacity=".2"/><stop offset=".38" stop-color="#8bcbe6" stop-opacity=".4"/><stop offset="1" stop-color="#3f91bd" stop-opacity=".47"/></linearGradient>
+<linearGradient id="copper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2bd78"/><stop offset=".5" stop-color="#b5672e"/><stop offset="1" stop-color="#e7a060"/></linearGradient>
+<filter id="subtle-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#536e82" flood-opacity=".20"/></filter>
+<marker id="primaryArrow" markerUnits="strokeWidth" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#b9563c"/></marker>
+<marker id="steamArrow" markerUnits="strokeWidth" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#1886b1"/></marker>
+<marker id="electArrow" markerUnits="strokeWidth" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#b78126"/></marker>
+<pattern id="mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="#618493" stroke-width=".9" opacity=".28"/></pattern>
+</defs>
+<!-- Three physical areas, with restrained technical background -->
+<rect x="12" y="24" width="782" height="624" rx="13" fill="#f0f4f7" stroke="#d5e1e9"/>
+<rect x="806" y="24" width="560" height="624" rx="13" fill="#f6f9fb" stroke="#d7e3ea"/>
+<rect x="1377" y="24" width="510" height="624" rx="13" fill="#f1f6f9" stroke="#d5e1e9"/>
+<text x="33" y="53" class="zone-title">РЕАКТОРНО ОТДЕЛЕНИЕ</text><text x="33" y="73" class="zone-sub">Първи контур · ВВЕР-1000 · вода под налягане</text>
+<text x="823" y="53" class="zone-title">ТУРБИННА ЗАЛА</text><text x="823" y="73" class="zone-sub">Втори контур · пара → механична работа → електроенергия</text>
+<text x="1394" y="53" class="zone-title">ЕЛЕКТРИЧЕСКА ЧАСТ</text><text x="1394" y="73" class="zone-sub">Повишаващ трансформатор и ЕЕС</text>
+<!-- concrete bases -->
+<path d="M37 575H773M815 575H1351M1392 575H1870" stroke="#b6c4cd" stroke-width="3"/>
+<path d="M74 576h222v13H74zM454 502h331v13H454zM918 428h435v15H918zM1390 485h481v10h-481z" fill="#b5c5ce" stroke="#889fab"/>
+<!-- PRIMARY HOT FLOW from vessel toward horizontal steam generator -->
+<g class="pathgroup" data-stages="1,2">
+<path d="M266 311H428Q448 311 448 331V361H494" class="pipe" stroke="#b25c44"/>
+<path d="M266 311H428Q448 311 448 331V361H494" class="trace flow-hot"/>
+<text x="282" y="297" class="object-tiny line-label">Горещ топлоносител</text>
+</g>
+<!-- cold return goes through primary circulation pump, leftwards -->
+<g class="pathgroup" data-stages="1,2">
+<path d="M494 458H451V525H264V470" class="pipe" stroke="#ae7968"/>
+<path d="M494 458H451V525H264V470" class="trace flow-cold"/>
+<text x="286" y="549" class="object-tiny line-label">Охладен топлоносител • връщане</text>
+</g>
+<!-- surge line to pressurizer from hot leg -->
+<path d="M397 311V262" fill="none" stroke="#ba7059" stroke-width="8"/>
+<!-- Steam supply / second cycle -->
+<g class="pathgroup" data-stages="3,4">
+<path d="M646 307V212Q646 201 657 201H917Q943 201 943 228V312" class="pipe" stroke="#2685b0"/>
+<path d="M646 307V212Q646 201 657 201H917Q943 201 943 228V312" class="trace flow-steam"/>
+<text x="760" y="190" class="object-tiny line-label">Свежа пара към турбината</text>
+<path d="M946 211h-11" stroke="#5d9bb4" stroke-width="4"/><circle cx="941" cy="212" r="8" fill="#e6f2f7" stroke="#2a7fa2" stroke-width="2"/>
+</g>
+<!-- secondary exhaust steam from turbine to condenser -->
+<g class="pathgroup" data-stages="4,6">
+<path d="M1027 412V510" class="pipe" stroke="#5d95b3"/>
+<path d="M1027 412V510" class="trace flow-steam"/>
+</g>
+<!-- Condensate / feedwater return, long but distinct from cooling -->
+<g class="pathgroup" data-stages="7">
+<path d="M941 597H854Q838 597 838 578V465H790" class="pipe" stroke="#437c9d"/>
+<path d="M941 597H854Q838 597 838 578V465H790" class="trace flow-feed"/>
+
+</g>
+<!-- independent condenser cooling -->
+<g class="pathgroup" data-stages="6">
+<path d="M1321 535H1123" class="pipe" stroke="#13998e"/>
+<path d="M1321 535H1123" class="trace flow-cool"/>
+<path d="M1123 572H1321V604" class="pipe" stroke="#4bb3aa"/>
+<path d="M1123 572H1321V604" class="trace flow-cool"/>
+<text x="1178" y="517" class="object-tiny line-label">Охлаждаща вода</text>
+</g>
+<!-- Scientific, restrained fission detail (schematic nucleus, NOT an animation of whole atoms) -->
+<g class="device" data-stages="0" tabindex="0" role="button" aria-label="Схема на ядрено делене">
+<rect class="keyline" x="32" y="86" width="305" height="93" rx="8" fill="#ffffff" stroke="#c6d6df" stroke-width="1.5"/>
+<text x="46" y="107" font-size="13" font-weight="800" fill="#3b5f74">ДЕЛЕНЕ НА ЯДРОТО НА УРАНА</text>
+<g fill="#a85646" stroke="#d7a39a" stroke-width=".7"><circle cx="110" cy="139" r="10"/><circle cx="99" cy="139" r="8"/><circle cx="105" cy="149" r="8"/><circle cx="116" cy="148" r="7"/><circle cx="114" cy="131" r="7"/></g>
+<g fill="#7596aa" stroke="#b6c8d3" stroke-width=".8"><circle cx="92" cy="147" r="7"/><circle cx="101" cy="130" r="7"/><circle cx="120" cy="141" r="7"/></g>
+<circle cx="63" cy="143" r="4" fill="#487ba4"/><path d="M71 143h22" stroke="#487ba4" stroke-width="2" marker-end="url(#steamArrow)"/>
+<path d="M136 142H174" stroke="#68899c" stroke-width="1.8" marker-end="url(#steamArrow)"/>
+<g fill="#c27355" stroke="#a65e4e"><circle cx="202" cy="132" r="9"/><circle cx="214" cy="137" r="9"/><circle cx="200" cy="145" r="7"/><circle cx="215" cy="151" r="7"/></g>
+<g fill="#7f9baa" stroke="#658599"><circle cx="247" cy="145" r="8"/><circle cx="259" cy="142" r="9"/><circle cx="248" cy="155" r="8"/></g>
+<g fill="#457ca2"><circle cx="278" cy="121" r="3"/><circle cx="286" cy="142" r="3"/><circle cx="290" cy="164" r="3"/></g>
+<g class="heat-shine" stroke="#cf9b51" stroke-width="1.8" fill="none"><path d="M178 130l-6-5M178 149l-6 7M184 126v-11M191 154l5 8"/></g>
+<text x="47" y="169" font-size="10.8" fill="#647e90">неутрон → делене → фрагменти + топлина + неутрони</text>
+</g>
+
+<!-- RPV cross-sectional cutaway realistic as possible -->
+<g class="device" data-stages="0,1" tabindex="0" role="button" aria-label="Реактор ВВЕР-1000">
+<text x="181" y="197" class="object-label" text-anchor="middle">РЕАКТОР ВВЕР-1000</text>
+<text x="181" y="215" class="object-sub" text-anchor="middle">Съд под налягане · разрез</text>
+<path class="keyline" d="M106 260Q106 222 181 222Q256 222 256 260V465Q256 518 181 521Q106 518 106 465Z" fill="url(#steelV)" stroke="#667e8e" stroke-width="3" filter="url(#subtle-shadow)"/>
+<path d="M123 268Q123 244 181 243Q240 243 240 268V458Q240 495 181 497Q123 495 123 458Z" fill="#c6d9e3" stroke="#7a96a7" stroke-width="2"/>
+<path d="M131 268Q131 260 181 260Q232 260 232 268V465H131Z" fill="#a8d0dc" opacity=".5"/>
+<!-- internal supports & guide tubes -->
+<path d="M132 307H232M132 331H232M132 472H232" stroke="#7b98a5" stroke-width="6"/>
+<rect x="139" y="349" width="85" height="118" rx="2" fill="url(#core)" opacity=".86" class="heat-shine"/>
+<rect x="134" y="345" width="96" height="125" rx="5" fill="url(#mesh)" stroke="#bb7e60" stroke-width="2"/>
+<path d="M133 354V464" stroke="#93654d" stroke-width="6"/><path d="M133 357V465" stroke="#ebc19b" stroke-width="1" opacity=".8"/><path d="M143 354V464" stroke="#bb744a" stroke-width="6"/><path d="M143 357V465" stroke="#ebc19b" stroke-width="1" opacity=".8"/><path d="M153 354V464" stroke="#93654d" stroke-width="6"/><path d="M153 357V465" stroke="#ebc19b" stroke-width="1" opacity=".8"/><path d="M163 354V464" stroke="#bb744a" stroke-width="6"/><path d="M163 357V465" stroke="#ebc19b" stroke-width="1" opacity=".8"/><path d="M173 354V464" stroke="#93654d" stroke-width="6"/><path d="M173 357V465" stroke="#ebc19b" stroke-width="1" opacity=".8"/><path d="M183 354V464" stroke="#bb744a" stroke-width="6"/><path d="M183 357V465" stroke="#ebc19b" stroke-width="1" opacity=".8"/><path d="M193 354V464" stroke="#93654d" stroke-width="6"/><path d="M193 357V465" stroke="#ebc19b" stroke-width="1" opacity=".8"/><path d="M203 354V464" stroke="#bb744a" stroke-width="6"/><path d="M203 357V465" stroke="#ebc19b" stroke-width="1" opacity=".8"/><path d="M213 354V464" stroke="#93654d" stroke-width="6"/><path d="M213 357V465" stroke="#ebc19b" stroke-width="1" opacity=".8"/><path d="M223 354V464" stroke="#bb744a" stroke-width="6"/><path d="M223 357V465" stroke="#ebc19b" stroke-width="1" opacity=".8"/>
+<!-- control rod assembly -->
+<g stroke="#6e7c86" stroke-width="5"><path d="M156 214V351M179 210V330M202 214V347"/></g>
+<g fill="#a5b1b8" stroke="#6e8292"><rect x="144" y="198" width="72" height="18" rx="3"/><rect x="176" y="187" width="9" height="25"/></g>
+<path d="M95 278h11v55H95zM255 278h13v55h-13zM95 463h11v22H95z" fill="url(#steelDark)"/>
+<circle cx="93" cy="285" r="2.6" fill="#718292" stroke="#eff6f9" stroke-width=".7"/><circle cx="93" cy="327" r="2.6" fill="#718292" stroke="#eff6f9" stroke-width=".7"/><circle cx="93" cy="374" r="2.6" fill="#718292" stroke="#eff6f9" stroke-width=".7"/><circle cx="93" cy="418" r="2.6" fill="#718292" stroke="#eff6f9" stroke-width=".7"/><circle cx="93" cy="467" r="2.6" fill="#718292" stroke="#eff6f9" stroke-width=".7"/><circle cx="263" cy="285" r="2.6" fill="#718292" stroke="#eff6f9" stroke-width=".7"/><circle cx="263" cy="327" r="2.6" fill="#718292" stroke="#eff6f9" stroke-width=".7"/><circle cx="263" cy="374" r="2.6" fill="#718292" stroke="#eff6f9" stroke-width=".7"/><circle cx="263" cy="418" r="2.6" fill="#718292" stroke="#eff6f9" stroke-width=".7"/><circle cx="263" cy="467" r="2.6" fill="#718292" stroke="#eff6f9" stroke-width=".7"/>
+<path d="M148 371V450M160 371V450M172 371V450M184 371V450M196 371V450M208 371V450" stroke="#ffe0ac" stroke-width="1.8" opacity=".8"/>
+<path d="M124 277h22m-22 8h20m73 17h17" stroke="#6f9cac" stroke-width="3"/>
+<text x="184" y="573" class="object-sub" text-anchor="middle">Горивни касети и управляващи пръти</text>
+</g>
+<!-- pressurizer -->
+<g class="device" data-stages="1" tabindex="0" role="button" aria-label="Компенсатор на налягането">
+<text x="416" y="116" class="object-label" text-anchor="middle">КОМПЕНСАТОР</text><text x="416" y="135" class="object-sub" text-anchor="middle">на налягането</text>
+<rect class="keyline" x="357" y="153" width="70" height="126" rx="31" fill="url(#steelV)" stroke="#748d9c" stroke-width="2.5" filter="url(#subtle-shadow)"/>
+<rect x="369" y="165" width="46" height="101" rx="20" fill="#b5dce7" stroke="#adc0c8" stroke-width="1"/>
+<path d="M369 216Q392 210 415 216V246Q415 266 392 266Q369 266 369 246Z" fill="#559fc1" opacity=".67"/>
+<g stroke="#ba6145" stroke-width="3" fill="none"><path d="M380 239l9 -12 7 12 7 -12 5 12"/></g>
+<path d="M392 154v-11" stroke="#8c9fa7" stroke-width="10"/>
+
+</g>
+<!-- main coolant pump -->
+<g class="device" data-stages="1" tabindex="0" role="button" aria-label="Главна циркулационна помпа">
+<circle class="keyline" cx="352" cy="525" r="29" fill="url(#steel)" stroke="#6b8795" stroke-width="3" filter="url(#subtle-shadow)"/>
+<circle cx="352" cy="525" r="18" fill="#435f71" stroke="#b7cbd4" stroke-width="2"/>
+<g class="spin" fill="#afcbd8"><path d="M352 508q11 6 5 14l-5 3zM370 525q-7 12-15 5l-3-5zM352 543q-12-7-6-15l6-3zM334 525q7-11 15-6l3 6z"/></g>
+<circle cx="352" cy="525" r="4" fill="#d5e3e9"/>
+<text x="351" y="587" class="object-sub" text-anchor="middle">Главна циркулационна помпа</text>
+</g>
+<!-- Horizontal SG with tube bundle where PRIMARY water circulates INSIDE the U-tubes, SECONDARY outside -->
+<g class="device" data-stages="2,3" tabindex="0" role="button" aria-label="Хоризонтален парогенератор">
+<text x="637" y="260" class="object-label" text-anchor="middle">ХОРИЗОНТАЛЕН ПАРОГЕНЕРАТОР</text>
+<text x="637" y="280" class="object-sub" text-anchor="middle">Топлообменник • контурите не се смесват</text>
+<rect class="keyline" x="482" y="316" width="312" height="177" rx="65" fill="url(#steelV)" stroke="#6f8b9b" stroke-width="3" filter="url(#subtle-shadow)"/>
+<rect x="496" y="328" width="283" height="153" rx="54" fill="#e5f1f6" stroke="#91a9b5" stroke-width="1"/>
+<path d="M500 400H775V425Q775 472 725 477H550Q499 475 500 427Z" fill="url(#sgwater)"/>
+<!-- steam collection above waterline -->
+<path d="M517 355H758" stroke="#b7d4e5" stroke-width="2" stroke-dasharray="6 7"/>
+<g fill="#e7f8ff" stroke="#80c1db" stroke-width="1">
+<circle class="bubble" cx="573" cy="378" r="4"/><circle class="bubble" cx="605" cy="390" r="5"/><circle class="bubble" cx="658" cy="368" r="4"/><circle class="bubble" cx="694" cy="385" r="4"/><circle class="bubble" cx="745" cy="378" r="3"/>
+</g>
+<!-- primary-side nested heat exchange tubes -->
+<path d="M510 366 H730 q23 0 23 25 q0 25 -23 25 H510" fill="none" stroke="#ce6d50" stroke-width="4" stroke-linejoin="round"/><path d="M510 379 H722 q22 0 22 22 q0 22 -22 22 H510" fill="none" stroke="#e68c60" stroke-width="4" stroke-linejoin="round"/><path d="M510 392 H715 q20 0 20 19 q0 19 -20 19 H510" fill="none" stroke="#d56b45" stroke-width="4" stroke-linejoin="round"/><path d="M510 405 H708 q18 0 18 16 q0 16 -18 16 H510" fill="none" stroke="#bf6243" stroke-width="4" stroke-linejoin="round"/><path d="M510 418 H700 q17 0 17 13 q0 13 -17 13 H510" fill="none" stroke="#c57b59" stroke-width="4" stroke-linejoin="round"/>
+<path d="M509 353V462" stroke="#9b6e5d" stroke-width="7"/>
+<path d="M510 358h-18m18 98h-18" stroke="#ca6b49" stroke-width="11"/>
+<!-- shell hatch, pressure vessel weld seams -->
+<path d="M546 326Q540 405 546 484M753 326Q762 400 753 484" fill="none" stroke="#758d9c" stroke-width="2" stroke-dasharray="8 5"/>
+<circle cx="489" cy="346" r="2.8" fill="#718493" stroke="#eaf4fb" stroke-width="1"/><circle cx="489" cy="385" r="2.8" fill="#718493" stroke="#eaf4fb" stroke-width="1"/><circle cx="489" cy="432" r="2.8" fill="#718493" stroke="#eaf4fb" stroke-width="1"/><circle cx="489" cy="469" r="2.8" fill="#718493" stroke="#eaf4fb" stroke-width="1"/><circle cx="785" cy="346" r="2.8" fill="#718493" stroke="#eaf4fb" stroke-width="1"/><circle cx="785" cy="385" r="2.8" fill="#718493" stroke="#eaf4fb" stroke-width="1"/><circle cx="785" cy="432" r="2.8" fill="#718493" stroke="#eaf4fb" stroke-width="1"/><circle cx="785" cy="469" r="2.8" fill="#718493" stroke="#eaf4fb" stroke-width="1"/>
+<rect x="634" y="309" width="23" height="19" rx="4" fill="#a5b7c0" stroke="#718a9a"/>
+<rect x="759" y="447" width="33" height="23" rx="5" fill="#9eb2bc" stroke="#728d9d"/>
+<text x="635" y="535" class="object-sub" text-anchor="middle">Първи контур във вътрешните тръби</text>
+<text x="635" y="554" class="object-sub" text-anchor="middle">Втори контур от външната им страна</text>
+</g>
+<!-- Turbine: longitudinal cutaway with two animated rotor-stage transverse windows -->
+<g class="device" data-stages="4,5" tabindex="0" role="button" aria-label="Парна турбина, въртящи се лопатъчни ротори">
+<text x="1026" y="269" class="object-label" text-anchor="middle">ПАРНА ТУРБИНА</text>
+<text x="1026" y="286" class="object-sub" text-anchor="middle">Пара под налягане → ротор</text>
+<!-- cast housing, flanges and insulated cutaway -->
+<path class="keyline" d="M937 317H1049L1110 331V398L1049 413H937Q925 413 925 400V331Q925 317 937 317Z" fill="url(#steel)" stroke="#627b8d" stroke-width="3" filter="url(#subtle-shadow)"/>
+<path d="M952 334H1044L1093 345V391L1044 399H952Z" fill="#263e4d" stroke="#8da6b4" stroke-width="2"/>
+<path d="M938 327V404M1100 336V396" stroke="#b7c8d0" stroke-width="5" opacity=".8"/>
+<path d="M945 330H1054L1094 345" fill="none" stroke="#eef5f8" stroke-width="3" opacity=".9"/>
+<!-- diffuser and fixed guide vanes -->
+<g stroke="#9bb3c0" stroke-width="2.6" opacity=".75">
+ <path d="M959 336l6 18m-6 41l6-18 M1022 335l7 18m-7 41l7-18 M1082 349l8 12m-8 28l8-12"/>
+</g>
+<!-- main shaft passes through both impeller stages and couples to generator -->
+<path d="M945 365H1144" stroke="#60798b" stroke-width="14"/>
+<path d="M945 361H1144" stroke="#d9e6eb" stroke-width="3"/>
+<path d="M945 369H1144" stroke="#3a5568" stroke-width="2" class="shaft-stripe"/>
+<!-- cutaway axial end-view inset: visibly rotating turbine blades -->
+<circle cx="993" cy="365" r="30" fill="#3e5969" stroke="#c5d4db" stroke-width="2.8"/>
+<g class="turbine-spin" data-motion="turbine-rotor-1"><path d="M997.5 363.4 Q1004.7 352.4 1015.5 346.1 Q1016.4 353.3 1009.2 360.5Z" transform="rotate(0.0 993 365)" fill="#78909f" stroke="#314a5a" stroke-width=".85"/>
+<path d="M997.5 363.4 Q1004.7 352.4 1015.5 346.1 Q1016.4 353.3 1009.2 360.5Z" transform="rotate(36.0 993 365)" fill="#c8d8e1" stroke="#314a5a" stroke-width=".85"/>
+<path d="M997.5 363.4 Q1004.7 352.4 1015.5 346.1 Q1016.4 353.3 1009.2 360.5Z" transform="rotate(72.0 993 365)" fill="#78909f" stroke="#314a5a" stroke-width=".85"/>
+<path d="M997.5 363.4 Q1004.7 352.4 1015.5 346.1 Q1016.4 353.3 1009.2 360.5Z" transform="rotate(108.0 993 365)" fill="#c8d8e1" stroke="#314a5a" stroke-width=".85"/>
+<path d="M997.5 363.4 Q1004.7 352.4 1015.5 346.1 Q1016.4 353.3 1009.2 360.5Z" transform="rotate(144.0 993 365)" fill="#78909f" stroke="#314a5a" stroke-width=".85"/>
+<path d="M997.5 363.4 Q1004.7 352.4 1015.5 346.1 Q1016.4 353.3 1009.2 360.5Z" transform="rotate(180.0 993 365)" fill="#c8d8e1" stroke="#314a5a" stroke-width=".85"/>
+<path d="M997.5 363.4 Q1004.7 352.4 1015.5 346.1 Q1016.4 353.3 1009.2 360.5Z" transform="rotate(216.0 993 365)" fill="#78909f" stroke="#314a5a" stroke-width=".85"/>
+<path d="M997.5 363.4 Q1004.7 352.4 1015.5 346.1 Q1016.4 353.3 1009.2 360.5Z" transform="rotate(252.0 993 365)" fill="#c8d8e1" stroke="#314a5a" stroke-width=".85"/>
+<path d="M997.5 363.4 Q1004.7 352.4 1015.5 346.1 Q1016.4 353.3 1009.2 360.5Z" transform="rotate(288.0 993 365)" fill="#78909f" stroke="#314a5a" stroke-width=".85"/>
+<path d="M997.5 363.4 Q1004.7 352.4 1015.5 346.1 Q1016.4 353.3 1009.2 360.5Z" transform="rotate(324.0 993 365)" fill="#c8d8e1" stroke="#314a5a" stroke-width=".85"/>
+ <circle cx="993" cy="365" r="8" fill="url(#steelDark)" stroke="#e9f3f6" stroke-width="1.4"/>
+ <circle cx="993" cy="365" r="3" fill="#dae8ee"/>
+</g>
+<circle cx="1057" cy="365" r="27" fill="#405c6f" stroke="#bbcad5" stroke-width="2.5"/>
+<g class="turbine-spin" data-motion="turbine-rotor-2"><path d="M1061.0 363.6 Q1067.4 353.8 1077.0 348.2 Q1077.8 354.6 1071.4 361.0Z" transform="rotate(0.0 1057 365)" fill="#78909f" stroke="#314a5a" stroke-width=".85"/>
+<path d="M1061.0 363.6 Q1067.4 353.8 1077.0 348.2 Q1077.8 354.6 1071.4 361.0Z" transform="rotate(36.0 1057 365)" fill="#c8d8e1" stroke="#314a5a" stroke-width=".85"/>
+<path d="M1061.0 363.6 Q1067.4 353.8 1077.0 348.2 Q1077.8 354.6 1071.4 361.0Z" transform="rotate(72.0 1057 365)" fill="#78909f" stroke="#314a5a" stroke-width=".85"/>
+<path d="M1061.0 363.6 Q1067.4 353.8 1077.0 348.2 Q1077.8 354.6 1071.4 361.0Z" transform="rotate(108.0 1057 365)" fill="#c8d8e1" stroke="#314a5a" stroke-width=".85"/>
+<path d="M1061.0 363.6 Q1067.4 353.8 1077.0 348.2 Q1077.8 354.6 1071.4 361.0Z" transform="rotate(144.0 1057 365)" fill="#78909f" stroke="#314a5a" stroke-width=".85"/>
+<path d="M1061.0 363.6 Q1067.4 353.8 1077.0 348.2 Q1077.8 354.6 1071.4 361.0Z" transform="rotate(180.0 1057 365)" fill="#c8d8e1" stroke="#314a5a" stroke-width=".85"/>
+<path d="M1061.0 363.6 Q1067.4 353.8 1077.0 348.2 Q1077.8 354.6 1071.4 361.0Z" transform="rotate(216.0 1057 365)" fill="#78909f" stroke="#314a5a" stroke-width=".85"/>
+<path d="M1061.0 363.6 Q1067.4 353.8 1077.0 348.2 Q1077.8 354.6 1071.4 361.0Z" transform="rotate(252.0 1057 365)" fill="#c8d8e1" stroke="#314a5a" stroke-width=".85"/>
+<path d="M1061.0 363.6 Q1067.4 353.8 1077.0 348.2 Q1077.8 354.6 1071.4 361.0Z" transform="rotate(288.0 1057 365)" fill="#78909f" stroke="#314a5a" stroke-width=".85"/>
+<path d="M1061.0 363.6 Q1067.4 353.8 1077.0 348.2 Q1077.8 354.6 1071.4 361.0Z" transform="rotate(324.0 1057 365)" fill="#c8d8e1" stroke="#314a5a" stroke-width=".85"/>
+ <circle cx="1057" cy="365" r="7" fill="url(#steelDark)" stroke="#e9f3f6" stroke-width="1.4"/>
+ <circle cx="1057" cy="365" r="3" fill="#dae8ee"/>
+</g>
+<!-- transparent viewing window is a teaching section, not a real inspection port -->
+<path d="M957 319V412M1048 318V413" stroke="#6d8392" stroke-width="3" opacity=".65"/>
+<path d="M960 414l-8 12H1078l-12-12" fill="#849ba9" stroke="#657c8a"/>
+<path d="M1108 365H1142" stroke="#6c8496" stroke-width="13"/>
+<path d="M1108 365H1142" stroke="#d6e4ea" stroke-width="3" class="shaft-stripe"/>
+<text x="1026" y="455" class="object-tiny" text-anchor="middle">Лопатъчни стъпала · общ вал</text>
+</g>
+<!-- Generator: two-pole synchronous turbo-alternator with rotating excited rotor -->
+<g class="device" data-stages="4,5" tabindex="0" role="button" aria-label="Синхронен турбогенератор, въртящ се електромагнитен ротор">
+<text x="1241" y="270" class="object-label" text-anchor="middle">ГЕНЕРАТОР</text>
+<text x="1241" y="286" class="object-sub" text-anchor="middle">Синхронен • 50 Hz</text>
+<rect class="keyline" x="1135" y="321" width="210" height="95" rx="22" fill="url(#steelV)" stroke="#637f90" stroke-width="3" filter="url(#subtle-shadow)"/>
+<rect x="1150" y="333" width="180" height="70" rx="13" fill="#785b49" stroke="#869ead" stroke-width="1.9"/>
+<!-- stationary stator lamination slots and copper end windings -->
+<g stroke-width="5" stroke-linecap="round">
+ <path d="M1160 339V397 M1171 339V397 M1182 339V397 M1193 339V397 M1204 339V397 M1215 339V397 M1226 339V397 M1237 339V397 M1248 339V397 M1259 339V397 M1270 339V397 M1281 339V397 M1292 339V397 M1303 339V397 M1314 339V397" stroke="#c48a50"/>
+ <path d="M1160 345V391 M1182 345V391 M1204 345V391 M1226 345V391 M1248 345V391 M1270 345V391 M1292 345V391 M1314 345V391" stroke="#e8b87b" stroke-width="2"/>
+</g>
+<!-- continuous shaft entering rotor from turbine -->
+<path d="M1130 368H1325" stroke="#4e6a7e" stroke-width="11"/>
+<path d="M1130 364H1325" stroke="#d6e6ed" stroke-width="3"/>
+<path d="M1130 373H1325" stroke="#203b50" stroke-width="2" class="shaft-stripe"/>
+<!-- transverse cutaway: stationary stator yoke and coils -->
+<circle cx="1241" cy="368" r="38" fill="#405c70" stroke="#dfecf1" stroke-width="2.5"/>
+<circle cx="1241" cy="368" r="33" fill="#d69c63" stroke="#ad703f" stroke-width="2"/>
+<circle cx="1241" cy="368" r="29" fill="#293f50" stroke="#b1c3cd" stroke-width="1.5"/>
+<!-- rotor pole faces and their excitation winding rotate together -->
+<g class="generator-spin" data-motion="generator-excited-rotor">
+ <path d="M1241 341A27 27 0 0 1 1241 395L1241 368Z" fill="#b9654d" stroke="#ecbeab" stroke-width="1"/>
+ <path d="M1241 395A27 27 0 0 1 1241 341L1241 368Z" fill="#3b7698" stroke="#a7d2e7" stroke-width="1"/>
+ <path d="M1232 349Q1241 354 1250 349M1232 387Q1241 382 1250 387" fill="none" stroke="#e8ae64" stroke-width="3" stroke-linecap="round"/>
+ <path d="M1241 344V392" stroke="#d9e3eb" stroke-width="3"/>
+ <text x="1252" y="373" font-family="Segoe UI,Arial" font-size="12.5" fill="#fff4e9" font-weight="800" text-anchor="middle">N</text>
+ <text x="1230" y="373" font-family="Segoe UI,Arial" font-size="12.5" fill="#effbff" font-weight="800" text-anchor="middle">S</text>
+ <circle cx="1241" cy="368" r="7" fill="url(#steelDark)" stroke="#daeaf1" stroke-width="1.4"/>
+</g>
+<g fill="none" stroke="#637e8d" stroke-width="2"><path d="M1144 331V404 M1333 331V404"/></g>
+<path d="M1192 416l-7 10h113l-8-10" fill="#8da4b1" stroke="#637f90"/>
+<text x="1241" y="454" class="object-tiny" text-anchor="middle">Електромагнитен ротор</text>
+</g>
+<!-- Electrical output: simplified one-line link to 400 kV switchyard -->
+<g class="pathgroup" data-stages="5">
+ <path d="M1345 367H1415" stroke="#ba842c" class="pipe"/>
+ <path d="M1345 367H1415" stroke="#fff0ad" class="trace flow-electric"/>
+ <path d="M1513 367H1609" stroke="#ba842c" class="pipe"/>
+ <path d="M1513 367H1609" class="trace flow-electric"/>
+ <path d="M1609 367H1632" stroke="#a67d39" stroke-width="3" fill="none"/>
+ <circle cx="1609" cy="367" r="5" fill="#e4f2f5" stroke="#7a8995" stroke-width="1.8"/>
+</g>
+<g class="device" data-stages="5" tabindex="0" role="button" aria-label="Повишаващ трансформатор">
+<text x="1461" y="273" class="object-label" text-anchor="middle">ПОВИШАВАЩ</text><text x="1461" y="293" class="object-sub" text-anchor="middle">трансформатор</text>
+<rect class="keyline" x="1414" y="318" width="102" height="96" rx="9" fill="url(#steel)" stroke="#708b9b" stroke-width="2.5" filter="url(#subtle-shadow)"/>
+<g fill="url(#copper)" stroke="#a66837" stroke-width="2"><rect x="1427" y="333" width="15" height="64" rx="7"/><rect x="1454" y="333" width="15" height="64" rx="7"/><rect x="1481" y="333" width="15" height="64" rx="7"/></g>
+<g stroke="#657d8a" stroke-width="3"><path d="M1435 314v-19M1462 314v-19M1489 314v-19"/></g>
+<g fill="#e6edf1" stroke="#7c919b" stroke-width="2"><rect x="1429" y="295" width="12" height="23" rx="3"/><rect x="1456" y="295" width="12" height="23" rx="3"/><rect x="1483" y="295" width="12" height="23" rx="3"/></g>
+
+</g>
+<!-- 400 kV steel lattice tower, double circuit, six hanging insulator strings -->
+<g class="device transmission-tower" data-stages="5" tabindex="0" role="button" aria-label="Стоманорешетъчен двуверижен стълб 400 kV с изолаторни вериги и шест фазови проводника">
+<text x="1740" y="215" class="object-label" text-anchor="middle">ЕЛЕКТРОПРЕНОСНА МРЕЖА</text>
+<text x="1740" y="233" class="object-sub" text-anchor="middle">400 kV · стоманорешетъчен стълб</text>
+<path d="M1592 576H1867" stroke="#aebbc4" stroke-width="3"/>
+<g fill="#b1bbc5" stroke="#8495a1" stroke-width="1.5"><rect x="1692" y="568" width="32" height="13" rx="2"/><rect x="1757" y="568" width="32" height="13" rx="2"/></g>
+<g fill="none" stroke="#516b7c" stroke-linejoin="round" stroke-linecap="round">
+<path class="keyline" d="M1734 275L1700 571M1747 275L1782 571" stroke-width="5"/>
+<path d="M1738 280L1738 568 M1728 346L1753 346 M1721 416L1760 416 M1711 498L1770 498 M1698 570H1784" stroke-width="3"/>
+<path d="M1734 298L1745 328L1728 349L1752 382L1720 417L1761 457L1710 499L1780 537L1699 569" stroke-width="2.4" stroke="#698395"/>
+<path d="M1747 298L1735 328L1753 349L1725 382L1760 417L1718 457L1770 499L1701 537L1782 569" stroke-width="2.4" stroke="#698395"/>
+<path d="M1732.1 300 H1747.9" stroke-width="2" stroke="#7d96a6"/>
+<path d="M1729.0 327 H1751.0" stroke-width="2" stroke="#7d96a6"/>
+<path d="M1726.0 353 H1754.0" stroke-width="2" stroke="#7d96a6"/>
+<path d="M1722.9 380 H1757.1" stroke-width="2" stroke="#7d96a6"/>
+<path d="M1719.7 408 H1760.3" stroke-width="2" stroke="#7d96a6"/>
+<path d="M1716.4 437 H1763.6" stroke-width="2" stroke="#7d96a6"/>
+<path d="M1713.1 466 H1766.9" stroke-width="2" stroke="#7d96a6"/>
+<path d="M1709.5 497 H1770.5" stroke-width="2" stroke="#7d96a6"/>
+<path d="M1705.8 529 H1774.2" stroke-width="2" stroke="#7d96a6"/>
+<path d="M1702.5 558 H1777.5" stroke-width="2" stroke="#7d96a6"/>
+</g>
+<g stroke="#556f7f" fill="none"><path d="M1740 277V266l-13 18h26z" stroke-width="2.4"/><path d="M1740 269V258" stroke-width="2"/></g>
+<g fill="none" stroke="#5c7585" stroke-linecap="round" stroke-linejoin="round"><path d="M1728 292H1670" stroke-width="4.3"/><path d="M1724 312L1670 292" stroke-width="3"/><path d="M1724 292L1712 309L1697 292L1681 303L1670 292" stroke-width="1.8"/></g>
+<circle cx="1670" cy="292" r="3" fill="#577184"/>
+<g fill="none" stroke="#5c7585" stroke-linecap="round" stroke-linejoin="round"><path d="M1752 292H1810" stroke-width="4.3"/><path d="M1756 312L1810 292" stroke-width="3"/><path d="M1756 292L1768 309L1783 292L1799 303L1810 292" stroke-width="1.8"/></g>
+<circle cx="1810" cy="292" r="3" fill="#577184"/>
+<g fill="none" stroke="#5c7585" stroke-linecap="round" stroke-linejoin="round"><path d="M1728 351H1643" stroke-width="4.3"/><path d="M1724 371L1643 351" stroke-width="3"/><path d="M1724 351L1712 368L1697 351L1681 362L1643 351" stroke-width="1.8"/></g>
+<circle cx="1643" cy="351" r="3" fill="#577184"/>
+<g fill="none" stroke="#5c7585" stroke-linecap="round" stroke-linejoin="round"><path d="M1752 351H1837" stroke-width="4.3"/><path d="M1756 371L1837 351" stroke-width="3"/><path d="M1756 351L1768 368L1783 351L1799 362L1837 351" stroke-width="1.8"/></g>
+<circle cx="1837" cy="351" r="3" fill="#577184"/>
+<g fill="none" stroke="#5c7585" stroke-linecap="round" stroke-linejoin="round"><path d="M1728 413H1619" stroke-width="4.3"/><path d="M1724 433L1619 413" stroke-width="3"/><path d="M1724 413L1712 430L1697 413L1681 424L1619 413" stroke-width="1.8"/></g>
+<circle cx="1619" cy="413" r="3" fill="#577184"/>
+<g fill="none" stroke="#5c7585" stroke-linecap="round" stroke-linejoin="round"><path d="M1752 413H1861" stroke-width="4.3"/><path d="M1756 433L1861 413" stroke-width="3"/><path d="M1756 413L1768 430L1783 413L1799 424L1861 413" stroke-width="1.8"/></g>
+<circle cx="1861" cy="413" r="3" fill="#577184"/>
+<g fill="none" stroke="#627e92" stroke-width="2.25" stroke-linecap="round"><path d="M1542 328 Q1606 338 1670 326"/><path d="M1542 332 Q1606 342 1670 330" stroke-width="1.3"/></g>
+<g fill="none" stroke="#627e92" stroke-width="2.25" stroke-linecap="round"><path d="M1810 326 Q1842 338 1875 328"/><path d="M1810 330 Q1842 342 1875 332" stroke-width="1.3"/></g>
+<g fill="none" stroke="#627e92" stroke-width="2.25" stroke-linecap="round"><path d="M1542 391 Q1592 401 1643 389"/><path d="M1542 395 Q1592 405 1643 393" stroke-width="1.3"/></g>
+<g fill="none" stroke="#627e92" stroke-width="2.25" stroke-linecap="round"><path d="M1837 389 Q1856 401 1875 391"/><path d="M1837 393 Q1856 405 1875 395" stroke-width="1.3"/></g>
+<g fill="none" stroke="#627e92" stroke-width="2.25" stroke-linecap="round"><path d="M1542 453 Q1580 463 1619 451"/><path d="M1542 457 Q1580 467 1619 455" stroke-width="1.3"/></g>
+<g fill="none" stroke="#627e92" stroke-width="2.25" stroke-linecap="round"><path d="M1861 451 Q1868 463 1875 453"/><path d="M1861 455 Q1868 467 1875 457" stroke-width="1.3"/></g>
+<g class="hv-insulator" stroke="#71889a" stroke-width="1.1"><path d="M1670 292v32" stroke-width="1.7"/>
+<ellipse cx="1670" cy="298.0" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1670" cy="301.6" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1670" cy="305.2" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1670" cy="308.8" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1670" cy="312.4" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1670" cy="316.0" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1670" cy="319.6" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<circle cx="1670" cy="324" r="2.6" fill="#667f8f"/></g>
+<g class="hv-insulator" stroke="#71889a" stroke-width="1.1"><path d="M1810 292v32" stroke-width="1.7"/>
+<ellipse cx="1810" cy="298.0" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1810" cy="301.6" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1810" cy="305.2" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1810" cy="308.8" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1810" cy="312.4" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1810" cy="316.0" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1810" cy="319.6" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<circle cx="1810" cy="324" r="2.6" fill="#667f8f"/></g>
+<g class="hv-insulator" stroke="#71889a" stroke-width="1.1"><path d="M1643 351v32" stroke-width="1.7"/>
+<ellipse cx="1643" cy="357.0" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1643" cy="360.6" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1643" cy="364.2" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1643" cy="367.8" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1643" cy="371.4" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1643" cy="375.0" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1643" cy="378.6" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<circle cx="1643" cy="383" r="2.6" fill="#667f8f"/></g>
+<g class="hv-insulator" stroke="#71889a" stroke-width="1.1"><path d="M1837 351v32" stroke-width="1.7"/>
+<ellipse cx="1837" cy="357.0" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1837" cy="360.6" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1837" cy="364.2" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1837" cy="367.8" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1837" cy="371.4" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1837" cy="375.0" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1837" cy="378.6" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<circle cx="1837" cy="383" r="2.6" fill="#667f8f"/></g>
+<g class="hv-insulator" stroke="#71889a" stroke-width="1.1"><path d="M1619 413v32" stroke-width="1.7"/>
+<ellipse cx="1619" cy="419.0" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1619" cy="422.6" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1619" cy="426.2" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1619" cy="429.8" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1619" cy="433.4" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1619" cy="437.0" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1619" cy="440.6" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<circle cx="1619" cy="445" r="2.6" fill="#667f8f"/></g>
+<g class="hv-insulator" stroke="#71889a" stroke-width="1.1"><path d="M1861 413v32" stroke-width="1.7"/>
+<ellipse cx="1861" cy="419.0" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1861" cy="422.6" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1861" cy="426.2" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1861" cy="429.8" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1861" cy="433.4" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<ellipse cx="1861" cy="437.0" rx="7.6" ry="2.65" fill="#b5dce3"/>
+<ellipse cx="1861" cy="440.6" rx="7.6" ry="2.65" fill="#7eafb8"/>
+<circle cx="1861" cy="445" r="2.6" fill="#667f8f"/></g>
+<text x="1740" y="616" class="object-sub" text-anchor="middle">Двуверижен · шест изолаторни вериги</text>
+<text x="1740" y="634" class="object-tiny" text-anchor="middle">Фазови проводници · траверси · мълниезащитно въже</text>
+</g>
+
+<!-- condenser realistic heat exchanger shell -->
+<g class="device" data-stages="6,7" tabindex="0" role="button" aria-label="Кондензатор">
+<text x="1038" y="484" class="object-label" text-anchor="middle">КОНДЕНЗАТОР</text>
+<text x="1038" y="501" class="object-sub" text-anchor="middle">Пара → кондензат</text>
+<rect class="keyline" x="926" y="509" width="226" height="109" rx="30" fill="url(#steelV)" stroke="#79919f" stroke-width="2.7" filter="url(#subtle-shadow)"/>
+<rect x="942" y="526" width="194" height="75" rx="16" fill="#d3eaf3" stroke="#a2c2d3"/>
+<g stroke="#24998e" stroke-width="5"><path d="M956 536H1125M956 548H1125M956 560H1125M956 572H1125"/></g>
+<path d="M951 584h174" stroke="#5b9ebf" stroke-width="8" opacity=".5"/>
+<path d="M979 584l-6 12a6 6 0 0 0 12 0zM1028 584l-6 12a6 6 0 0 0 12 0zM1077 584l-6 12a6 6 0 0 0 12 0z" fill="#7bc1db"/>
+<rect x="988" y="618" width="99" height="13" rx="3" fill="#98aeb8"/>
+</g>
+<!-- secondary-feed pump -->
+<g class="device" data-stages="7" tabindex="0" role="button" aria-label="Питателна помпа">
+<circle class="keyline" cx="867" cy="597" r="26" fill="url(#steel)" stroke="#7895a5" stroke-width="3"/>
+<circle cx="867" cy="597" r="16" fill="#58829a" stroke="#accfdd"/>
+<g class="spin" fill="#c3e3ed"><path d="M867 584q9 6 5 10l-5 3zM880 597q-5 9-10 5l-3-5zM867 611q-10-6-5-10l5-4zM854 597q5-9 10-5l3 5z"/></g>
+<text x="865" y="638" class="object-tiny" text-anchor="middle">Питателна помпа</text>
+</g>
+<!-- cooling water from Danube with pump, no cooling tower -->
+<g class="device" data-stages="6" tabindex="0" role="button" aria-label="Независим охлаждащ воден кръг от Дунав">
+<text x="1300" y="481" class="object-label" text-anchor="middle">ОХЛАЖДАЩА ВОДА</text>
+<text x="1299" y="499" class="object-sub" text-anchor="middle">от река Дунав</text>
+<path class="keyline" d="M1244 605H1352V628H1244Z" fill="#b6e0e6" stroke="#68a9b1" stroke-width="2"/>
+<g fill="none" stroke="#2da9ad" stroke-width="3"><path d="M1248 613q12-8 24 0t24 0t24 0t24 0M1248 622q12-8 24 0t24 0t24 0t24 0"/></g>
+<circle cx="1291" cy="540" r="20" fill="url(#steel)" stroke="#5f9ba6" stroke-width="2.5"/>
+<g class="spin" stroke="#4f99a4" stroke-width="4" fill="none"><path d="M1291 525v12l11 3M1304 543h-13l-6 9M1281 548l10-9l-12-8"/></g>
+<path d="M1291 560v39" stroke="#33a8a2" stroke-width="8"/>
+<text x="1295" y="651" class="object-tiny" text-anchor="middle">Отделна система</text>
+</g>
+<!-- source key directly inside svg at bottom -->
+<rect x="25" y="673" width="1850" height="44" rx="6" fill="#eaf0f5" stroke="#d0dde5"/>
+<text x="44" y="700" font-size="13" fill="#40596a" font-weight="650">Енергиен път:</text>
+<text x="172" y="700" font-size="13" fill="#43576a">делене на ядрата → топлина в активната зона → пара във II контур → турбина → генератор → трансформатор → пренос</text>
+</svg>
+</div>
+<div class="footer-strip"><div class="legend">
+<span><i style="background:#b45d43"></i>I · първи контур</span>
+<span><i style="background:#2685b0"></i>II · пара</span>
+<span><i style="background:#437c9d"></i>II · питателна вода</span>
+<span><i style="background:#119d95"></i>Охлаждащ кръг</span>
+<span><i style="background:#c88a20"></i>Електрическа енергия</span>
+</div><div class="foot-badge">Учебен разрез · роторните сечения са условни · скоростта е забавена</div></div>
+<div class="controls"><button id="play" class="primary" type="button">▶ Пусни анимацията</button><button id="pause" type="button">⏸ Пауза</button><button id="step" type="button">→ Следваща стъпка</button><button id="reset" type="button">↺ Цялата схема</button><button id="flow" type="button" aria-pressed="true">Потоци: Вкл.</button><button id="labels" type="button" aria-pressed="true">Надписи: Вкл.</button><span id="status" role="status">Пълна схема · готова за разглеждане</span></div>
+</section>
+<div class="bottom">
+<section class="box"><h2 id="stageTitle">Технологична последователност</h2><p id="stageText">В активната зона на реактора топлината се отделя при контролирано ядрено делене. Водата от първия контур пренася топлината в хоризонталния парогенератор. Парата на втория контур върти турбината и генератора. След кондензация водата се връща в парогенератора, а независим охлаждащ кръг отвежда топлината от кондензатора.</p><div id="steps" class="steps"></div></section>
+<aside class="box"><h2>За правилно тълкуване</h2>
+<div class="detail"><div class="marker"><b>Реактор ВВЕР-1000:</b> в действителната схема има четири циркулационни контура с четири хоризонтални парогенератора и четири главни циркулационни помпи. Тук е показан един представителен контур.</div></div>
+<div class="detail"><div class="marker"><b>Три несмесващи се водни системи:</b> първичният топлоносител, вторичният водно-парен цикъл и охлаждащата вода за кондензатора.</div></div>
+<div class="detail"><div class="marker"><b>Турбина и генератор:</b> въртящите се детайли са представени чрез схематични напречни сечения. В турбогенератора магнитното поле се създава от възбуждане, не от постоянни магнити; анимацията е визуално забавена.</div></div>
+<div class="detail"><div class="marker"><b>Пренос на енергия:</b> генератор → повишаващ трансформатор → открита разпределителна уредба → електропровод 400 kV. Електрическата връзка е представена еднолинейно; стълбът е пример за двуверижно стоманорешетъчно изпълнение.</div></div>
+<div class="detail"><div class="marker"><b>Учебно представяне:</b> размерите и трасетата са условни; показаното не е проектна, експлоатационна или оперативна схема.</div></div>
+</aside>
+</div>
+<p class="disclaimer">Технически източници: <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/te_1361_web.pdf" target="_blank" rel="noopener noreferrer">МААЕ, IAEA-TECDOC-1361</a>; <a href="https://kznpp.org/en/about-us/technology" target="_blank" rel="noopener noreferrer">АЕЦ „Козлодуй“ — Технология</a>. Схемата е учебна; показаното не е моментен режим на енергоблока.</p>
+<div class="copyright-bar">© 2026 доц. д-р инж. Величко Атанасов · Всички права запазени.
+<span class="copyright-note">Авторски учебен материал. Копиране, промяна и разпространение само с изрично разрешение на автора.</span></div>
+</main>
+<script>
+(()=>{'use strict';
+// Browser-side deterrents only; cannot prevent saving or inspecting page source.
+document.addEventListener('contextmenu',e=>{if(e.target.closest('#board')) e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.closest('#board')) e.preventDefault()});
+
+const descriptions=[
+['Ядрено делене','В активната зона на реактора се осъществява контролирано делене на ядра на урана. Отделя се топлина, която се предава на водата, циркулираща около горивните касети.','Реактор · горивни касети'],
+['Първи контур и налягане','Водата под високо налягане пренася топлината от реактора към парогенератора. Компенсаторът на налягането подпомага поддържането на зададения режим, а главната циркулационна помпа осигурява движение на топлоносителя.','Реактор → първи контур → помпа'],
+['Хоризонтален парогенератор','Първичният топлоносител преминава през топлообменните тръби на хоризонталния парогенератор. Топлината преминава през стените на тръбите към водата от втория контур. Двете среди не се смесват.','Топлообмен без смесване'],
+['Образуване на пара','Отделената във втория контур пара преминава към парната турбина. За учебна яснота линиите на свежата пара са показани обобщено.','Втори контур · водно-парен цикъл'],
+['Парна турбина','Свежата пара постъпва под налягане, разширява се в лопатъчния апарат и завърта турбинния вал. В прозорците са показани схематични напречни сечения на въртящи се роторни стъпала.','Пара → въртящ се вал'],
+['Генератор и пренос','Турбинният вал задвижва двуполюсния синхронен турбогенератор. Роторът с електромагнитно възбуждане се върти, а в неподвижните статорни намотки се индуцира напрежение. При 50 Hz номиналната синхронна скорост е 3000 об/мин. Чрез повишаващ трансформатор енергията се подава към преносната мрежа 400 kV.','Въртящ се електромагнитен ротор → 400 kV'],
+['Кондензатор и охлаждане','Отработилата пара се кондензира чрез топлообмен с независим кръг охлаждаща вода от река Дунав. Охлаждащата вода не се смесва с водата от втория контур.','Топлоотвеждане · трети кръг'],
+['Питателна вода и затваряне на цикъла','Кондензатът, обработен в необходимите системи, се подава към парогенератора чрез помпи. В реалната централа има допълнителни подгреватели, деаератор, арматура и защити, които тук са обобщени.','Затворен водно-парен цикъл']
+];
+let current=-1,timer=null,flowing=true,playing=false;
+const $=id=>document.getElementById(id); const board=$('board'), steps=$('steps');
+descriptions.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+s[0];b.onclick=()=>{manualStep(i)};steps.appendChild(b)});
+function select(i){current=i;board.classList.toggle('in-step',i>=0);document.querySelectorAll('.device,.pathgroup').forEach(el=>{el.classList.toggle('active',i>=0 && (el.getAttribute('data-stages')||'').split(',').map(Number).includes(i));});$('stageTitle').textContent=i<0?'Технологична последователност':(i+1)+'. '+descriptions[i][0];$('stageText').textContent=i<0?'В активната зона на реактора топлината се отделя при контролирано ядрено делене. Водата от първия контур пренася топлината в хоризонталния парогенератор. Парата на втория контур върти турбината и генератора. След кондензация водата се връща в парогенератора, а независим охлаждащ кръг отвежда топлината от кондензатора.':descriptions[i][1];$('status').textContent=i<0?'Пълна схема · готова за разглеждане':`Стъпка ${i+1} от 8 · ${descriptions[i][2]}`;steps.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('active',j===i));}
+function stopSequence(){if(timer!==null){clearInterval(timer);timer=null}playing=false;$('play').textContent='▶ Продължи'}
+function manualStep(i){stopSequence();board.classList.remove('paused');select(i)}
+function pause(){stopSequence();board.classList.add('paused')}
+function play(){if(playing)return;playing=true;board.classList.remove('paused');$('play').textContent='▶ Възпроизвеждане…';if(current<0||current===descriptions.length-1)select(0);timer=setInterval(()=>{let n=current+1;if(n>=descriptions.length){n=0}select(n)},5000)}
+$('play').onclick=play;$('pause').onclick=pause;$('step').onclick=()=>manualStep((current+1)%descriptions.length);$('reset').onclick=()=>{pause();select(-1);board.classList.remove('paused')};
+$('flow').onclick=()=>{flowing=!flowing;board.classList.toggle('no-flow',!flowing);$('flow').setAttribute('aria-pressed',String(flowing));$('flow').textContent='Потоци: '+(flowing?'Вкл.':'Изкл.')};
+let labels=true;$('labels').onclick=()=>{labels=!labels;board.classList.toggle('no-labels',!labels);$('labels').setAttribute('aria-pressed',String(labels));$('labels').textContent='Надписи: '+(labels?'Вкл.':'Изкл.')};
+document.querySelectorAll('.device').forEach(g=>{const activate=()=>{const n=parseInt((g.getAttribute('data-stages')||'0').split(',')[0],10);if(!Number.isNaN(n)){manualStep(n)}};g.addEventListener('click',activate);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}})});
+select(-1);
+})();
+</script>
+</body></html>

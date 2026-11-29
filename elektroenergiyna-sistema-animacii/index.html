@@ -1,1 +1,103 @@
-<h1>Електроенергийна система – анимации</h1>
+
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Производство, пренос и разпределение на електрическата енергия</title>
+<style>
+:root{color-scheme:dark;--navy:#0a1a33;--blue:#2786ff;--cyan:#23d5f1;--amber:#ffa225;--teal:#10d5c1;--green:#57e47c;--fg:#e9f4ff;--muted:#a9bdd4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 10%,#153354,#080f22 72%);font-family:'Segoe UI',Arial,sans-serif;color:var(--fg)}.shell{max-width:1450px;margin:auto;padding:20px 20px 35px}h1{font-size:clamp(21px,2.4vw,36px);margin:0 0 7px;text-align:center}header p{text-align:center;color:#b1c9df;margin:0 0 14px;font-size:clamp(13px,1.3vw,16px)}.stage{background:linear-gradient(145deg,#10213b,#0c192e);border:1px solid #335170;border-radius:20px;box-shadow:0 16px 55px #0006;overflow:hidden;padding:15px}.diagram{width:100%;height:auto;display:block}.wire{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}.blue{stroke:#288aff}.teal{stroke:#1adac5}.green{stroke:#55e275}.flow{stroke-dasharray:3 26;stroke-width:7;stroke-linecap:round;animation:travel 1.15s linear infinite;opacity:.95}.flow.blue{stroke:#d9ecff}.flow.teal{stroke:#c9fff9}.flow.green{stroke:#d9ffe0}@keyframes travel{to{stroke-dashoffset:-29}}.halt .flow{animation-play-state:paused;opacity:.2}.inactive{opacity:.17}.device{filter:drop-shadow(0 0 10px #0df2)}.highlight{filter:drop-shadow(0 0 11px #ffd67b)}.label{fill:#eaf4ff;font-size:19px;font-weight:650;text-anchor:middle}.small{fill:#b8d2ea;font-size:16px;text-anchor:middle}.vbig{font-size:24px;font-weight:800;text-anchor:middle}.generator-wave{fill:none;stroke:#003854;stroke-width:5}.coil{fill:none;stroke:#ffb33f;stroke-width:5}.node{fill:#55e275}.arrow{fill:#d7edff}#readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.metric{border:1px solid #30506b;background:#122942;border-radius:12px;padding:12px}.metric b{display:block;font-size:21px;color:#edfbff}.metric span{font-size:12px;color:#a8c9dd}.controls{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:15px 0 4px}button{cursor:pointer;background:#183c5b;border:1px solid #3b7494;color:#eef8ff;border-radius:11px;padding:11px 15px;font-size:15px;font-weight:600}button:hover,button:focus-visible{background:#215d82}button.active{background:#0878a9;border-color:#70e5fc}button.stop{background:#573047;border-color:#b56e82}.description{background:#0d243c;border:1px solid #2a4967;padding:15px;border-radius:12px;line-height:1.55;min-height:84px;font-size:16px}.note{font-size:13px;color:#a8c5d6;text-align:center;margin:14px 0 0}.credit{text-align:center;color:#88a6bf;font-size:12px;margin:20px 0 2px}@media(max-width:780px){.shell{padding:10px}.stage{padding:6px;border-radius:12px}.diagram{min-width:800px}.canvas-scroll{overflow-x:auto}#readout{grid-template-columns:repeat(2,minmax(0,1fr))}.metric b{font-size:17px}button{padding:10px}}
+
+/* Динамичен раздел за свързване и заземяване */
+.earthing{margin-top:18px;border:1px solid #3c6784;border-radius:17px;background:#102840;padding:16px}
+.earthing h2{margin:0 0 7px;font-size:clamp(19px,2.1vw,27px);color:#eaf6ff}.earthing p{color:#b9d1e4;line-height:1.55}.earth-svg{display:block;width:100%;height:auto;min-width:880px}.earth-scroll{overflow-x:auto;border-radius:12px;background:#071c30;border:1px solid #2f536b}
+.earthline{stroke:#f5bc51;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.neutral{stroke:#66d7ff;stroke-width:4;fill:none;stroke-linecap:round}.protect{stroke:#6af6a5;stroke-width:4;fill:none;stroke-linecap:round}.ground{stroke:#b8c5d3;stroke-width:3;fill:none;stroke-linecap:round}
+.phasePulse{stroke-dasharray:8 12;animation:travel 1.3s linear infinite}.faultPath{stroke:#fb6262;stroke-width:5;fill:none;stroke-dasharray:10 9;animation:travel 1s linear infinite}.earth-text{fill:#eaf6ff;font:600 16px 'Segoe UI',Arial}.earth-small{fill:#bdd7e5;font:14px 'Segoe UI',Arial}.earth-sup{fill:#ffc65c;font:800 21px 'Segoe UI',Arial}.earth-mode button{min-width:165px}.explain{margin:10px 0 0;padding:13px;border-left:4px solid #48c8e8;background:#0a1e31;border-radius:8px;line-height:1.55}.statefault .normalmark{display:none}.stateok .faultonly,.statebreak .faultonly{display:none}.statefault .faultonly{display:inline}.stateok .breakonly,.statefault .breakonly{display:none}.statebreak .breakonly{display:inline}.statebreak .intactonly{display:none}.stateok .intactonly,.statefault .intactonly{display:inline}
+@media (prefers-reduced-motion:reduce){.flow,.phasePulse,.faultPath{animation:none}}
+</style>
+</head>
+<body><div class="shell"><header><h1>От електроцентралата до потребителя</h1><p>Интерактивна принципна схема на производство, пренос и разпределение</p></header>
+<div class="stage"><div class="canvas-scroll"><svg class="diagram" viewBox="0 0 1330 490" role="img" aria-label="Генератор, повишаващ трансформатор, електропроводи високо напрежение, понижаваща подстанция, електропроводи средно напрежение, трафопост и потребители">
+<defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#b2fcff"/><stop offset="1" stop-color="#30bfe3"/></linearGradient><linearGradient id="g2" x2="0" y2="1"><stop stop-color="#173f67"/><stop offset="1" stop-color="#0c223d"/></linearGradient></defs>
+<g stroke="#314e6b" stroke-width="1" opacity=".55"><path d="M15 310H1320" stroke-dasharray="5 8"/></g>
+<!-- each section individually controllable -->
+<g id="s0"><circle cx="84" cy="282" r="47" fill="url(#g1)" stroke="#33aeeb" stroke-width="4"/><path class="generator-wave" d="M50 282Q67 239 84 282T118 282"/><text x="84" y="362" class="label">Генератор</text><text x="84" y="390" class="small">~ 50 Hz</text><path d="M132 282H173" class="wire blue"/><path d="M132 282H173" class="wire flow blue"/></g>
+<g id="s1"><path d="M174 248V316M265 248V316" stroke="#79a0c9" stroke-width="3"/><ellipse cx="207" cy="282" rx="25" ry="42" class="coil"/><ellipse cx="234" cy="282" rx="25" ry="42" class="coil"/><text x="220" y="172" class="label">П/СТ</text><text x="220" y="199" class="small">Повишаващ</text><text x="220" y="221" class="small">трансформатор</text></g>
+<g id="s2"><path d="M268 282H550" class="wire blue"/><path d="M268 282H550" class="wire flow blue"/><polygon points="532,270 551,282 532,294" fill="#d7efff"/><text x="404" y="92" class="label" fill="#65a9ff">Преносни електропроводи</text><text x="404" y="117" class="label">ВН</text><text x="404" y="354" class="vbig" fill="#58a9ff">400 / 220 / 110 kV</text></g>
+<g id="s3"><path d="M551 248V316M657 248V316" stroke="#79a0c9" stroke-width="3"/><ellipse cx="586" cy="282" rx="27" ry="43" class="coil"/><ellipse cx="619" cy="282" rx="27" ry="43" class="coil"/><text x="604" y="172" class="label">П/СТ ВН/СН</text><text x="604" y="199" class="small">Понижаващ</text><text x="604" y="221" class="small">трансформатор</text></g>
+<g id="s4"><path d="M659 282H936" class="wire teal"/><path d="M659 282H936" class="wire flow teal"/><polygon points="915,270 936,282 915,294" fill="#d6fff5"/><text x="795" y="92" class="label">Разпределителни електропроводи</text><text x="795" y="117" class="label">СН</text><text x="794" y="354" class="vbig" fill="#36ebd3">35 / 20 / 10 / 6 kV</text></g>
+<g id="s5"><path d="M938 248V316M1038 248V316" stroke="#79a0c9" stroke-width="3"/><ellipse cx="971" cy="282" rx="26" ry="42" class="coil"/><ellipse cx="1003" cy="282" rx="26" ry="42" class="coil"/><text x="989" y="172" class="label">ТП СН/НН</text><text x="989" y="199" class="small">Разпределителен</text><text x="989" y="221" class="small">трансформатор</text></g>
+<g id="s6"><path d="M1040 282H1119M1119 176V386M1119 194H1160M1119 282H1160M1119 372H1160" class="wire green"/><path d="M1040 282H1119M1119 176V386M1119 194H1160M1119 282H1160M1119 372H1160" class="wire flow green"/><circle cx="1119" cy="194" r="7" class="node"/><circle cx="1119" cy="282" r="7" class="node"/><circle cx="1119" cy="372" r="7" class="node"/><text x="1100" y="92" class="label">Мрежа НН</text><text x="1100" y="117" class="small">400/230 V</text></g>
+<g id="s7"><g fill="#164c37" stroke="#6cf69e" stroke-width="3"><rect x="1160" y="154" width="109" height="70" rx="7"/><rect x="1160" y="245" width="109" height="70" rx="7"/><rect x="1160" y="335" width="109" height="70" rx="7"/></g><g fill="#e2ffe7" font-size="29" font-weight="800" text-anchor="middle"><text x="1214" y="200">П1</text><text x="1214" y="291">П2</text><text x="1214" y="381">П3</text></g><text x="1214" y="447" class="label">Потребители</text></g>
+</svg></div>
+<div id="readout"><div class="metric"><span>Номинална честота</span><b>50 Hz</b></div><div class="metric"><span>Преносна мрежа</span><b>400 / 220 / 110 kV</b></div><div class="metric"><span>Разпределителна мрежа СН</span><b>35 / 20 / 10 / 6 kV</b></div><div class="metric"><span>Мрежа НН</span><b>400 / 230 V</b></div></div>
+<div class="controls"><button id="run" class="active" type="button">⏸ Пауза</button><button type="button" data-stage="all" class="active">Цяла система</button><button type="button" data-stage="0">1 · Генератор</button><button type="button" data-stage="1">2 · Повишаване</button><button type="button" data-stage="2">3 · Пренос ВН</button><button type="button" data-stage="3">4 · П/СТ ВН/СН</button><button type="button" data-stage="4">5 · Разпределение СН</button><button type="button" data-stage="5">6 · Трафопост</button><button type="button" data-stage="6">7 · Мрежа НН</button></div>
+<div id="description" class="description" aria-live="polite"><b>Цялата система.</b> Анимацията проследява условно преноса на активна мощност от генератора през трансформаторите и електропроводите до потребителите. Цветните движещи се точки показват посока на потока, а не физическо движение на електрони от централата до дома.</div>
+<section class="earthing" aria-labelledby="earthing-title">
+<h2 id="earthing-title">Свързване на трансформатора и заземяване на неутралата в трафопост</h2>
+<p><b>Пример: трансформатор 20/0,4 kV, Dyn11.</b> Страна СН — триъгълник (Δ), страна НН — звезда (Y) с изведен неутрален извод N. Показана е <b>опростена TN-C-S система</b> с общ PEN до точката на разделяне на PE и N; реалното изпълнение се определя от конкретната уредба и приложимите изисквания.</p>
+<div class="earth-scroll"><svg id="earthDemo" class="earth-svg stateok" viewBox="0 0 1200 480" role="img" aria-label="Разпределителен трансформатор Dyn11 със страна средно напрежение свързана в триъгълник, страна ниско напрежение свързана в звезда, заземяване на неутралата и TN-C-S защитни проводници">
+<defs><marker id="eArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6Z" fill="#ffc55f"/></marker><marker id="rArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6Z" fill="#ff7575"/></marker></defs>
+<text x="24" y="42" class="earth-sup">СН 20 kV</text><text x="315" y="42" class="earth-sup">Трансформатор Dyn11</text><text x="775" y="42" class="earth-sup">НН 400/230 V · TN-C-S</text>
+<!-- delta connected windings -->
+
+<!-- explicit delta neatly centered -->
+<path d="M112 115 L222 290 L2 290 Z" stroke="#ffb13b" stroke-width="5" fill="none"/>
+<path d="M45 115H112M222 290H292M2 290H45" class="earthline"/>
+<text x="103" y="353" class="earth-text">Първична намотка Δ</text><text x="102" y="380" class="earth-small">Без изведена неутрала</text>
+<path d="M310 85V375" stroke="#5d819c" stroke-width="2" stroke-dasharray="5 8"/>
+<!-- transformer body and magnetic core -->
+<rect x="350" y="111" width="230" height="218" rx="20" fill="#163a52" stroke="#7294ac" stroke-width="2"/>
+<rect x="391" y="151" width="145" height="122" rx="9" fill="#243f5c" stroke="#789ab1" stroke-width="3"/>
+<path d="M414 175c-25 8 -25 19 0 27c-25 8 -25 19 0 27c-25 8 -25 19 0 27M510 175c25 8 25 19 0 27c25 8 25 19 0 27c25 8 25 19 0 27" fill="none" stroke="#ffa72f" stroke-width="6"/>
+<text x="465" y="305" class="earth-text" text-anchor="middle">20/0,4 kV</text>
+<!-- star shown explicitly -->
+<path d="M649 218L649 112M649 218L584 300M649 218L715 300" class="earthline"/>
+<circle cx="649" cy="218" r="9" fill="#66d7ff"/><text x="651" y="96" class="earth-text" text-anchor="middle">L1</text><text x="568" y="317" class="earth-text">L2</text><text x="718" y="317" class="earth-text">L3</text><text x="725" y="224" class="earth-text">N — звездна точка</text>
+<path d="M649 218H780" class="neutral"/><path d="M780 218V371" class="neutral intactonly"/>
+<path d="M780 218V278" class="neutral breakonly"/><path d="M780 310V371" class="neutral breakonly"/><g class="breakonly"><path d="M765 284L796 304M796 284L765 304" stroke="#ff5e63" stroke-width="5"/><text x="794" y="298" fill="#ff8888" font-size="14">Прекъснат PEN</text></g>
+<!-- earth electrode at transformer -->
+<path d="M780 371V402" class="protect"/><path d="M744 404H816M753 414H807M765 424H795" class="ground"/><text x="686" y="450" class="earth-small">Заземяване при ТП</text>
+<!-- TN-C-S segment and split -->
+<path d="M780 242H955" class="neutral intactonly"/><path d="M780 310H955" class="neutral breakonly" stroke-dasharray="6 9" opacity=".4"/>
+<circle cx="955" cy="242" r="7" fill="#66d7ff"/><path d="M955 242V315H1055" class="protect"/><path d="M955 242H1098" class="neutral"/><text x="829" y="233" class="earth-small">PEN</text><text x="996" y="230" class="earth-small">N</text><text x="1005" y="307" class="earth-small">PE</text>
+<path d="M649 112H1098" class="earthline phasePulse"/><rect x="1096" y="111" width="78" height="90" rx="9" fill="#304857" stroke="#f5bb60" stroke-width="3"/><text x="1135" y="144" class="earth-text" text-anchor="middle">Товар</text><text x="1135" y="166" class="earth-small" text-anchor="middle">L–N</text>
+<path d="M1098 242H1174V201" class="neutral"/><rect x="1055" y="309" width="119" height="85" rx="7" fill="#34444c" stroke="#75edab" stroke-width="3"/><text x="1115" y="340" class="earth-text" text-anchor="middle">Корпус</text><text x="1115" y="365" class="earth-small" text-anchor="middle">PE</text>
+<g class="faultonly"><path d="M1098 112V295H1120V310" class="faultPath" marker-end="url(#rArrow)"/><text x="925" y="75" font-size="20" font-weight="800" fill="#ff7777">Повреда L–корпус</text><path d="M1057 317H960V243H781V219" class="faultPath"/><text x="869" y="354" class="earth-small">Ток на повредата през PE/PEN</text></g>
+<g class="breakonly"><rect x="815" y="378" width="370" height="74" rx="10" fill="#4c2832" stroke="#ff7676"/><text x="1000" y="405" fill="#ffe8e8" font-size="17" font-weight="700" text-anchor="middle">Опасност при прекъсване на PEN!</text><text x="1000" y="429" fill="#ffe8e8" font-size="14" text-anchor="middle">Възможни опасни допирни напрежения.</text></g>
+<text x="480" y="446" class="earth-small" text-anchor="middle">Принципна схема, не оперативна инструкция.</text>
+</svg></div>
+<div class="controls earth-mode"><button type="button" class="active" data-earth="ok">✓ Нормална работа</button><button type="button" data-earth="fault">⚡ Фаза–корпус</button><button type="button" data-earth="break">⚠ Прекъснат PEN</button></div>
+<div id="earthExplain" class="explain" aria-live="polite"><b>Нормална работа.</b> Вторичната намотка е свързана в звезда с изведена неутрала. Звездната точка се свързва със заземителната уредба; PEN се разделя на PE и N на определено място. При симетричен трифазен товар токът в N е нулев, а при несиметрия може да протича работен ток.</div>
+<p class="note">Важно: заземителният електрод сам по себе си не гарантира автоматично изключване. При TN основният контур на повредата е метален — през защитните проводници към източника; проверяват се импедансът на контура, защитните апарати и времената за изключване. Показаната схема е учебна и условна.</p>
+</section>
+<p class="note">Учебна обобщена схема: посочените напрежения са алтернативни мрежови нива, не последователни степени на един и същ електропровод. Реалната система може да има множество източници, възли и двупосочни потоци на мощност.</p></div><div class="credit">Учебна интерактивна схема · Експлоатация на разпределителни електрически мрежи · © 2026 доц. д-р инж. Величко Атанасов</div></div>
+<script>
+const labels=[
+'<b>1. Генератор.</b> Преобразува механичната енергия на турбината в електрическа. Номиналната честота на синхронната система е 50 Hz.',
+'<b>2. Повишаващ трансформатор.</b> Повишава напрежението за пренос при по-малки токове и загуби за една и съща пренасяна мощност. Не изменя честотата.',
+'<b>3. Преносна мрежа ВН.</b> Електропроводите 400, 220 и 110 kV свързват големите централи и подстанции. Те са различни нива на мрежата, а не една линия с три напрежения.',
+'<b>4. Подстанция ВН/СН.</b> Трансформира напрежението и разпределя енергията към мрежите средно напрежение. Прекъсвачите, защитите и автоматиката обезпечават комутацията и изключването при повреда.',
+'<b>5. Разпределителна мрежа СН.</b> Мрежи 35, 20, 10 и 6 kV захранват трафопостове, промишлени консуматори и местни производители. На практика често се използват 20 kV.',
+'<b>6. Трафопост СН/НН.</b> Разпределителният трансформатор понижава напрежението до 400/230 V; от таблото ниско напрежение се захранват отделните изходящи линии.',
+'<b>7. Мрежа НН и потребители.</b> Трифазна система 400 V между фази и 230 V между фаза и неутрален проводник. П1–П3 условно представят групи потребители.'
+];
+let selected='all',running=true;const groups=[...document.querySelectorAll('svg g[id^="s"]')];const desc=document.querySelector('#description');const run=document.querySelector('#run');
+document.querySelectorAll('[data-stage]').forEach(btn=>btn.addEventListener('click',()=>{selected=btn.dataset.stage;document.querySelectorAll('[data-stage]').forEach(x=>x.classList.toggle('active',x===btn));groups.forEach((g,i)=>g.classList.toggle('inactive',selected!=='all' && i!==Number(selected)));desc.innerHTML=selected==='all'?'<b>Цялата система.</b> Анимацията проследява условно преноса на активна мощност от генератора през трансформаторите и електропроводите до потребителите. Цветните движещи се точки показват посока на потока, а не физическо движение на електрони от централата до дома.':labels[Number(selected)];}));
+run.addEventListener('click',()=>{running=!running;document.body.classList.toggle('halt',!running);run.textContent=running?'⏸ Пауза':'▶ Пуск';run.classList.toggle('stop',!running);});
+
+// Превключване на режимите в учебния пример за Dyn11 и заземяване.
+const earthSVG=document.getElementById('earthDemo');
+const earthExplain=document.getElementById('earthExplain');
+const earthText={
+ ok:'<b>Нормална работа.</b> Вторичната намотка е свързана в звезда с изведена неутрала. Звездната точка се свързва със заземителната уредба; PEN се разделя на PE и N на определено място. При симетричен трифазен товар токът в N е нулев, а при несиметрия може да протича работен ток.',
+ fault:'<b>Повреда фаза–корпус в TN-C-S.</b> Токът на повредата се затваря основно по металния контур L–PE–PEN–звездна точка. Ако условията за автоматично изключване са изпълнени, съответният защитен апарат изключва захранването. Реалната стойност на тока и времето на изключване зависят от импедансите и настройките.',
+ break:'<b>Прекъснат PEN.</b> Опасна повреда: потенциалът на свързаните към защитната система корпуси може да се повиши, а напреженията към еднофазните товари да се изменят при несиметрия. Повторното заземяване може да влияе върху потенциалите, но не замества непрекъснатия PEN и защитите. Не се извършват действия по такава уредба без обезопасяване.'
+};
+document.querySelectorAll('[data-earth]').forEach(btn=>btn.addEventListener('click',()=>{
+const mode=btn.dataset.earth;
+earthSVG.setAttribute('class','earth-svg state'+(mode==='ok'?'ok':mode==='fault'?'fault':'break'));
+document.querySelectorAll('[data-earth]').forEach(b=>b.classList.toggle('active',b===btn));
+earthExplain.innerHTML=earthText[mode];
+}));
+</script></body></html>

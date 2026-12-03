@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="доц. д-р инж. Величко Атанасов">
+<meta name="description" content="Интерактивна инженерна учебна схема на фотоволтаична централа: фотони, фотоволтаични клетки, DC, инвертор, AC, трансформатор и електропреносна мрежа.">
+<title>Фотоволтаична централа | Инженерна анимация</title>
+<style>
+:root{--bg:#f4f7fb;--ink:#132c44;--muted:#47627a;--line:#bdcedc;--blue:#1468b1;--cyan:#00a3cc;--amber:#ef9e25;--green:#12845f;--red:#d65836}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}header{max-width:1400px;margin:auto;padding:18px 24px 10px}h1{font-size:clamp(22px,3vw,32px);margin:0 0 6px}header p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}.app{max-width:1400px;margin:0 auto;padding:8px 16px 28px}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:white;border:1px solid #d4e0ea;border-radius:12px;padding:12px 16px;margin:0 8px 14px}.toolbar label{font-weight:bold;font-size:14px}.toolbar input[type=range]{width:min(230px,45vw);accent-color:#1170bd}.toolbar output{font-weight:bold;color:#0e6097;min-width:100px}.btn{border:1px solid #b4cbdc;color:#173b59;background:#f1f7fc;border-radius:8px;padding:10px 14px;font-weight:bold;cursor:pointer;min-height:42px}.btn[aria-pressed=true]{background:#145f96;color:white;border-color:#145f96}.btn:focus-visible,input:focus-visible{outline:3px solid #eaa323;outline-offset:3px}.spacer{flex:1}.sheet{border:1px solid #c9d9e6;background:linear-gradient(180deg,#fdfefe,#f5f9fc);border-radius:13px;overflow:hidden;box-shadow:0 7px 18px #17497012}.sheet svg{display:block;width:100%;height:auto;min-height:310px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 8px}.stat{background:white;border:1px solid #d4e0ea;border-radius:9px;padding:11px 14px;min-width:0}.stat small{display:block;color:var(--muted);margin-bottom:6px}.stat strong{font-size:clamp(18px,2.4vw,25px)}.stat em{font-style:normal;font-size:12px;color:var(--muted)}.explain{margin:0 8px;background:#eaf3f9;border-left:4px solid #2175a7;padding:12px 15px;line-height:1.5;border-radius:0 8px 8px 0}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:12px 8px}.steps button{font-size:13px;padding:8px 11px;min-height:38px}.steps button.active{background:#175f93;color:white}.foot{font-size:12px;color:#4e687d;text-align:center;margin-top:16px;line-height:1.7}.diagram-label{font:700 15px Arial;fill:#143754}.diagram-small{font:12px Arial;fill:#49647c}.diagram-tiny{font:11px Arial;fill:#355572}.noanimate *{animation-play-state:paused!important}.photon{animation:photonMove 2.1s linear infinite}.photon.p2{animation-delay:-.7s}.photon.p3{animation-delay:-1.4s}@keyframes photonMove{0%{opacity:0;transform:translate(-95px,-85px)}18%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translate(0,0)}}.pulse{animation:flow 2s linear infinite}@keyframes flow{to{stroke-dashoffset:-48}}.rotate{transform-box:fill-box;transform-origin:center;animation:spin 3s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.wave{animation:wave 1.7s linear infinite}@keyframes wave{to{stroke-dashoffset:-60}}.grayed{opacity:.22}.focus-ring{filter:drop-shadow(0 0 7px #eba12388)}.night .sunshine{opacity:.07}.night .photon{display:none}.night .dc-flow,.night .ac-flow,.night .pulse{animation-play-state:paused;opacity:.18}.night .rotate{animation-play-state:paused}.night #sun-disc{fill:#a4b6c6}.night #sky-label{opacity:.4}@media(max-width:730px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.app{padding:8px 7px 22px}.toolbar{margin:0 2px 10px}.explain{margin:0 2px}.steps{margin:12px 2px}.sheet{overflow-x:auto}.sheet svg{min-width:870px}.sheet:after{content:'Плъзнете схемата хоризонтално, за да видите всички съоръжения →';display:block;font-size:11px;color:#526f84;text-align:center;padding:0 0 8px}}@media(prefers-reduced-motion:reduce){.photon,.pulse,.rotate,.wave{animation:none!important}}
+.junction-lesson{margin:12px 8px;background:white;border:1px solid #cbdce7;border-radius:12px;padding:10px 16px}.junction-heading{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#244f6e;font-size:15px}.junction-heading span{font-size:12px;color:#547081}.junction-lesson svg{display:block;width:100%;height:auto;margin-top:7px}.junction-caption{font-size:13px;color:#35536b;line-height:1.5;margin:5px 0 2px}.junction-photon{animation:jPhoton 2.6s linear infinite;transform-origin:140px 57px}.junction-carriers .electron{animation:jElectron 2.6s ease-out infinite}.junction-carriers .hole{animation:jHole 2.6s ease-out infinite}@keyframes jPhoton{0%{transform:translateY(-38px);opacity:0}20%{opacity:1}45%{transform:translateY(62px);opacity:1}49%,100%{transform:translateY(62px);opacity:0}}@keyframes jElectron{0%,42%{transform:translateY(0);opacity:0}52%{opacity:1}85%,100%{transform:translateY(-43px);opacity:1}}@keyframes jHole{0%,42%{transform:translateY(0);opacity:0}52%{opacity:1}85%,100%{transform:translateY(44px);opacity:1}}.junction-lesson.noanimate *{animation-play-state:paused!important}.junction-lesson.night .junction-photon,.junction-lesson.night .junction-carriers{animation-play-state:paused!important;opacity:.2}@media(max-width:730px){.junction-lesson{margin:10px 2px;padding:10px 8px;overflow-x:auto}.junction-lesson svg{min-width:700px}}@media(prefers-reduced-motion:reduce){.junction-photon,.junction-carriers *{animation:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Фотоволтаична електроцентрала</h1><p>Интерактивна инженерна схема · от слънчевото лъчение до подаването на електроенергия в мрежата · условен мащаб</p></header>
+<main class="app" id="pv-app">
+<div class="toolbar"><label for="irradiance">Слънчево греене</label><input id="irradiance" type="range" min="0" max="1000" step="25" value="800" aria-label="Слънчево облъчване във ватове на квадратен метър"><output id="irr-out" for="irradiance">800 W/m²</output><button type="button" class="btn" id="preset-day">Ясен ден</button><button type="button" class="btn" id="preset-cloud">Облачно</button><button type="button" class="btn" id="preset-night">Нощ</button><span class="spacer"></span><button type="button" class="btn" id="pause" aria-pressed="false">⏸ Пауза</button></div>
+<section class="sheet" id="scheme"><svg viewBox="0 0 1320 605" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Инженерна схема на фотоволтаична електроцентрала с фотоволтаични модули, стрингове, инвертор, трансформатор 0,8 към 20 киловолта и стоманорешетъчен стълб на електропровода">
+<defs>
+ <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07548b"/><stop offset=".48" stop-color="#136ea4"/><stop offset="1" stop-color="#082e65"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9e5ec"/><stop offset=".5" stop-color="#8599aa"/><stop offset="1" stop-color="#ebf3f7"/></linearGradient>
+ <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7fafc"/><stop offset="1" stop-color="#b5c8d7"/></linearGradient>
+ <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a5bc97"/><stop offset="1" stop-color="#708d6a"/></linearGradient>
+ <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#147ac1"/></marker>
+ <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0a8c70"/></marker>
+ <pattern id="cells" width="21" height="30" patternUnits="userSpaceOnUse"><rect width="20" height="29" fill="url(#panel)" stroke="#8dbad3" stroke-width="1"/><path d="M3 0V29 M17 0V29 M0 14H21" stroke="#51a3c2" stroke-width=".45" opacity=".55"/></pattern>
+ <clipPath id="panelclip"><polygon points="93,302 285,289 313,394 108,413"/></clipPath>
+</defs>
+<!-- section headers -->
+<rect x="18" y="18" width="390" height="44" rx="8" fill="#e7f1f9"/><text x="213" y="46" text-anchor="middle" class="diagram-label">1. ФОТОВОЛТАИЧНО ПОЛЕ</text>
+<rect x="419" y="18" width="268" height="44" rx="8" fill="#e7f1f9"/><text x="553" y="46" text-anchor="middle" class="diagram-label">2. ПРЕОБРАЗУВАНЕ</text>
+<rect x="697" y="18" width="240" height="44" rx="8" fill="#e7f1f9"/><text x="817" y="46" text-anchor="middle" class="diagram-label">3. ПОВИШАВАНЕ U</text>
+<rect x="947" y="18" width="355" height="44" rx="8" fill="#e7f1f9"/><text x="1124" y="46" text-anchor="middle" class="diagram-label">4. ЕЛЕКТРИЧЕСКА МРЕЖА</text>
+<!-- sky and ground -->
+<path d="M0 444H1320V605H0Z" fill="#e6ede6"/><path d="M0 458H1320" stroke="#8ca589" stroke-width="4"/>
+<!-- realistic solar disk and rays -->
+<g id="solar" class="sunshine"><circle id="sun-disc" cx="101" cy="141" r="34" fill="#f4b23c" stroke="#e29a22" stroke-width="2"/><circle cx="101" cy="141" r="43" fill="none" stroke="#f6ce71" stroke-width="5" opacity=".35"/><g stroke="#efa92e" stroke-width="3" stroke-linecap="round"><path d="M101 90V83M101 199V191M50 141H42M160 141H169M64 104L58 98M137 178L143 184M138 105L144 99M65 178L59 184"/></g>
+<text x="151" y="124" class="diagram-label" id="sky-label">Слънчево лъчение</text><text x="153" y="143" class="diagram-small">фотони hν</text>
+<g stroke="#efb334" stroke-width="3" opacity=".6"><path d="M120 171L158 240"/><path d="M142 169L218 250"/><path d="M76 176L100 266"/></g></g>
+<g id="photons" fill="#ffca53"><circle class="photon" cx="165" cy="257" r="5"/><circle class="photon p2" cx="222" cy="272" r="5"/><circle class="photon p3" cx="125" cy="271" r="5"/></g>
+<!-- array structures -->
+<g id="arrays">
+<g stroke="#627686" stroke-width="6" fill="none"><path d="M126 396L117 454M273 390L289 454M112 452H314M196 398L208 454"/></g><polygon points="84,292 291,277 326,410 98,429" fill="#344d60" stroke="#7894a8" stroke-width="5"/><polygon points="93,302 285,289 313,394 108,413" fill="url(#cells)" stroke="#b3d6e5" stroke-width="2"/><g clip-path="url(#panelclip)" stroke="#6faecc" stroke-width="2" opacity=".9"><path d="M125 294L139 413M161 292L173 413M197 290L209 410M234 286L248 406M271 284L286 403M93 329L292 314M100 361L303 348M103 389L311 379"/></g>
+<path d="M325 413L338 452M326 452H373" fill="none" stroke="#4a6273" stroke-width="5"/>
+</g>
+<text x="192" y="493" text-anchor="middle" class="diagram-label">PV модули и клетки</text><text x="192" y="513" text-anchor="middle" class="diagram-small">p–n преход · фотогенерация на DC</text>
+<!-- cell fingers, aluminium frame fasteners, and structural support -->
+<g pointer-events="none"><path d="M90 302L284 289L313 394L108 413Z" fill="none" stroke="#dce7ed" stroke-width="2.5"/>
+<g stroke="#acd0df" stroke-width=".7" opacity=".85"><path d="M104 307L121 411M111 307L128 411M145 305L159 410M152 305L165 409M186 302L201 407M193 302L208 407M228 299L242 404M235 298L250 403M270 295L283 398"/></g>
+<g fill="#d3dce3" stroke="#526678" stroke-width="1.2"><circle cx="92" cy="301" r="3"/><circle cx="286" cy="288" r="3"/><circle cx="313" cy="396" r="3"/><circle cx="107" cy="412" r="3"/></g>
+<path d="M113 423L116 438M300 408L302 433" stroke="#a6b9c5" stroke-width="6"/></g>
+<!-- dc combiner -->
+<g id="combiner"><rect x="372" y="292" width="86" height="123" rx="7" fill="url(#box)" stroke="#586f80" stroke-width="3"/><rect x="382" y="308" width="66" height="91" rx="3" fill="#f5f8fb" stroke="#b6c4cc"/><text x="415" y="333" font-size="15" font-weight="bold" text-anchor="middle" fill="#214159">DC</text><path d="M395 352H435M415 340V380M401 371H429" stroke="#e36f37" stroke-width="4"/><text x="415" y="437" text-anchor="middle" class="diagram-small">Стринг табло</text><text x="415" y="451" text-anchor="middle" class="diagram-tiny">защити и DC ключ</text></g>
+<path class="dc-flow pulse" id="dc-path" d="M332 379H372M458 354H514" fill="none" stroke="#dd713a" stroke-width="7" stroke-dasharray="15 9"/><path d="M332 379H372M458 354H514" fill="none" stroke="#ad653d" stroke-width="2"/><text x="476" y="330" class="diagram-small">DC</text>
+<!-- inverter cabinet -->
+<g id="inverter"><rect x="511" y="239" width="162" height="220" rx="9" fill="url(#metal)" stroke="#6b7e89" stroke-width="3"/><rect x="522" y="251" width="140" height="188" rx="3" fill="#edf3f6" stroke="#8fa9b7"/><rect x="538" y="274" width="109" height="52" rx="4" fill="#24465c"/><text x="593" y="294" fill="#d7eaf5" text-anchor="middle" font-size="12">ИНВЕРТОР</text><path d="M545 310Q553 295 561 310T577 310T593 310T609 310T625 310T642 310" fill="none" stroke="#5bdda9" stroke-width="3"/><g stroke="#8d9faa"><path d="M538 349H648M538 363H648M538 377H648M538 391H648M538 405H648"/></g><rect x="649" y="343" width="6" height="14" fill="#27845c"/><text x="593" y="488" text-anchor="middle" class="diagram-label">DC → AC</text><text x="593" y="509" text-anchor="middle" class="diagram-small">3~ 0,8 kV · 50 Hz</text></g>
+<!-- fan rotor cabinet -->
+<g class="rotate" opacity=".78" stroke="#587181" stroke-width="2"><circle cx="626" cy="420" r="10" fill="#a8bfce"/><path d="M626 412L630 418L625 421Z M618 421L625 417L627 423Z M628 428L624 422L630 420Z" fill="#687f8c"/></g>
+<!-- AC line -->
+<path id="ac-path" class="ac-flow wave" d="M673 348H731" fill="none" stroke="#118870" stroke-width="7" stroke-dasharray="12 10"/><text x="702" y="322" text-anchor="middle" class="diagram-small">3~ AC</text>
+<!-- realistic oil-immersed step-up transformer: tank, radiators, conservator and bushings -->
+<g id="transformer">
+<rect x="730" y="265" width="201" height="194" rx="5" fill="#e8eff4" stroke="#7a91a1" stroke-width="3"/>
+<path d="M730 291H931M730 441H931" stroke="#b5c8d4" stroke-width="6"/>
+<path d="M748 429H916" stroke="#5b6e7b" stroke-width="7"/>
+<!-- tank with beveled lid -->
+<rect x="769" y="338" width="119" height="85" rx="6" fill="url(#metal)" stroke="#536879" stroke-width="3"/>
+<path d="M762 342L773 333H886L896 342Z" fill="#9baeba" stroke="#546a79" stroke-width="2"/>
+<rect x="786" y="355" width="87" height="8" rx="2" fill="#c7d5de" opacity=".7"/>
+<!-- radiator bank, left and right -->
+<g fill="#97adba" stroke="#566e7d" stroke-width="1.6">
+<rect x="748" y="353" width="19" height="62" rx="3"/>
+<path d="M752 357V411M758 357V411M763 357V411"/>
+<rect x="888" y="353" width="22" height="62" rx="3"/>
+<path d="M894 357V411M900 357V411M906 357V411"/>
+</g>
+<!-- LV/MV porcelain bushings -->
+<g stroke="#4c626f" stroke-width="1.3">
+<path d="M788 333V300M818 333V300M848 333V298M876 333V300" stroke="#546c78" stroke-width="3"/>
+<g fill="#d7e6ec"><path d="M782 321H794L792 316H784ZM782 313H794L792 308H784ZM782 305H794L792 300H784Z"/><path d="M812 321H824L822 316H814ZM812 313H824L822 308H814ZM812 305H824L822 300H814Z"/><path d="M842 321H854L852 316H844ZM842 313H854L852 308H844ZM842 305H854L852 298H844Z"/><path d="M870 321H882L880 316H872ZM870 313H882L880 308H872ZM870 305H882L880 300H872Z"/></g></g>
+<!-- horizontal conservator tank -->
+<path d="M866 339V287H886" fill="none" stroke="#647b88" stroke-width="3"/>
+<rect x="858" y="276" width="55" height="19" rx="9" fill="#9aafbc" stroke="#5d7482" stroke-width="2"/>
+<rect x="814" y="374" width="43" height="23" rx="2" fill="#e5eef3" stroke="#5f7380"/>
+<text x="835" y="390" text-anchor="middle" font-weight="bold" font-size="14" fill="#274d66">T</text>
+<text x="831" y="489" text-anchor="middle" class="diagram-label">Трансформатор</text><text x="831" y="509" text-anchor="middle" class="diagram-small">0,8 / 20 kV (пример)</text>
+</g>
+<!-- MV to pole -->
+<path class="ac-flow wave" d="M932 350H1026V246H1086" fill="none" stroke="#07876b" stroke-width="5" stroke-dasharray="14 11"/><text x="965" y="330" class="diagram-small">20 kV</text>
+<!-- lattice steel tower realistic structure -->
+<g id="tower" transform="translate(1040 0)" stroke="#536879" stroke-linejoin="round" fill="none"><g stroke-width="4.2"><path d="M111 451L162 144L214 451M126 451H199M138 391H188M143 350H180M148 312H175M152 274H170M158 231H165"/><path d="M111 451L188 391L138 391L214 451M138 391L180 350L143 350L188 391M143 350L175 312L148 312L180 350M148 312L170 274L152 274L175 312M152 274L165 231L158 231L170 274M158 231L162 144L165 231" stroke-width="2.6"/></g><g stroke-width="5"><path d="M105 186H221M91 216H233M102 248H224M118 187L163 153L207 187M103 215L163 185L224 215M117 248L163 219L210 248"/></g><g stroke-width="2"><path d="M105 186L163 216L221 186M91 216L163 248L233 216M102 248L163 216L224 248"/></g><g fill="#748797" stroke-width="2"><path d="M110 187V202M216 187V202M96 218V232M227 218V232M108 249V263M218 249V263"/></g><g stroke="#3d5668" stroke-width="1.5"><path d="M108 202Q170 212 300 202M94 232Q176 246 300 231M108 263Q170 277 300 260"/><path d="M-14 202Q46 208 108 202M-14 231Q46 237 95 232M-14 261Q45 268 107 263"/></g></g>
+<text x="1203" y="489" text-anchor="middle" class="diagram-label">Мрежа 20 kV</text><text x="1203" y="509" text-anchor="middle" class="diagram-small">електропровод · стълб</text>
+<!-- process line -->
+<path d="M68 562H1260" stroke="#abc2d0" stroke-width="1"/><text x="35" y="584" class="diagram-small">ПРЕОБРАЗУВАНЕ:</text><text x="210" y="584" fill="#aa6729" font-weight="bold" font-size="13">Слънчево излъчване → DC</text><text x="570" y="584" fill="#1269a6" font-weight="bold" font-size="13">→ AC 50 Hz</text><text x="818" y="584" fill="#0b7b66" font-weight="bold" font-size="13">→ 20 kV</text><text x="1030" y="584" fill="#174565" font-weight="bold" font-size="13">→ електрическа мрежа</text>
+</svg></section>
+<section class="junction-lesson" aria-label="Увеличен разрез на фотоволтаична клетка с p–n преход">
+<div class="junction-heading"><strong>Вътре във фотоволтаичната клетка — p–n преход</strong><span>Условен разрез · физичен принцип, не в мащаб</span></div>
+<svg viewBox="0 0 1050 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Фотон попада върху полупроводника, генерира електрон и дупка. Вграденото поле разделя носителите: електрон към n областта, дупка към p областта; при затворена външна верига протича ток.">
+<defs><linearGradient id="jglass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8f3f7" stop-opacity=".7"/><stop offset="1" stop-color="#89c5df" stop-opacity=".3"/></linearGradient><marker id="jArrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#174e7c"/></marker></defs>
+<text x="24" y="27" fill="#1b4e72" font-size="16" font-weight="bold">Слънчев фотон (hν)</text>
+<path d="M140 36L140 79" stroke="#d59a24" stroke-width="3" stroke-dasharray="9 5"/>
+<g class="junction-photon" id="junction-photon"><circle cx="140" cy="57" r="6" fill="#eaa52a"/><circle cx="140" cy="57" r="10" fill="none" stroke="#e9b956" stroke-width="2"/></g>
+<rect x="30" y="85" width="485" height="18" fill="url(#jglass)" stroke="#a3c9d6"/>
+<rect x="30" y="103" width="485" height="48" fill="#8dc5da" stroke="#47869b"/>
+<rect x="30" y="151" width="485" height="78" fill="#d9b29b" stroke="#a07563"/>
+<rect x="30" y="229" width="485" height="10" fill="#778996"/>
+<g fill="#527587"><rect x="52" y="103" width="13" height="11"/><rect x="220" y="103" width="13" height="11"/><rect x="410" y="103" width="13" height="11"/></g>
+<path d="M30 151H515" stroke="#7b6b7e" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="535" y="102" fill="#345e73" font-size="14">Защитно стъкло</text>
+<text x="535" y="132" fill="#166280" font-size="14">n-слой</text>
+<text x="535" y="174" fill="#965c40" font-size="14">p-област</text>
+<text x="535" y="224" fill="#4b6273" font-size="14">Заден контакт</text>
+<text x="312" y="139" font-size="15" font-weight="bold" fill="#194768">Вградено електрично поле</text>
+<path d="M390 146V168" stroke="#174e7c" stroke-width="2.5" marker-end="url(#jArrow)"/>
+<g id="carriers" class="junction-carriers"><g class="electron"><circle cx="143" cy="165" r="13" fill="#1765b6" stroke="#e1f1ff" stroke-width="2"/><text x="143" y="170" text-anchor="middle" fill="white" font-size="20">−</text></g><g class="hole"><circle cx="182" cy="165" r="13" fill="#bd5d35" stroke="#fff3eb" stroke-width="2"/><text x="182" y="171" text-anchor="middle" fill="white" font-size="20">+</text></g></g>
+<path d="M143 148V112" stroke="#1765b6" stroke-width="2.5" stroke-dasharray="6 5"/><path d="M182 181V212" stroke="#b75d39" stroke-width="2.5" stroke-dasharray="6 5"/>
+<g transform="translate(785 53)" fill="none" stroke="#557487" stroke-width="4"><path d="M0 0H180V150H0Z"/><rect x="65" y="-7" width="50" height="14" rx="3" fill="#d5e1e8"/><path d="M85 50V96M104 50V96" stroke="#146ba4" stroke-width="4"/></g>
+<text x="875" y="40" text-anchor="middle" font-size="15" fill="#24506d" font-weight="bold">Външна верига</text>
+<text x="875" y="228" text-anchor="middle" font-size="13" fill="#4a6273">Ток при затворен контур</text>
+<path d="M675 100H755" stroke="#1765b6" stroke-width="3" marker-end="url(#jArrow)"/>
+<text x="645" y="80" font-size="13" fill="#315d79">Разделени заряди</text>
+<text x="29" y="258" font-size="12" fill="#526b7b">Фотон с достатъчна енергия → електрон–дупчеста двойка → разделяне на носителите → електрическа енергия</text>
+</svg>
+<p class="junction-caption" id="junction-caption">Когато клетката погълне фотон с достатъчна енергия, се образува електрон–дупчеста двойка. Електричното поле в областта на p–n прехода подпомага разделянето ѝ. При затворена външна верига протича електрически ток.</p>
+</section>
+<div class="stats" aria-live="polite"><div class="stat"><small>Слънчево облъчване G</small><strong id="sG">800</strong> <em>W/m²</em></div><div class="stat"><small>DC мощност на PV полето</small><strong id="sDC">0,00</strong> <em>MW</em></div><div class="stat"><small>AC мощност след инвертора</small><strong id="sAC">0,00</strong> <em>MW</em></div><div class="stat"><small>Мощност към мрежата</small><strong id="sGrid">0,00</strong> <em>MW</em></div></div>
+<div class="steps" id="step-buttons"><button type="button" class="btn active" data-step="0">Общ преглед</button><button type="button" class="btn" data-step="1">1. Фотоволтаични клетки</button><button type="button" class="btn" data-step="2">2. DC страна</button><button type="button" class="btn" data-step="3">3. Инвертор</button><button type="button" class="btn" data-step="4">4. Трансформатор</button><button type="button" class="btn" data-step="5">5. Присъединяване</button></div>
+<p class="explain" id="explanation">Слънчевите фотони се поглъщат в полупроводниковите клетки и създават електронно-дупчести двойки. Вграденият електричен потенциал на p–n прехода подпомага разделянето на носителите и се получава постоянен ток. Инверторът го преобразува в синхронизиран с мрежата променлив ток, а трансформаторът повишава напрежението.</p>
+<p class="foot">Учебен пример: номинална PV мощност 5 MWp при 1000 W/m² и стандартни тестови условия; фиксирани приблизителни коефициенти за загуби 0,96 (DC), 0,98 (инвертор), 0,99 (трансформатор). Показанията са илюстративни, а не реални оперативни данни. При нулево греене подаването към мрежата е 0 MW. Моделът не отчита температура, частични засенчвания и ограничения по присъединяването.<br><strong>© 2026 доц. д-р инж. Величко Атанасов · Всички права запазени.</strong></p>
+</main>
+<script>
+(()=>{'use strict';const app=document.getElementById('pv-app');const $=id=>app.querySelector('#'+id);const range=$('irradiance'),out=$('irr-out'),scheme=$('scheme'),pause=$('pause');let stopped=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const format=v=>v.toLocaleString('bg-BG',{minimumFractionDigits:2,maximumFractionDigits:2});
+function update(){const g=Math.max(0,Math.min(1000,Number(range.value)||0));const dc=5*g/1000*.96;const ac=dc*.98;const grid=ac*.99;$('irr-out').textContent=g+' W/m²';$('sG').textContent=g.toLocaleString('bg-BG');$('sDC').textContent=format(dc);$('sAC').textContent=format(ac);$('sGrid').textContent=format(grid);scheme.classList.toggle('night',g===0);app.querySelector('.junction-lesson').classList.toggle('night',g===0);const opacity= g===0?0.05:.3+.7*g/1000;const photons=$('photons');photons.style.opacity=String(opacity);const flows=scheme.querySelectorAll('.dc-flow,.ac-flow');flows.forEach(el=>{el.style.opacity=g===0?'.12':String(.35+.65*g/1000);el.style.animationDuration=(3.1-2*g/1000)+'s';});}
+const presets=[['preset-day',800],['preset-cloud',250],['preset-night',0]];presets.forEach(([id,g])=>$(id).addEventListener('click',()=>{range.value=String(g);update();}));range.addEventListener('input',update);
+function setPaused(value){stopped=!!value;scheme.classList.toggle('noanimate',stopped);app.querySelector('.junction-lesson').classList.toggle('noanimate',stopped);pause.setAttribute('aria-pressed',String(stopped));pause.textContent=stopped?'▶ Продължи':'⏸ Пауза';}pause.addEventListener('click',()=>setPaused(!stopped));
+const notes=[
+'Слънчевите фотони се поглъщат в полупроводниковите клетки и създават електронно-дупчести двойки. Вграденият електричен потенциал на p–n прехода подпомага разделянето на носителите и се получава постоянен ток. Инверторът го преобразува в синхронизиран с мрежата променлив ток, а трансформаторът повишава напрежението.',
+'Фотоволтаичният модул съдържа последователно и/или паралелно свързани клетки. При осветяване се създават носители на заряд и се формира напрежение в изводите на клетката. Електрическата мощност зависи от облъчването, температурата и работната точка.',
+'Панелите образуват стрингове. Постоянният ток преминава през стрингово табло с комутационна апаратура и защити. Реалните централи имат защита от пренапрежения и контрол на изолацията; MPPT обичайно се реализира в инвертора.',
+'Инверторът преобразува постоянното напрежение в трифазно променливо напрежение с честота 50 Hz. Управлението синхронизира изхода с мрежата и регулира активната и реактивната мощност в допустимите граници.',
+'Повишаващият трансформатор съгласува изходното напрежение на инвертора с напрежението на присъединяване. Тук 0,8/20 kV е примерна конфигурация, а не универсален стандарт.',
+'Произведената електроенергия преминава през измерване, комутационна и защитна апаратура към мрежата средно напрежение. Реалните мощности зависят от метеорологичните условия, температурата, загубите и диспечерските ограничения.'
+];
+$('step-buttons').querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{const n=Number(btn.dataset.step);$('step-buttons').querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});$('explanation').textContent=notes[n];scheme.querySelectorAll('#arrays,#combiner,#inverter,#transformer,#tower').forEach(el=>el.classList.remove('focus-ring'));const ids={1:'arrays',2:'combiner',3:'inverter',4:'transformer',5:'tower'};if(ids[n])$(ids[n]).classList.add('focus-ring');}));
+setPaused(stopped);update();})();
+</script>
+</body></html>

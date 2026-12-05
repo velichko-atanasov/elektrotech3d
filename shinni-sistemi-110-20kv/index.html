@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="доцент д-р инж. Величко Атанасов">
+<meta name="copyright" content="© 2026 доцент д-р инж. Величко Атанасов. Всички права запазени.">
+<meta name="rights" content="Авторски учебен материал. Възпроизвеждането и разпространението изискват разрешение от автора.">
+<meta name="application-name" content="Анимация 2.2 — Видове шинни системи в подстанции 110/20 kV">
+<meta name="description" content="Учебен инженерен модел на единична, секционирана и двойна шинна система в подстанции 110/20 kV">
+<title>Анимация 2.2 · Шинни системи 110/20 kV</title>
+<style>
+:root {--ink:#17202b;--muted:#516070;--line:#d6dde4;--blue:#194f82;--green:#108269;--amber:#a16a17;--red:#c13a35;--pale:#f4f7f9;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Arial,sans-serif;background:#f2f5f7;margin:0;color:var(--ink)}
+.container{max-width:1530px;margin:auto;padding:21px 24px 36px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kicker{font-size:11px;color:#577085;font-weight:800;letter-spacing:1.55px;text-transform:uppercase}
+.edition{font-size:11.5px;color:#63788b;font-weight:700}
+h1{font-size:clamp(22px,2.1vw,30px);margin:7px 0 7px;letter-spacing:-.4px;color:#1c3143}
+.lead{margin:0 0 20px;color:#506173;font-size:14px;max-width:960px;line-height:1.55}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.controls{display:flex;gap:5px;border:1px solid #d6dee6;background:white;padding:5px;border-radius:11px;flex-wrap:wrap}
+.controls button{font:600 13px "Segoe UI",Arial,sans-serif;color:#314556;padding:10px 12px;border:1px solid transparent;border-radius:7px;background:transparent;cursor:pointer;transition:background .12s,border .12s;white-space:nowrap}
+.controls button:hover{background:#f0f3f6}
+.controls button.active{background:#e8f0f7;border:1px solid #aebed0;color:#163d67}
+.controls button:focus-visible, .secondary:focus-visible, svg .pickable:focus-visible{outline:2px solid #176a9b;outline-offset:3px}
+.controls button:disabled{opacity:.42;cursor:not-allowed;background:#f7f7f7}
+.secondary{margin-left:auto;cursor:pointer;border:1px solid #cbd6df;background:white;border-radius:9px;color:#2e506b;padding:11px 15px;font:650 13px "Segoe UI"}
+.layout{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(330px,.86fr);gap:17px;align-items:start}
+.panel{border:1px solid #d6dfe6;background:#fff;border-radius:11px;box-shadow:0 3px 14px #18394a08;overflow:hidden}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fbfcfd;border-bottom:1px solid #e1e6ea;padding:13px 18px}
+.panelhead h2{margin:0;font-size:15px;letter-spacing:.1px;color:#263c4d}
+.panelhead small{color:#7a8793;font-size:11.5px}
+.diagram{padding:10px 14px 0;background:#fff;overflow:auto}
+.diagram svg{display:block;width:100%;height:auto;min-width:610px;max-height:665px}
+svg text{font-family:"Segoe UI",Arial,sans-serif}
+.wire{stroke:#121a22;stroke-width:3;fill:none;stroke-linecap:square;stroke-linejoin:miter}
+.bus{stroke:#090e13;stroke-width:6.5;stroke-linecap:butt}
+.minor{stroke:#151b20;stroke-width:2.3;fill:none;stroke-linejoin:miter}
+.symbol{stroke:#131a1f;stroke-width:2.5;fill:white}
+.keybox{stroke:#131a1f;stroke-width:2.3;fill:#fff}
+.mlabel{font-size:16px;fill:#263543;font-weight:700}
+.detailtext{font-size:13px;fill:#526170}
+.letter{font-size:13px;fill:#3c4d59;font-weight:700}
+.fault{stroke:#bd342e;stroke-width:3;stroke-linecap:round}
+.flow-icon{fill:#12846e;stroke:#ffffff;stroke-width:.7;opacity:.86;pointer-events:none}
+.flow-reserve{fill:#b07920}
+.flow-icon[hidden]{display:none}
+.pickable{cursor:pointer}
+.pickable:hover .symbol,.pickable:hover .keybox{stroke:#1275a2;stroke-width:3}
+.tips{margin:1px 17px 13px;padding:12px 0;border-top:1px solid #e3e7ea;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:#5a6975}
+.legend{display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+.legend .line-swatch{display:inline-block;width:25px;height:4px;background:#121a22;vertical-align:middle;margin-right:5px}
+.legend .arrow-swatch{display:inline-block;width:0;height:0;border-left:7px solid #12846e;border-top:4px solid transparent;border-bottom:4px solid transparent;vertical-align:middle;margin-right:5px}
+.legend .fault-swatch{color:#bd342e;font-weight:900;font-size:16px;vertical-align:middle}
+.rightbody{padding:18px 19px}
+.rubric{font-size:11px;letter-spacing:1.1px;font-weight:800;color:#668197;text-transform:uppercase;margin-bottom:8px}
+h3{font-size:21px;line-height:1.22;margin:0 0 12px;color:#1f3548}
+.status{font-size:12.5px;font-weight:750;color:#236c5d;background:#ecf7f3;border:1px solid #cbe7dc;display:inline-block;padding:6px 10px;border-radius:6px;margin-bottom:12px}
+.status.alert{color:#9e4e10;background:#fff5e8;border-color:#f1d9b7}
+.status.critical{color:#a53630;background:#fff0ed;border-color:#edcbc9}
+.description{line-height:1.6;color:#35485a;font-size:14px;margin:0 0 18px}
+.info-section{border-top:1px solid #e8edf0;padding-top:14px;margin-top:12px}
+.info-section strong{display:block;color:#233f55;font-size:13px;letter-spacing:.1px;margin-bottom:8px}
+.info-section ul{padding-left:19px;margin:0;font-size:13px;color:#405364;line-height:1.58}
+.info-section li{margin-bottom:6px}
+.apparatus{border-top:1px solid #e4e9ed;padding:14px 19px;background:#fbfcfd}
+.apparatus b{font-size:13px;color:#274b64}
+.apparatus p{font-size:12.5px;line-height:1.5;color:#566b7a;margin:5px 0 0}
+.footnote{font-size:12px;color:#607280;line-height:1.55;margin-top:15px;padding:0 2px}
+.copyright{margin-top:10px;font-size:12px;color:#576c7d;text-align:right}
+@media (max-width:1080px){.layout{grid-template-columns:1fr}.secondary{margin-left:0}}
+@media (max-width:690px){.container{padding:12px}.toolbar{gap:9px}.controls{gap:1px}.controls button{padding:8px 8px;font-size:11.5px}.diagram{padding:7px}.panelhead{padding:11px 12px}.rightbody{padding:13px}.tips{margin:1px 12px 10px}.secondary{width:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.flow-icon{display:none}}
+@media print{body{background:white}.container{padding:0}.toolbar,.secondary,.copyright{display:none}.layout{grid-template-columns:1fr}.panel{box-shadow:none}.diagram svg{max-height:unset}.flow-icon{display:none}}
+
+/* Допълнения за интерактивната версия 3 */
+.cb-device {cursor:pointer;outline:none}
+.cb-device .cb-box{fill:#fff;stroke:#0c141c;stroke-width:2.5}
+.cb-device .cb-blade{stroke:#0b141c;stroke-width:2.65;stroke-linecap:round;transform-box:fill-box}
+.cb-device .cb-contact{fill:#0b141c}
+.cb-device:hover .cb-box,.cb-device:focus-visible .cb-box{stroke:#176d91;stroke-width:3.3;fill:#edf6fb}
+.cb-device .cb-target{fill:transparent;stroke:none}
+.cb-device.closed .cb-blade{animation: bladeClose .26s cubic-bezier(.2,.8,.2,1) both}
+.cb-device.open .cb-blade{animation: bladeOpen .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bladeClose{0%{opacity:.55;stroke-dasharray:6 9}100%{opacity:1;stroke-dasharray:19 0}}
+@keyframes bladeOpen{0%{opacity:.55}100%{opacity:1}}
+.qf-badge{font-size:11.5px;fill:#465868;font-weight:650}
+.qf-status{font-size:11px;font-weight:800;fill:#365b71}
+.qf-status.open{fill:#a16128}
+.label-note{font-size:12px;fill:#5e6f80;font-weight:600}
+.tiny-arrow{fill:#0e846a;stroke:none;pointer-events:none;opacity:.88}
+.tiny-arrow.reserve{fill:#a16a17}
+.manual{padding:14px 19px;border-top:1px solid #e3e9ee;background:#fff}
+.manual-title{font-size:13px;font-weight:800;color:#254259;margin-bottom:8px}
+.manual-help{font-size:12px;line-height:1.55;color:#5d7080;margin-bottom:9px}
+.cb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cb-btn{background:#fff;text-align:left;border:1px solid #cfdbe4;border-radius:7px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;cursor:pointer;font-size:12px;font-weight:650;color:#293d4d}
+.cb-btn:hover,.cb-btn:focus-visible{outline:2px solid #a6cde3;outline-offset:0}
+.cb-btn em{font-size:10px;font-style:normal;white-space:nowrap;letter-spacing:.1px;padding:3px 5px;background:#eaf5ee;color:#176b44;border-radius:4px}
+.cb-btn.off em{color:#92572b;background:#fff1df}
+.cb-btn:disabled{opacity:.6;cursor:not-allowed}
+.notice{font-size:12px;line-height:1.5;margin:10px 0 0;color:#3d5d72;background:#eef5f9;border:1px solid #d5e5ee;border-radius:7px;padding:9px 10px;min-height:36px}
+.notice.warning{background:#fff4e8;border-color:#efcfaf;color:#7e4c20}
+.state-line{font-size:12px;color:#42596b;line-height:1.5;margin-top:8px;padding:8px 10px;border:1px solid #e3eaf0;border-radius:7px;background:#f8fafc}
+.flow-icon{fill:#0e846a;stroke:none;opacity:.85}
+@media (max-width:460px){.cb-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cb-device .cb-blade{animation:none}}
+
+/* Защита срещу случайно копиране/плъзгане на схемата; не нарушава бутоните */
+.diagram svg{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.diagram{position:relative}
+.diagram::after{content:"© 2026 доц. д-р инж. Величко Атанасов";position:absolute;bottom:9px;right:24px;color:#607489;font-size:10px;font-weight:650;letter-spacing:.1px;pointer-events:none;background:rgba(255,255,255,.82);padding:3px 6px;border-radius:4px}
+.copyright{font-weight:650;color:#38566a}
+@media print{.copyright{display:block !important;text-align:center;margin-top:12px}.diagram::after{display:block}}
+</style>
+</head>
+<body>
+<main class="container">
+<div class="topline"><span class="kicker">Глава 2 · Електрически подстанции</span><span class="edition">ИНЖЕНЕРНА УЧЕБНА АНИМАЦИЯ · 2.2</span></div>
+<h1>Видове шинни системи в подстанции 110/20 kV</h1>
+<p class="lead">Сравнение на три схеми по начин на свързване, действие при повреда и възможност за резервиране. Черните линии и символи следват еднолинейната нотация; малките движещи се стрелки означават условната посока на пренос на активна мощност.</p>
+<div class="toolbar">
+<div class="controls" role="group" aria-label="Вид шинна система">
+<button type="button" data-scheme="single">Единична шина</button>
+<button type="button" data-scheme="sectioned">Секционирана единична шина</button>
+<button type="button" data-scheme="double">Двойна шина</button>
+</div>
+<div class="controls" role="group" aria-label="Учебен режим">
+<button type="button" data-mode="normal">Нормален режим</button>
+<button type="button" data-mode="fault">Повреда</button>
+<button type="button" data-mode="restore" id="restoreBtn">Резервиране</button>
+</div>
+<button type="button" class="secondary" id="toggleMotion">⏸ Пауза на стрелките</button>
+</div>
+<div class="layout">
+<section class="panel">
+<div class="panelhead"><h2 id="drawTitle">Секционирана единична шина · 20 kV</h2><small>Натисни квадратния символ QF за ВКЛ./ИЗКЛ.</small></div>
+<div class="diagram"><svg viewBox="0 0 1200 745" role="img" aria-label="Еднолинейна схема на подстанция 110/20 kV" id="schematic"></svg></div>
+<div class="tips"><div class="legend"><span><i class="line-swatch"></i>проводяща връзка</span><span><i class="arrow-swatch"></i>условен поток</span><span><i class="fault-swatch">×</i>повреда</span></div><span>Натисни прекъсвач QF за включване или изключване.</span></div>
+</section>
+<aside class="panel">
+<div class="panelhead"><h2>Принцип на действие и експлоатация</h2><small id="panelMode">Нормален режим</small></div>
+<div class="rightbody">
+<div class="rubric" id="itemType">ШИННА СИСТЕМА</div>
+<h3 id="explainTitle">Секционирана единична шинна система</h3>
+<div class="status" id="status">Двете секции са захранени</div>
+<p class="description" id="intro"></p>
+<div class="info-section"><strong>Какво показва схемата</strong><ul id="points"></ul></div>
+<div class="info-section"><strong id="limTitle">Експлоатационни особености</strong><ul id="limits"></ul></div>
+</div>
+<div class="apparatus"><b id="selectedTitle">Избрано съоръжение</b><p id="selectedText">Натисни върху прекъсвач QF или трансформатор.</p></div>
+<div class="manual"><div class="manual-title">Управление на прекъсвачите</div>
+<div class="manual-help">Натисни квадратния символ QF върху чертежа или бутон по-долу. Промяната веднага се отразява в показания път на енергията.</div>
+<div class="cb-grid" id="cbButtons"></div>
+<div class="state-line" id="networkState" role="status">Проверка на захранените секции.</div>
+<p class="notice" id="notice" role="status" aria-live="polite">Учебен модел; не показва оперативна последователност.</p></div>
+</aside>
+</div>
+<p class="footnote"><b>Учебно ограничение:</b> състоянията и блокировките са опростени учебни примери и не представляват инструкция за оперативни превключвания. Резервирането се допуска само след установяване характера на повредата, проверка на допустимите товари, работата на защитите, блокировките и съгласуване с диспечерското управление. Разединителите не се използват за прекъсване на товарен ток.</p>
+<div class="copyright">© 2026 доцент д-р инж. Величко Атанасов · Всички права запазени. Забранено е неразрешеното възпроизвеждане и разпространение.</div>
+</main>
+<script>
+/* Авторска защита (best-effort): браузърът не може да забрани преглеждането на публичния HTML код. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const diagram=document.getElementById('schematic');
+  if(diagram){
+    diagram.addEventListener('contextmenu',ev=>ev.preventDefault());
+    diagram.addEventListener('dragstart',ev=>ev.preventDefault());
+  }
+});
+(()=>{'use strict';
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('schematic');
+const model={scheme:'sectioned',mode:'normal',paused:false,custom:false,br:{},selectors:{},notice:'',warning:false,selected:null};
+const intro={
+ single:{
+  normal:['Единична шинна система','Една обща шинна система','Един комплект шини 20 kV разпределя енергията към всички четири извода. За този учебен пример Т1 е работен, а Т2 е резервен.','Т1 захранва общата шина чрез входящ прекъсвач QF20-Т1.','Затворените изходящи прекъсвачи QF1–QF4 осигуряват път към изводите.','При ремонт или късо съединение върху общата шина всички изводи може да загубят захранване.'],
+  fault:['Единична шина · повреда','Общата шина е обезнапрежена','Симулирана повреда върху единствения комплект шини 20 kV. Захранващите прекъсвачи са изключени; включването към повредена шина се блокира от учебния модел.','Т1 е отделен чрез QF20-Т1.','Т2 не се допуска да захрани шината, докато дефектът не е отстранен.','Всички четири извода остават без захранване.']
+ },
+ sectioned:{
+  normal:['Секционирана единична шинна система','Две независими захранени секции','Т1 захранва секция I, а Т2 захранва секция II. Секционният прекъсвач QFС е изключен, затова секциите не са свързани паралелно.','Секция I: Т1 и изводи 1–2.','Секция II: Т2 и изводи 3–4.','При изключване на изводния QF стрелките по съответния извод изчезват.'],
+  fault:['Отпадане на Т1','Секция I без напрежение','Показано е отпадане на трансформатор Т1, а не повреда в секция I. Т2 продължава да захранва секция II. Секционният прекъсвач все още е изключен.','QF110-Т1 и QF20-Т1 са изключени.','Изводи 1–2 остават без захранване; 3–4 работят.','Преди резервиране трябва да се потвърди, че секция I е здрава.'],
+  restore:['Резервиране на секция I от Т2','Един трансформатор захранва двете секции','След условно потвърждение, че секция I е здрава и товарът е допустим, QFС е включен. Т2 захранва и двете секции през секционния прекъсвач.','Т1 е изключен от двете страни.','Малки охрени стрелки показват преноса от секция II към I.','Състоянието е учебно; реалното разрешение зависи от защитите и диспечера.']
+ },
+ double:{
+  normal:['Двойна шинна система','Две шини, различни присъединения','Т1 захранва шина I, а Т2 — шина II. Изводи 1–2 са присъединени към I, изводи 3–4 — към II. Шинните разединители QS избират шината.','За всеки извод е затворен един от двата шинни разединителя.','Прекъсвачите QF1–QF4 управляват токовете по изводите.','Разединителите не прекъсват товарни токове.'],
+  fault:['Повреда на шина I','Шина II остава захранена','Защитите изключват захранването на шина I. Изводи 1–2 са без захранване; изводи 3–4 продължават да работят от шина II.','Шина I е обозначена като повредена.','QF110-Т1 и QF20-Т1 са изключени.','Шинните разединители не се използват за прекъсване на товарен ток.'],
+  restore:['Прехвърляне към шина II','Изводи 1–4 към здрава шина II','След условно изолиране на повредената шина I присъединенията на изводи 1–2 са пренасочени към шина II. Т2 захранва всичките четири извода.','Шина I остава изолирана.','QS I на изводи 1–2 е отворен; QS II — затворен.','Не се показва реална оперативна последователност за превключване.']
+ }
+};
+const descriptions={
+ t1h:['QF110–Т1','Прекъсвач 110 kV на присъединението на силов трансформатор Т1.'],
+ t1m:['QF20–Т1','Входящ прекъсвач 20 kV от Т1 към шинната система.'],
+ t2h:['QF110–Т2','Прекъсвач 110 kV на присъединението на силов трансформатор Т2.'],
+ t2m:['QF20–Т2','Входящ прекъсвач 20 kV от Т2 към шинната система.'],
+ sec:['QFС · секционен','Свързва секции I и II. В реална подстанция се включва само по допустима схема и с разрешени блокировки.'],
+ f1:['QF1 · извод 1','Прекъсвач на изходящ извод 1 (20 kV).'],f2:['QF2 · извод 2','Прекъсвач на изходящ извод 2 (20 kV).'],f3:['QF3 · извод 3','Прекъсвач на изходящ извод 3 (20 kV).'],f4:['QF4 · извод 4','Прекъсвач на изходящ извод 4 (20 kV).']
+};
+function preset(s,mode){
+ model.scheme=s;model.mode=mode;model.custom=false;model.selected=null;model.warning=false;
+ const b={t1h:true,t1m:true,t2h:true,t2m:true,sec:false,f1:true,f2:true,f3:true,f4:true};
+ if(s==='single'){b.t2h=false;b.t2m=false;if(mode==='fault'){b.t1h=false;b.t1m=false;}}
+ if(s==='sectioned'){
+  if(mode==='fault'||mode==='restore'){b.t1h=false;b.t1m=false;}
+  if(mode==='restore')b.sec=true;
+ }
+ if(s==='double'){
+  if(mode==='fault'||mode==='restore'){b.t1h=false;b.t1m=false;}
+  if(mode==='fault'){b.f1=false;b.f2=false;}
+  model.selectors={f1:mode==='restore'?'II':'I',f2:mode==='restore'?'II':'I',f3:'II',f4:'II'};
+ }else model.selectors={};
+ model.br=b;
+ model.notice='Режимът е зареден. Натисни прекъсвач QF върху чертежа, за да промениш състоянието му.';
+ render();
+}
+function source(i){return model.br[`t${i}h`]&&model.br[`t${i}m`]}
+function faultBusI(){return model.scheme==='single'&&model.mode==='fault'||model.scheme==='double'&&(model.mode==='fault'||model.mode==='restore')}
+function state(){
+ const a=source(1),b=source(2);let bus1=false,bus2=false;
+ if(model.scheme==='single'){bus1=bus2=(a||b)&&!faultBusI();}
+ if(model.scheme==='sectioned'){bus1=a||(model.br.sec&&b);bus2=b||(model.br.sec&&a)}
+ if(model.scheme==='double'){bus1=a&&!faultBusI();bus2=b;}
+ const feeds={};
+ for(let k=1;k<=4;k++){
+  const id='f'+k;
+  if(model.scheme==='single')feeds[id]=bus1&&model.br[id];
+  else if(model.scheme==='sectioned')feeds[id]=(k<=2?bus1:bus2)&&model.br[id];
+  else feeds[id]=(model.selectors[id]==='I'?bus1:bus2)&&model.br[id];
+ }
+ return {bus1,bus2,feeds,a,b};
+}
+function canClose(key){
+ const before=model.br[key];if(before)return null;
+ const proposed={...model.br,[key]:true};
+ const a=proposed.t1h&&proposed.t1m,b=proposed.t2h&&proposed.t2m;
+ if(model.scheme==='single'&&a&&b)return 'В този учебен модел паралелната работа на двата трансформатора към една шина не е разрешена без отделна проверка.';
+ if(model.scheme==='sectioned'&&proposed.sec&&a&&b)return 'Блокирано учебно включване: QFС не се затваря между две вече захранени секции от независими трансформатори без специална проверка за паралелна работа.';
+ if(faultBusI()&&model.scheme==='single'&&(a||b))return 'Блокирано включване към шина с неизолирана повреда. Избери „Нормален режим“ след условно отстраняване на дефекта.';
+ if(faultBusI()&&model.scheme==='double'&&a)return 'Блокирано: шина I е с неизолирана повреда в текущия учебен сценарий.';
+ if(model.scheme==='sectioned'&&proposed.sec&&model.mode==='fault'&&source(1))return 'Не е проверено условието за резервиране.';
+ return null;
+}
+function toggleBreaker(key){
+ if(!(key in model.br))return;
+ const title=descriptions[key][0];
+ const want=!model.br[key];
+ const problem=want?canClose(key):null;
+ if(problem){model.warning=true;model.notice=title+': '+problem;render();return;}
+ model.br[key]=want;model.custom=true;model.warning=false;model.selected=key;
+ const st=state();const affected=key.startsWith('f')?`Извод ${key[1]} е ${st.feeds[key]?'захранен':'без захранване'}.`:'';
+ model.notice=title+': '+(want?'ВКЛЮЧЕН':'ИЗКЛЮЧЕН')+'. '+affected+' Условно учебно действие.';
+ render();
+}
+function E(tag,attributes={},parent=svg){const n=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attributes))n.setAttribute(k,String(v));parent.appendChild(n);return n}
+function path(d,cls='wire',g=svg){return E('path',{d,class:cls},g)}
+function line(x1,y1,x2,y2,cls='wire',g=svg){return path(`M${x1} ${y1}L${x2} ${y2}`,cls,g)}
+function label(x,y,t,cls='mlabel',anchor='middle',g=svg){const e=E('text',{x,y,class:cls,'text-anchor':anchor},g);e.textContent=t;return e}
+function dot(x,y){E('circle',{cx:x,cy:y,r:3.2,fill:'#090e13'})}
+function groupInfo(kind,name){const g=E('g',{class:'pickable','data-info':kind,tabindex:0,role:'button','aria-label':name});return g}
+function drawBreaker(key,x,y,orientation='vertical',near=true){
+ const closed=model.br[key],d=descriptions[key];
+ const g=E('g',{class:'cb-device '+(closed?'closed':'open'),'data-breaker-key':key,tabindex:0,role:'button','aria-pressed':String(closed),'aria-label':d[0]+' '+(closed?'включен':'изключен'),transform:`translate(${x} ${y}) ${orientation==='horizontal'?'rotate(90)':''}`});
+ E('rect',{x:-12,y:-18,width:24,height:36,class:'cb-box',rx:1},g);
+ E('circle',{cx:0,cy:-11,r:2.8,class:'cb-contact'},g);E('circle',{cx:0,cy:11,r:2.8,class:'cb-contact'},g);
+ path(closed?'M0 10 L0 -10':'M0 10 L9 -8','cb-blade',g);
+ E('rect',{x:-18,y:-25,width:36,height:50,class:'cb-target'},g);
+ E('title',{},g).textContent='Натисни: '+d[0]+' — '+(closed?'изключване':'включване');
+ if(near){
+ const cx=x+(orientation==='vertical'?19:0),cy=y+(orientation==='vertical'?3:-30);
+ label(cx,cy,d[0].replace(' · ',' '),'qf-badge',orientation==='vertical'?'start':'middle');
+ const sx=x+(orientation==='vertical'?19:44),sy=y+(orientation==='vertical'?17:4);
+ const s=label(sx,sy,closed?'ВКЛ.':'ИЗКЛ.','qf-status'+(closed?'':' open'),orientation==='vertical'?'start':'middle');
+ }
+}
+function drawTrans(x,i){
+ const g=groupInfo('trans','Трансформатор Т'+i);
+ E('circle',{cx:x,cy:274,r:19,class:'symbol'},g);E('circle',{cx:x,cy:296,r:19,class:'symbol'},g);
+ label(x+39,275,'Т'+i,'mlabel','start',g);label(x+39,298,'110/20 kV','detailtext','start',g);
+}
+function drawIncoming(x,i,busY,route=null){
+ const k='t'+i;line(x,128,x,188);drawBreaker(k+'h',x,204);line(x,223,x,256);drawTrans(x,i);
+ line(x,318,x,355);drawBreaker(k+'m',x,375);
+ if(route){path(route);dot(route.endsWith('515')?1018:x,515)}else{line(x,395,x,busY);dot(x,busY)}
+ const br=model.br;
+ if(br[k+'h']){flow(`M${x} 138 L${x} 181`,false,1);flow(`M${x} 224 L${x} 254`,false,1)}
+ if(br[k+'h']&&br[k+'m']){flow(`M${x} 317 L${x} 353`,false,1);flow(`M${x} 398 L${x} ${route?409:busY-6}`,false,1)}
+}
+function drawFeeder(x,k,yBus,live,reserve=false,offs=0){
+ const yQ=550;line(x,yBus,x,yQ-21);drawBreaker(k,x,yQ);line(x,yQ+21,x,653);
+ E('path',{d:`M${x-6} 645 L${x} 653 L${x+6} 645`,stroke:'#151b20','stroke-width':2,fill:'none'});
+ label(x,680,'Извод '+k.slice(1),'letter');label(x,702,live?'захранен':'без захранване','label-note');
+ if(live){flow(`M${x} ${yBus+8} L${x} ${yQ-24}`,reserve,2);flow(`M${x} ${yQ+25} L${x} 644`,reserve,2)}
+}
+function flow(route,reserve=false,n=1){
+ if(model.paused)return;
+ for(let j=0;j<n;j++){
+  const g=E('g',{});E('path',{d:'M -3.1 -2.3 L 3.2 0 L -3.1 2.3 Z',class:'tiny-arrow'+(reserve?' reserve':'')},g);
+  E('animateMotion',{path:route,dur:(2.2+j*.25)+'s',begin:(-j*1.1)+'s',repeatCount:'indefinite',rotate:'auto'},g);
+ }
+}
+function drawFault(x,y,txt){
+ E('circle',{cx:x,cy:y,r:13,stroke:'#b6312a',fill:'#fff2f1','stroke-width':2});
+ line(x-6,y-6,x+6,y+6,'fault');line(x+6,y-6,x-6,y+6,'fault');label(x,y-21,txt,'letter');
+}
+function sourceBus(){
+ label(44,55,'ОРУ 110 kV','mlabel','start');label(44,80,'Шинна система и два трансформаторни присъединителя','detailtext','start');
+ line(158,128,1060,128,'bus');label(1050,110,'ШИНИ 110 kV','mlabel','end');
+ label(1110,184,'ЧЕРНО —', 'label-note','end');label(1150,201,'проводник','label-note','end');
+}
+function drawSingle(st){
+ sourceBus();drawIncoming(270,1,440);drawIncoming(905,2,440);
+ line(156,440,1060,440,'bus');label(605,413,'ЕДИНИЧНА ШИНА 20 kV','mlabel');
+ for(const [x,k] of [[350,'f1'],[500,'f2'],[755,'f3'],[987,'f4']])drawFeeder(x,k,440,st.feeds[k]);
+ if(st.bus1){for(const i of [1,2]){if(source(i))flow(`M${i===1?270:905} 440 L${i===1?1050:156} 440`,false,4)}}
+ if(model.mode==='fault')drawFault(615,440,'Повреда в шината');
+ label(610,734,'При повреда на общите шини всички изводи могат да отпаднат.','label-note');
+}
+function drawSectioned(st){
+ sourceBus();drawIncoming(270,1,440);drawIncoming(905,2,440);
+ line(156,440,534,440,'bus');line(646,440,1060,440,'bus');
+ line(534,440,557,440);line(603,440,646,440);
+ drawBreaker('sec',580,440,'horizontal');
+ label(580,389,'СЕКЦИОНЕН QFС','letter');
+ label(343,482,'СЕКЦИЯ I · 20 kV','mlabel');label(862,482,'СЕКЦИЯ II · 20 kV','mlabel');
+ for(const [x,k] of [[352,'f1'],[475,'f2'],[765,'f3'],[984,'f4']]){
+  const live=st.feeds[k];const reserve=source(k==='f1'||k==='f2'?2:1)&&!source(k==='f1'||k==='f2'?1:2)&&model.br.sec;
+  drawFeeder(x,k,440,live,reserve);
+ }
+ if(source(1)){flow('M270 440 L525 440',false,3)}
+ if(source(2)){flow('M905 440 L655 440',false,3);flow('M905 440 L1050 440',false,2)}
+ if(model.br.sec&&st.bus1&&st.bus2){
+  if(source(2)&&!source(1)){flow('M647 440 L605 440',true,1);flow('M555 440 L165 440',true,4)}
+  else if(source(1)&&!source(2)){flow('M536 440 L555 440',true,1);flow('M605 440 L1050 440',true,4)}
+ }
+ if(model.mode==='fault'||model.mode==='restore')drawFault(350,288,'Т1 извън работа');
+ label(610,734,'QFС: изключен при нормална отделна работа на двете секции.','label-note');
+}
+function drawQS(x,y,closed,name){
+ const g=groupInfo('selector',name);
+ E('rect',{x:x-10,y:y-18,width:20,height:36,fill:'#fff',stroke:'none'},g);
+ E('circle',{cx:x,cy:y-11,r:2.5,fill:'#111'},g);E('circle',{cx:x,cy:y+11,r:2.5,fill:'#111'},g);
+ path(closed?`M${x} ${y+10} L${x} ${y-10}`:`M${x} ${y+10} L${x+10} ${y-7}`,'minor',g);
+ E('title',{},g).textContent=name+' ('+(closed?'ВКЛ.':'ИЗКЛ.')+')';
+}
+function feederDouble(x,k,sel,busI,busII){
+ const a=x-24,b=x+24;
+ line(a,430,a,453);drawQS(a,474,sel==='I','QS I – '+k);
+ line(a,493,a,502);
+ // малък мост за пресичане без галванична връзка с шина II
+ path(`M${a} 502 L${a+10} 502 L${a+10} 526 L${a} 526`,'minor');line(a,526,a,570);
+ line(b,515,b,527);drawQS(b,544,sel==='II','QS II – '+k);line(b,563,b,570);
+ line(a,570,b,570,'minor');line(x,570,x,590);
+ drawBreaker(k,x,607);line(x,627,x,657);E('path',{d:`M${x-6} 650 L${x} 657 L${x+6} 650`,stroke:'#151b20','stroke-width':2,fill:'none'});
+ label(x,679,'Извод '+k[1],'letter');
+ const live=(sel==='I'?busI:busII)&&model.br[k];
+ label(x,702,live?'захранен':'без захранване','label-note');
+ if(live){
+  const useA=sel==='I'; const entry=useA?a:b;const yy=useA?430:515;
+  flow(`M${entry} ${yy+6} L${entry} ${useA?452:525}`,sel==='II'&&model.mode==='restore',1);
+  flow(useA?`M${a} 496 L${a} 500 L${a+10} 502 L${a+10} 526 L${a} 526 L${a} 570 L${x} 570 L${x} 587`:`M${b} 562 L${b} 570 L${x} 570 L${x} 587`,sel==='II'&&model.mode==='restore',1);
+  flow(`M${x} 632 L${x} 650`,false,2);
+ }
+}
+function drawDouble(st){
+ sourceBus();drawIncoming(270,1,430);
+ drawIncoming(905,2,null,'M905 395 L1110 395 L1110 515 L1061 515');
+ line(156,430,1050,430,'bus');line(156,515,1061,515,'bus');
+ label(176,408,'ШИНА I','mlabel','start');label(176,498,'ШИНА II','mlabel','start');
+ for(const [x,k] of [[365,'f1'],[530,'f2'],[725,'f3'],[935,'f4']]){
+  feederDouble(x,k,model.selectors[k],st.bus1,st.bus2);
+ }
+ if(source(1)){flow('M270 430 L1030 430',false,4)}
+ if(source(2)){flow('M918 395 L1105 395 L1105 515 L1025 515',false,3);flow('M1040 515 L165 515',model.mode==='restore',4)}
+ if(model.mode==='fault')drawFault(590,430,'Повреда в шина I');
+ if(model.mode==='restore')drawFault(590,430,'Шина I изолирана');
+ label(605,734,'QS I / QS II: шинни разединители; не прекъсват товарен ток.','label-note');
+}
+function updateInfo(st){
+ const d=intro[model.scheme][model.mode];const title=d[0],status=d[1],body=d[2],p=d.slice(3);
+ for(const b of document.querySelectorAll('[data-scheme]')){const active=b.dataset.scheme===model.scheme;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));}
+ for(const b of document.querySelectorAll('[data-mode]')){const active=b.dataset.mode===model.mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));}
+ const btn=document.getElementById('restoreBtn');btn.disabled=model.scheme==='single';btn.title=btn.disabled?'Повредена единична шина няма независима резервна секция.':'';
+ document.getElementById('drawTitle').textContent=title;
+ document.getElementById('panelMode').textContent=(model.mode==='normal'?'Нормален режим':model.mode==='fault'?'Аварийна ситуация':'Резервиране')+(model.custom?' · ръчно управление':'');
+ document.getElementById('itemType').textContent=model.scheme==='single'?'I · единична шина':model.scheme==='sectioned'?'II · секционирана шина':'III · двойна шина';
+ document.getElementById('explainTitle').textContent=title;
+ const sb=document.getElementById('status');sb.textContent=model.custom?'Ръчно управление · '+status:status;sb.className='status'+(model.mode==='fault'?' critical':model.mode==='restore'?' alert':'');
+ document.getElementById('intro').textContent=body;
+ document.getElementById('points').replaceChildren(...p.map(v=>{const el=document.createElement('li');el.textContent=v;return el}));
+ document.getElementById('limits').replaceChildren(...[ 'Положението на прекъсвача и наличието на напрежение са различни понятия.','Стрелките показват само условен поток на мощност, не движение на отделни електрони.', 'Реалната схема зависи от релейни защити, уставки и оперативни инструкции.' ].map(v=>{const el=document.createElement('li');el.textContent=v;return el}));
+ document.getElementById('networkState').textContent=(model.scheme==='single'?'Шина 20 kV: '+(st.bus1?'ПОД НАПРЕЖЕНИЕ':'БЕЗ НАПРЕЖЕНИЕ'):'Секция/шина I: '+(st.bus1?'ПОД НАПРЕЖЕНИЕ':'БЕЗ НАПРЕЖЕНИЕ')+' · II: '+(st.bus2?'ПОД НАПРЕЖЕНИЕ':'БЕЗ НАПРЕЖЕНИЕ'))+' · Захранени изводи: '+Object.values(st.feeds).filter(Boolean).length+'/4';
+ const note=document.getElementById('notice');note.textContent=model.notice;note.classList.toggle('warning',model.warning);
+ const cg=document.getElementById('cbButtons');cg.replaceChildren();
+ const ids=['t1h','t1m','t2h','t2m',...(model.scheme==='sectioned'?['sec']:[]),'f1','f2','f3','f4'];
+ for(const id of ids){const b=document.createElement('button');b.type='button';b.className='cb-btn'+(model.br[id]?'':' off');b.setAttribute('aria-pressed',String(model.br[id]));
+  const sp=document.createElement('span');sp.textContent=descriptions[id][0];const em=document.createElement('em');em.textContent=model.br[id]?'ВКЛ.':'ИЗКЛ.';b.append(sp,em);b.addEventListener('click',()=>toggleBreaker(id));cg.append(b);}
+ if(model.selected){const desc=descriptions[model.selected];if(desc){document.getElementById('selectedTitle').textContent=desc[0];document.getElementById('selectedText').textContent=desc[1]+' Състояние: '+(model.br[model.selected]?'включен':'изключен')+'.';}}
+ else{document.getElementById('selectedTitle').textContent='Избрано съоръжение · натисни QF върху схемата';document.getElementById('selectedText').textContent='Състоянието на всеки прекъсвач се вижда и в панела „Управление на прекъсвачите“.';}
+}
+function render(){
+ svg.replaceChildren(); const st=state();
+ if(model.scheme==='single')drawSingle(st);else if(model.scheme==='sectioned')drawSectioned(st);else drawDouble(st);
+ updateInfo(st);
+ for(const g of svg.querySelectorAll('[data-breaker-key]')){
+  const key=g.dataset.breakerKey;
+  const fn=()=>toggleBreaker(key);
+  g.addEventListener('click',fn);
+  g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}});
+ }
+ for(const g of svg.querySelectorAll('[data-info]')){
+  const fn=()=>{
+   document.getElementById('selectedTitle').textContent=g.getAttribute('aria-label');
+   document.getElementById('selectedText').textContent=g.dataset.info==='selector'?'Шинните разединители не се управляват ръчно в тази демонстрация. Изборът на шина се показва в учебните сценарии.':'Преобразува напрежение 110/20 kV; експлоатационният режим зависи от състоянието на прекъсвачите и допустимите товари.';
+  };
+  g.addEventListener('click',fn);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}});
+ }
+}
+for(const btn of document.querySelectorAll('[data-scheme]'))btn.addEventListener('click',()=>preset(btn.dataset.scheme,'normal'));
+for(const btn of document.querySelectorAll('[data-mode]'))btn.addEventListener('click',()=>{if(!btn.disabled)preset(model.scheme,btn.dataset.mode)});
+document.getElementById('toggleMotion').addEventListener('click',()=>{model.paused=!model.paused;document.getElementById('toggleMotion').textContent=model.paused?'▶ Пусни стрелките':'⏸ Пауза на стрелките';render()});
+preset('sectioned','normal');
+})();
+
+</script>
+</body>
+</html>

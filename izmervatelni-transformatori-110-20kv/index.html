@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="доцент д-р инж. Величко Атанасов">
+<meta name="description" content="Анимация 2.6. Измервателни трансформатори, остатъчни величини 3I0 и 3U0 и регистратор в подстанция 110/20 kV.">
+<title>Анимация 2.6 | Измервателни трансформатори, 3I₀, 3U₀ и регистратор</title>
+<style>
+:root {--ink:#172a38;--muted:#557080;--line:#cfdce3;--pale:#f3f7f9;--blue:#12628a;--navy:#123a57;--teal:#007f78;--fault:#b63933;--ok:#23866c;--amber:#b67c1a;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#eff3f5;font-family:Arial,'Segoe UI',sans-serif;line-height:1.45}
+main{max-width:1510px;margin:0 auto;padding:18px 22px 28px}
+.top{background:linear-gradient(115deg,#123a57,#186782);border-radius:13px 13px 0 0;color:#fff;padding:19px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top h1{font-size:clamp(20px,2.1vw,30px);margin:0 0 6px;font-weight:780}.top p{margin:0;color:#c9e6ef;font-size:14px}.top .no{letter-spacing:.08em;text-transform:uppercase;background:#f4f9fc1c;border:1px solid #aacad260;border-radius:6px;padding:8px 11px;font-size:12px;font-weight:bold}
+.toolbar{padding:10px 12px;border:1px solid var(--line);border-top:0;background:#fff;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toolbar .sep{height:27px;border-left:1px solid #d5e0e6;margin:0 3px}
+button{border:1px solid #b7cbd6;background:white;color:#274459;padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:700;font-size:13px}
+button:hover{background:#e8f4f8}button:focus-visible{outline:3px solid #ffbd51;outline-offset:2px}
+button[aria-pressed=true]{background:#dceef4;border-color:#1b789e;color:#154e6b}
+button.alarm[aria-pressed=true]{background:#ffe9e6;border-color:var(--fault);color:#94302e}
+button.small{font-size:12px;padding:7px 10px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#edf5f7;color:#23566e;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.pill .dot{width:7px;height:7px;background:var(--ok);border-radius:50%}
+.workspace{display:grid;grid-template-columns:minmax(0,1.43fr) minmax(340px,0.87fr);gap:13px;margin-top:13px;align-items:start}
+.col{display:grid;gap:13px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden;box-shadow:0 1px 5px #1a455014}
+.panel>header{font-weight:750;font-size:15px;padding:11px 15px;background:#eaf1f5;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.panel>header span{font-size:11px;color:#567485;font-weight:500}.pbody{padding:12px 14px}
+svg{display:block;width:100%;height:auto}.one-line .wire{stroke:#243b49;stroke-width:3;fill:none;stroke-linecap:square;stroke-linejoin:round}.one-line .secondary{stroke:#217da3;stroke-width:2;fill:none;stroke-dasharray:6 5}
+svg text{font-family:Arial,'Segoe UI',sans-serif}.hotspot{cursor:pointer;transition:opacity .15s}.hotspot:hover{opacity:.68}.hotspot:focus{outline:none;filter:drop-shadow(0 0 3px #f4a200)}
+.flow{stroke:#1c9a7e;stroke-width:4;stroke-dasharray:7 32;animation:travel 1.65s linear infinite;fill:none;opacity:.85}
+@keyframes travel{to{stroke-dashoffset:-78}}
+.paused .flow{animation-play-state:paused}.no-flow .flow{opacity:0}
+.caption{font-size:11px;color:#627e8c;border-top:1px solid #e6edf1;padding:8px 12px}
+.focusgrid{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.focusgrid button{flex:1;min-width:120px;padding:8px 6px;font-size:12px}
+.focus-sheet{min-height:220px;border:1px solid #e1eaef;border-radius:6px;background:#fbfdff}
+.detail-desc{font-size:13px;color:#365464;background:#f5f9fa;border:1px solid #e0e9ed;border-radius:6px;padding:9px 12px;margin:10px 0 0}
+.photo-frame{position:relative;background:#e8eff3;min-height:245px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo-frame img{display:none;width:100%;height:265px;object-fit:cover;object-position:center;background:#eaf0f2}.photo-frame img.ready{display:block}.photo-frame img.ready + .photo-error{display:none}
+.photo-error{display:flex;position:relative;min-height:265px;align-items:center;justify-content:center;text-align:center;padding:16px;color:#50697c;background:linear-gradient(145deg,#ecf2f5,#dce7ed);flex-direction:column;gap:12px}
+.photo-frame.failed img{display:none}.photo-frame.failed .photo-error{display:flex}
+.photocap{padding:9px 12px;font-size:12px;color:#4b6a7c;border-top:1px solid #d9e3e8}
+.photocap a,.sources a{color:#136b96;text-decoration:underline;text-underline-offset:2px}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px}
+.metric{background:#f5f9fb;border:1px solid #e2ebef;border-radius:7px;text-align:center;padding:10px 4px 9px}
+.metric small{font-size:11px;color:#58788a;display:block;margin-bottom:4px}.metric b{font-size:20px;white-space:nowrap;letter-spacing:-.3px}.metric b.alert{color:#b43e31}
+.meterline{display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid #edf2f5}.meterline b{font-variant-numeric:tabular-nums}
+.state{font-weight:800;font-size:14px;padding:9px 11px;border-radius:6px;background:#eaf5ee;color:#167052;margin:9px 0}.state.fault{background:#fff0eb;color:#ad302b}.state.warning{background:#fff3dc;color:#9b650c}
+.explain{padding:12px 15px;min-height:198px}.explain h3{margin:0 0 7px;font-size:18px;color:#1b536f}.explain p{margin:0 0 9px;font-size:13.5px}.explain ul{margin:4px 0 8px;padding-left:22px;font-size:13px}.explain li{margin:5px 0}.explain .careful{border-left:3px solid #d29926;background:#fff9eb;padding:7px 9px;font-size:12px}
+.scope-wrap{padding:4px 13px 10px;background:#fff}canvas{width:100%;height:190px;display:block;border:1px solid #e0e9ec;background:#fcfdfe;border-radius:5px}
+.scopelegend{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:11px;padding:7px 0;color:#536d7c}.scopelegend span::before{content:'—';font-size:18px;font-weight:900;margin-right:4px}.scopelegend .a{color:#ca6245}.scopelegend .b{color:#2662aa}.scopelegend .c{color:#258a77}.scopelegend .residual{color:#a348aa}
+.events{font-size:12px;border-collapse:collapse;width:100%}.events th,.events td{text-align:left;padding:7px 8px;border-bottom:1px solid #e4ecf1}.events th{color:#4b6979;background:#f5f8fa}.events td:first-child{font-family:Consolas,monospace;white-space:nowrap}
+.sources{padding:10px 16px 13px;border-top:1px solid var(--line);background:#fafcfd;font-size:11px;line-height:1.55;color:#5d7180}
+.endnotes{font-size:12px;color:#566b78;margin-top:13px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:12px 16px}.endnotes b{color:#1d516f}
+.footer{margin:12px 0 0;text-align:center;font-size:12px;color:#657b88}
+@media (max-width:1100px){.workspace{grid-template-columns:1fr}.photo-frame img{height:240px}}
+@media (max-width:600px){main{padding:8px}.top{padding:14px}.toolbar{gap:5px}.toolbar .sep{display:none}button{padding:8px 10px;font-size:12px}.metric b{font-size:17px}.focusgrid button{min-width:105px}}
+@media (prefers-reduced-motion: reduce){.flow{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+ <div><h1>Измервателни трансформатори, 3I₀ и 3U₀</h1><p>Анимация 2.6 · Подстанция 110/20 kV · Измервания, защити и регистратори</p></div>
+ <div class="no">УЧЕБЕН ИНЖЕНЕРЕН МОДЕЛ</div>
+</div>
+<div class="toolbar" role="group" aria-label="Режим на мрежата">
+ <button id="normalBtn" aria-pressed="true" onclick="setScenario('normal')">Нормален режим</button>
+ <button id="faultBtn" class="alarm" aria-pressed="false" onclick="setScenario('earth')">Земно съединение · фаза A</button>
+ <button id="ctOpenBtn" class="alarm" aria-pressed="false" onclick="setScenario('ctopen')">Опасност: отворена верига на ТТ</button>
+ <div class="sep"></div>
+ <button id="motionBtn" onclick="toggleMotion()" aria-pressed="true">⏸ Пауза</button>
+ <button onclick="resetAll()">↺ Начало</button>
+ <span class="pill"><span class="dot"></span> Учебни стойности · 50 Hz</span>
+</div>
+<div class="workspace">
+ <div class="col">
+  <div class="panel one-line">
+    <header>Принципна връзка между измервателните трансформатори и защитата <span>избери елемент от схемата</span></header>
+    <div class="pbody">
+     <svg id="overview" viewBox="0 0 1040 296" role="img" aria-label="Еднолинейна схема 110 киловолта, силов трансформатор 110 на 20, измервателни трансформатори и реле">
+      <rect x="4" y="7" width="337" height="267" rx="8" fill="#f2f7fa" stroke="#d7e4eb"/><rect x="351" y="7" width="686" height="267" rx="8" fill="#f7fafb" stroke="#d7e4eb"/>
+      <text x="19" y="29" fill="#194c6d" font-size="16" font-weight="800">ОРУ 110 kV</text><text x="366" y="29" fill="#194c6d" font-size="16" font-weight="800">РУ 20 kV / измервателни вериги</text>
+      <text x="38" y="95" font-size="13" font-weight="700" fill="#4f6b7b">Линия 110 kV</text>
+      <path d="M35 119H271" class="wire"/><path class="flow" d="M35 119H271"/>
+      <g class="hotspot" data-focus="ct" tabindex="0" role="button" aria-label="Измервателен трансформатор на ток ТТ 110 kV"><circle cx="154" cy="119" r="18" fill="#fff" stroke="#236888" stroke-width="3"/><circle cx="154" cy="119" r="7" fill="none" stroke="#236888" stroke-width="2"/><text x="154" y="83" text-anchor="middle" font-size="12" font-weight="bold">ТТ 110 kV</text></g>
+      <g class="hotspot" data-focus="vt" tabindex="0" role="button" aria-label="Напреженов трансформатор НТ 110 kV"><path d="M102 119V170" class="wire"/><circle cx="102" cy="183" r="12" fill="#fff" stroke="#247e9d" stroke-width="2.5"/><path d="M96 197L108 197M92 204H112M98 211H106" stroke="#246b88" stroke-width="2"/><text x="44" y="225" font-size="12" font-weight="bold">НТ / CCVT</text></g>
+      <g class="hotspot" data-focus="ct" tabindex="0" role="button" aria-label="Силов трансформатор 110 на 20 kV"><path d="M260 119H295" class="wire"/><circle cx="292" cy="119" r="25" fill="white" stroke="#b68744" stroke-width="2.8"/><circle cx="316" cy="119" r="25" fill="none" stroke="#b68744" stroke-width="2.8"/><text x="294" y="169" font-size="12" text-anchor="middle" font-weight="bold">Т1 · 110/20 kV</text></g>
+      <path d="M341 119H1004" class="wire"/><path class="flow" d="M341 119H1004"/><text x="440" y="98" font-size="13" font-weight="bold">Шини и извод 20 kV</text>
+      <g class="hotspot" data-focus="i0" tabindex="0" role="button" aria-label="Три фазни токови трансформатора"><circle cx="564" cy="119" r="15" fill="#fff" stroke="#1c7d91" stroke-width="3"/><text x="564" y="87" text-anchor="middle" font-size="12" font-weight="700">3 × ТТ</text></g>
+      <g class="hotspot" data-focus="i0" tabindex="0" role="button" aria-label="Трансформатор за остатъчен ток CBCT"><ellipse cx="690" cy="119" rx="21" ry="34" fill="#e6f4f6" stroke="#008475" stroke-width="4"/><text x="690" y="71" font-size="12" text-anchor="middle" font-weight="700">CBCT</text></g>
+      <g id="faultMark" style="display:none"><path d="M855 119V188" stroke="#c53a39" stroke-width="4"/><circle cx="855" cy="119" r="8" fill="#e55b45" stroke="#fff" stroke-width="2"/><path d="M845 190L865 190M849 198L861 198M853 206H857" stroke="#c53a39" stroke-width="3"/><text x="867" y="179" fill="#b63631" font-size="12" font-weight="700">Земно съединение</text></g>
+      <path d="M563 136V228H729" class="secondary"/><path d="M690 151V228H729" class="secondary"/><path d="M421 119V180" class="wire"/><circle cx="421" cy="190" r="11" fill="white" stroke="#1c7d91" stroke-width="2"/><path d="M421 201V228H729" class="secondary"/>
+      <rect x="729" y="210" width="214" height="54" rx="6" fill="#e9f2f6" stroke="#93b8c8" stroke-width="1.7"/>
+      <text x="837" y="230" font-weight="bold" text-anchor="middle" font-size="14" fill="#164c6d">Релейна защита / IED</text><text x="837" y="248" text-anchor="middle" font-size="11" fill="#537283">IA, IB, IC · I₀ · U₀ · събития</text>
+      <text x="497" y="254" font-size="12" fill="#2a7b9d" font-weight="700">Вторични измервателни вериги</text>
+      <path d="M944 236H995" stroke="#1a7d96" stroke-width="2.5" stroke-dasharray="5 5"/><text x="994" y="224" font-size="11" text-anchor="end" fill="#316e80">SCADA</text>
+     </svg>
+    </div>
+    <div class="caption">Черно: първични електрически връзки · син пунктир: вторични измервателни вериги · зелено движение: условна посока на потока на мощност (не движение на електрони).</div>
+  </div>
+  <div class="panel">
+   <header>Детайл на измерването <span>схематичен разрез</span></header>
+   <div class="pbody">
+    <div class="focusgrid" role="group" aria-label="Измервателен принцип">
+      <button data-focus="ct" aria-pressed="true">Токов трансформатор</button>
+      <button data-focus="vt" aria-pressed="false">Напреженов трансформатор</button>
+      <button data-focus="i0" aria-pressed="false">3I₀ / CBCT</button>
+      <button data-focus="u0" aria-pressed="false">3U₀ / отворен Δ</button>
+      <button data-focus="rec" aria-pressed="false">Регистратор</button>
+    </div>
+    <div class="focus-sheet"><svg id="detailSvg" viewBox="0 0 880 255" aria-label="Детайл на избраното измерване"></svg></div>
+    <div class="detail-desc" id="smallInfo"></div>
+   </div>
+  </div>
+  <div class="panel">
+   <header>Осцилограма на фазните токове и 3I₀ <span>илюстративен запис; не е реално измерване</span></header>
+   <div class="scope-wrap"><canvas id="scope" width="930" height="230" aria-label="Осцилограма фазни токове и остатъчен ток"></canvas>
+     <div class="scopelegend"><span class="a">I A</span><span class="b">I B</span><span class="c">I C</span><span class="residual">3I₀</span><span>Маркерът показва условно време</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="col">
+  <div class="panel">
+   <header>Реално съоръжение <span>фотография от Wikimedia Commons</span></header>
+   <div class="photo-frame" id="photoFrame">
+    <img id="photo" alt="Реална фотография на измервателен трансформатор" src="https://upload.wikimedia.org/wikipedia/commons/0/03/SF6_current_transformer_TGFM-110_Russia.jpg" onload="this.classList.add('ready')" onerror="this.classList.remove('ready');this.parentElement.classList.add('failed')"/>
+    <div class="photo-error"><svg viewBox="0 0 310 150" width="310" height="150" style="max-width:100%" aria-hidden="true"><defs><linearGradient id="towerfill" x1="0" x2="1"><stop stop-color="#b9c9d1"/><stop offset=".5" stop-color="#eef2f4"/><stop offset="1" stop-color="#9baeb9"/></linearGradient></defs><rect x="55" y="126" width="200" height="9" fill="#8da3af"/><g fill="url(#towerfill)" stroke="#587485" stroke-width="2"><rect x="83" y="89" width="40" height="36" rx="4"/><rect x="176" y="89" width="40" height="36" rx="4"/><rect x="89" y="31" width="27" height="62" rx="7"/><rect x="182" y="31" width="27" height="62" rx="7"/><ellipse cx="102" cy="27" rx="30" ry="13"/><ellipse cx="195" cy="27" rx="30" ry="13"/></g><g stroke="#617f91" stroke-width="3"><path d="M85 47H117M85 58H117M85 69H117M85 80H117M178 47H210M178 58H210M178 69H210M178 80H210"/></g><path d="M102 13V5H195V13" fill="none" stroke="#597789" stroke-width="3"/></svg><span>Технически заместител · реалната фотография се зарежда при интернет връзка</span></div>
+    <div class="photo-error">Фотографията изисква интернет връзка. Принципната схема и всички измервания работят и офлайн.</div>
+   </div>
+   <div class="photocap"><b id="photoName">ТТ 110 kV, газоизолиран</b><div id="photoLicense"></div></div>
+  </div>
+  <div class="panel">
+   <header>Измервания към релето и SCADA <span>примерни стойности, първична страна</span></header>
+   <div class="pbody">
+    <div class="metric-grid">
+      <div class="metric"><small>3I₀ = IA + IB + IC</small><b id="mi0">0 A</b></div>
+      <div class="metric"><small>3U₀ = UA + UB + UC</small><b id="mu0">0 kV</b></div>
+      <div class="metric"><small>Честота</small><b>50 Hz</b></div>
+    </div>
+    <div class="meterline"><span>Фазен ток IA</span><b id="mia">150 A</b></div>
+    <div class="meterline"><span>Фазен ток IB</span><b id="mib">150 A</b></div>
+    <div class="meterline"><span>Фазен ток IC</span><b id="mic">150 A</b></div>
+    <div class="meterline"><span>Измерване от ТТ</span><b id="ctRatio">примерно 600/1 A</b></div>
+    <div class="meterline"><span>Статус на земна защита</span><b id="relayState">няма пускане</b></div>
+    <div class="state" id="state">Нормален режим · няма установено земно съединение</div>
+    <div class="small" style="font-size:11px;color:#687f8c">3U₀ е показано като първичен еквивалент. При реално измерване стойностите и уставките зависят от схемата на НТ и релето.</div>
+   </div>
+  </div>
+  <div class="panel">
+    <header>Предназначение, измервания и особености <span>според избрания елемент</span></header>
+    <div class="explain" id="explanation"></div>
+  </div>
+  <div class="panel">
+    <header>Регистратор на събития <span>учебен дневник</span></header>
+    <div class="pbody" style="padding:0 9px 8px"><table class="events"><thead><tr><th>Време</th><th>Запис</th></tr></thead><tbody id="eventBody"></tbody></table></div>
+  </div>
+ </div>
+</div>
+<div class="endnotes"><b>За безопасното тълкуване:</b> Измервателните трансформатори и релето са различни устройства. Конвенционален ТТ с протичащ първичен ток никога не се оставя с отворена вторична верига. CBCT трябва да обхваща трите фазни проводника съгласно проекта; трасето на екраните и заземителните връзки влияе върху коректното измерване. Това е илюстративна схема, не оперативна инструкция и не модел за задаване на уставки.</div>
+<div class="sources"><b>Източници:</b> ABB, <a href="https://techdoc.relays.protection-control.abb/r/REF615-Product-Guide/5.0-FP1-IEC/en-US/Inputs-and-outputs" target="_blank" rel="noopener">REF615 – Inputs and outputs</a> и <a href="https://techdoc.relays.protection-control.abb/r/REF615-Application-Manual/5.0-FP1-IEC/en-US/Functional-diagrams" target="_blank" rel="noopener">Functional diagrams</a>. Фотография ТТ: <a href="https://commons.wikimedia.org/wiki/File:SF6_current_transformer_TGFM-110_Russia.jpg" target="_blank" rel="noopener">Vivan755, CC BY-SA 3.0</a>; фотография CCVT: <a href="https://commons.wikimedia.org/wiki/File:Substation_CCVT.jpg" target="_blank" rel="noopener">Yoshieslunchbox, CC BY-SA 4.0</a>. Фотографиите са непроменени и имат самостоятелни лицензи.</div>
+<div class="footer">© 2026 доцент д-р инж. Величко Атанасов · Интерактивни учебни материали · Оригинални инженерни схеми</div>
+</main>
+<script>
+'use strict';
+const NS='http://www.w3.org/2000/svg';
+const defs={
+ ct:{title:'Токов трансформатор (ТТ)',body:'Преобразува първичния ток до стандартизиран вторичен сигнал за измерване и релейна защита. Измервателните и защитните ядра могат да имат различни класове и характеристики.',list:['Примерно отношение 600/1 A; не е паспортна характеристика на снимката.','В релейната защита се използват вторичните токове IA, IB, IC.','Отворена вторична верига на конвенционален ТТ при ток в първичната е опасна.'],note:'Снимката показва действителен газоизолиран ТТ 110 kV, а не стандартен ТТ 20 kV.'},
+ vt:{title:'Напреженов трансформатор (НТ)',body:'Осигурява сигнал, пропорционален на фазното или линейното напрежение, за измерване, синхронизация, защита и регистриране.',list:['НТ може да е индуктивен, капацитивен или да се използва измервателен сензор, според уредбата.','Вторичните вериги са със съответни защити и заземяване според проекта.','Фотографията е на капацитивен НТ (CCVT), използван като реален конструктивен пример.'],note:'Не всички НТ в подстанции 110/20 kV имат еднаква конструкция.'},
+ i0:{title:'Остатъчен ток 3I₀ и CBCT',body:'Остатъчният ток е векторната сума от трите фазови тока. Измерва се чрез три фазни ТТ или директно със специален трансформатор, обхващащ трите фазови проводника.',list:['При идеален нормален трифазен режим сумата е нула.','При земно съединение остатъчният ток може да се използва за пускане на земната защита.','CBCT е особено полезен за чувствително измерване на малки остатъчни токове.'],note:'При CBCT правилното прокарване на кабелните екрани е важно; показаният тороид е принципен разрез.'},
+ u0:{title:'Остатъчно напрежение 3U₀',body:'3U₀ се определя от векторната сума на фазните напрежения или от предвидена схема на напреженовите трансформатори, например отворен триъгълник.',list:['При симетричен режим идеалната сума е нула.','При земно съединение се появява остатъчно напрежение, като величината зависи от режима на неутралата и мястото на повредата.','Векторната насочена земна защита може да използва 3I₀, 3U₀ и ъгъла между тях.'],note:'Показаната стойност е условна и е приведена към първичното напрежение.'},
+ rec:{title:'Цифров регистратор / IED / SCADA',body:'Регистраторът и цифровата релейна защита получават аналогови сигнали и дискретни състояния. Те записват събития, осцилограми и аларми, а чрез телемеханика предоставят данните на диспечера.',list:['Следят се I, U, P, Q, cosφ, f и електроенергия при съответните измервателни входове.','При повреда са особено полезни 3I₀, 3U₀, фазовите ъгли, времето и състоянието на прекъсвачите.','Входовете I₀/U₀ и начинът на изчисление зависят от избраната конфигурация на релето.'],note:'Сценариите са учебни и не представляват реални осцилограми от подстанция.'}
+};
+let focus='ct',scenario='normal',moving=true,position=0,last=0;
+const $=id=>document.getElementById(id);
+const imageCT='https://upload.wikimedia.org/wikipedia/commons/0/03/SF6_current_transformer_TGFM-110_Russia.jpg';
+const imageVT='https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Substation_CCVT.jpg/500px-Substation_CCVT.jpg';
+function setFocus(f){focus=f;document.querySelectorAll('[data-focus]').forEach(x=>{x.setAttribute('aria-pressed',String(x.dataset.focus===focus))});let d=defs[f];$('explanation').innerHTML=`<h3>${d.title}</h3><p>${d.body}</p><ul>${d.list.map(x=>`<li>${x}</li>`).join('')}</ul><div class="careful">${d.note}</div>`;drawDetail();updatePhoto();}
+function setScenario(s){scenario=s;for(let [n,v] of [['normalBtn','normal'],['faultBtn','earth'],['ctOpenBtn','ctopen']])$(n).setAttribute('aria-pressed',String(s===v));$('faultMark').style.display=s==='earth'?'':'none';let earth=s==='earth';$('mi0').textContent=earth?'220 A':'0 A';$('mu0').textContent=earth?'2,4 kV':'0 kV';$('mia').textContent=earth?'370 A':'150 A';$('mib').textContent='150 A';$('mic').textContent='150 A';$('mi0').className=earth?'alert':'';$('mu0').className=earth?'alert':'';$('relayState').textContent=earth?'остатъчен ток – сигнал за проверка':'няма пускане';$('state').className='state'+(s==='earth'?' fault':s==='ctopen'?' warning':'');$('state').textContent=s==='earth'?'Земно съединение · появяват се 3I₀ и 3U₀':s==='ctopen'?'Опасност · вторичната верига на ТТ НЕ трябва да се отваря':'Нормална работа · симетрични фазни токове';const logs={normal:[['00:00.000','Захранен извод · нормална работа'],['00:00.020','ТТ и НТ подават измервателни сигнали'],['00:00.040','Регистратор: 3I₀ ≈ 0, 3U₀ ≈ 0']],earth:[['00:00.000','Захранен извод · нормална работа'],['00:00.080','Учебно еднофазно земно съединение · фаза A'],['00:00.083','Остатъчен ток 3I₀ = 220 A'],['00:00.086','Остатъчно напрежение 3U₀ = 2,4 kV'],['00:00.090','Регистрирани осцилограма и аларма – учебна симулация']],ctopen:[['00:00.000','Предупреждение за вторичната верига на ТТ'],['00:00.015','Опасно пренапрежение – възможно при отваряне'],['00:00.025','Изисква се безопасно изпълнение по инструкция; не се симулира операция']]};$('eventBody').innerHTML=logs[s].map(([t,msg])=>`<tr><td>${t}</td><td>${msg}</td></tr>`).join('');drawDetail();drawScope();}
+function updatePhoto(){let photo=$('photo'),f=$('photoFrame');f.classList.remove('failed');const isVT=focus==='vt'||focus==='u0';photo.classList.remove('ready');photo.src=isVT?imageVT:imageCT;$('photoName').textContent=isVT?'Капацитивен напреженов трансформатор CCVT':'Газоизолиран токов трансформатор 110 kV';$('photoLicense').innerHTML=isVT?'Автор: <a href="https://commons.wikimedia.org/wiki/File:Substation_CCVT.jpg" target="_blank" rel="noopener">Yoshieslunchbox</a> · CC BY-SA 4.0':'Автор: <a href="https://commons.wikimedia.org/wiki/File:SF6_current_transformer_TGFM-110_Russia.jpg" target="_blank" rel="noopener">Vivan755</a> · CC BY-SA 3.0';}
+function node(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e;}
+function tx(p,x,y,s,weight='normal',color='#315466',anchor='middle'){let t=node('text',{x,y,'text-anchor':anchor,'font-size':s,fill:color,'font-weight':weight},p);return t;}
+function textLine(p,x,y,str,s=13,weight='normal',color='#315466',anchor='middle'){let t=tx(p,x,y,s,weight,color,anchor);t.textContent=str;}
+function path(p,d,color='#29495c',w=2,dash=''){return node('path',{d,fill:'none',stroke:color,'stroke-width':w,'stroke-dasharray':dash},p)}
+function drawDetail(){const s=$('detailSvg');s.innerHTML='';node('rect',{x:0,y:0,width:880,height:255,fill:'#fbfdff'},s);
+ if(focus==='ct'||focus==='i0'){
+   textLine(s,22,26,'Трифазен извод 20 kV',14,'bold','#1c536e','start');
+   [76,115,154].forEach((y,i)=>{path(s,`M42 ${y}H787`,'#2f424e',3);textLine(s,20,y+4,['A','B','C'][i],15,'bold','#234c63');node('circle',{cx:265,cy:y,r:17,fill:'#fff',stroke:'#1a7398','stroke-width':3},s);node('circle',{cx:265,cy:y,r:6,fill:'none',stroke:'#1a7398','stroke-width':1.5},s);});
+   node('ellipse',{cx:440,cy:115,rx:38,ry:84,fill:'#ddf1f0',stroke:'#168377','stroke-width':4,'fill-opacity':'.65'},s);
+   textLine(s,265,50,'3 фазни ТТ',14,'bold','#17668a');textLine(s,440,23,'CBCT',14,'bold','#077b6b');
+   path(s,'M265 178V214H720','#227ca0',2,'6 5');path(s,'M440 197V231H720','#078878',2,'6 5');node('rect',{x:713,y:196,width:145,height:48,rx:5,fill:'#edf4f7',stroke:'#a4c4d2'},s);textLine(s,786,216,'Входове към реле',12,'bold');textLine(s,786,235,'IA, IB, IC; I₀',12);textLine(s,368,243,'3I₀ = IA + IB + IC',14,'bold','#1c667e');
+   if(scenario==='earth'){node('circle',{cx:594,cy:76,r:8,fill:'#d0463b'},s);path(s,'M594 76V218','#c43832',3);textLine(s,601,222,'Земно съединение',12,'bold','#ae2f2c','start');}
+ } else if(focus==='vt'||focus==='u0'){
+    textLine(s,25,26,'Фазни напрежения 20 kV',14,'bold','#1c536e','start');[75,117,159].forEach((y,i)=>{path(s,`M38 ${y}H670`,'#3b4954',3);textLine(s,19,y+5,['A','B','C'][i],15,'bold');let x=160+i*165;path(s,`M${x} ${y}V218`,'#397996',2.2);node('circle',{cx:x,cy:y+40,r:17,fill:'#fff',stroke:'#397996','stroke-width':2.4},s);node('circle',{cx:x,cy:y+60,r:17,fill:'#fff',stroke:'#397996','stroke-width':2.4},s);});
+    textLine(s,339,243,'НТ → вторични напрежения',14,'bold','#1c667e');path(s,'M670 76V218H754','#397996',2,'6 5');node('rect',{x:722,y:169,width:139,height:58,rx:5,fill:'#edf4f7',stroke:'#a4c4d2'},s);textLine(s,791,192,'3U₀ / U₀',15,'bold');textLine(s,791,212,'към реле',12);
+    if(focus==='u0'){textLine(s,330,49,'Отворен триъгълник: три вторични намотки на НТ',12,'bold','#85682a');}
+ } else {
+    textLine(s,70,50,'ИЗМЕРВАНИЯ И СЪБИТИЯ',17,'bold','#194e6e','start');node('rect',{x:54,y:84,width:200,height:93,rx:8,fill:'#e8f5f6',stroke:'#247c8b','stroke-width':2},s);textLine(s,154,112,'ТТ / НТ',19,'bold');textLine(s,154,139,'IA IB IC · UA UB UC',13);textLine(s,154,160,'I₀ · U₀',14,'bold');path(s,'M254 130H364','#207c93',3,'6 6');node('rect',{x:364,y:84,width:202,height:93,rx:8,fill:'#e7f0f8',stroke:'#247c8b','stroke-width':2},s);textLine(s,465,112,'IED / регистратор',18,'bold');textLine(s,465,140,'Осцилограма + журнал',13);textLine(s,465,161,'аларми и време',13);path(s,'M566 130H680','#207c93',3,'6 6');node('rect',{x:680,y:84,width:164,height:93,rx:8,fill:'#edf4f7',stroke:'#247c8b','stroke-width':2},s);textLine(s,762,115,'SCADA',18,'bold');textLine(s,762,140,'Телемеханика',13);textLine(s,762,160,'диспечер',13);textLine(s,444,226,'Реални съобщения и уставки се определят от конкретния обект',12,'normal','#68808f');
+ }
+}
+function drawScope(progress=position){const canvas=$('scope'),ctx=canvas.getContext('2d');const W=canvas.width,H=canvas.height;ctx.clearRect(0,0,W,H);const px=47,py=22,plotW=W-68,plotH=H-62,base=py+plotH/2;
+ ctx.strokeStyle='#edf2f4';ctx.lineWidth=1;for(let i=0;i<6;i++){let x=px+i*plotW/5;ctx.beginPath();ctx.moveTo(x,py);ctx.lineTo(x,py+plotH);ctx.stroke();}for(let j=0;j<=4;j++){let y=py+j*plotH/4;ctx.beginPath();ctx.moveTo(px,y);ctx.lineTo(px+plotW,y);ctx.stroke();}ctx.strokeStyle='#829ba9';ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px,py+plotH);ctx.moveTo(px,base);ctx.lineTo(px+plotW,base);ctx.stroke();ctx.fillStyle='#54707e';ctx.font='13px Arial';ctx.fillText('I (A)',6,19);ctx.fillText('t (s)',W-43,H-12);ctx.fillText('0',px-10,H-18);ctx.fillText('0,20',W-78,H-18);
+ const earth=scenario==='earth';const colors=['#c76b52','#2069b3','#2f8b79','#a044a0'];const arrays=[[],[],[],[]];const TAU=Math.PI*2;const max=530;
+ for(let k=0;k<700;k++){let t=(k/699)*.2;let ampA=150+(earth&&t>=.08?220:0);let phase=TAU*50*t;let currents=[ampA*Math.sin(phase),150*Math.sin(phase-TAU/3),150*Math.sin(phase+TAU/3)];let i0=currents.reduce((a,b)=>a+b,0);[...currents,i0].forEach((v,j)=>arrays[j].push([px+(t/.2)*plotW,base-v/max*(plotH*.46)]));}
+ arrays.forEach((v,j)=>{ctx.beginPath();ctx.lineWidth=j===3?2.8:1.6;ctx.strokeStyle=colors[j];if(j===3)ctx.setLineDash([6,3]);else ctx.setLineDash([]);v.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();});ctx.setLineDash([]);
+ if(earth){let x=px+.08/.2*plotW;ctx.setLineDash([4,3]);ctx.strokeStyle='#be3d32';ctx.beginPath();ctx.moveTo(x,py);ctx.lineTo(x,py+plotH);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ae332d';ctx.fillText('земно съединение',x+5,35);}
+ let xc=px+progress*plotW;ctx.strokeStyle='#4b5864';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(xc,py);ctx.lineTo(xc,py+plotH);ctx.stroke();}
+function toggleMotion(){moving=!moving;$('motionBtn').textContent=moving?'⏸ Пауза':'▶ Продължи';$('motionBtn').setAttribute('aria-pressed',String(moving));document.body.classList.toggle('paused',!moving);if(moving)$('overview').unpauseAnimations();else $('overview').pauseAnimations();}
+function resetAll(){if(!moving)toggleMotion();position=0;setFocus('ct');setScenario('normal');}
+function animationFrame(t){if(!last)last=t;if(moving){position=(position+(t-last)/5400)%1;drawScope(position);}last=t;requestAnimationFrame(animationFrame);}
+document.querySelectorAll('button[data-focus]').forEach(b=>b.addEventListener('click',()=>setFocus(b.dataset.focus)));
+document.querySelectorAll('.hotspot').forEach(g=>{g.addEventListener('click',()=>setFocus(g.dataset.focus));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setFocus(g.dataset.focus)}})});
+setFocus('ct');setScenario('normal');requestAnimationFrame(animationFrame);
+</script>
+</body>
+</html>

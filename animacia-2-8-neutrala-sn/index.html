@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="доцент д-р инж. Величко Атанасов">
+<meta name="description" content="Анимация 2.8 – четири инженерни схеми на режима на неутралата на мрежи 20/10 kV, устройства, земни съединения, измервания и експлоатационни рискове.">
+<title>Анимация 2.8 · Неутрала СН – ток при земно съединение и растителност</title>
+<style>
+:root{--ink:#152939;--navy:#132e41;--line:#cbd6dd;--soft:#f5f8fa;--muted:#546a79;--blue:#17678e;--cyan:#1b8594;--red:#b83837;--amber:#ad6d1c;--green:#10776a;--earth:#756046}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eef3f6;color:var(--ink);font:14.5px/1.53 "Segoe UI",Arial,sans-serif}a{color:#17668e}button{font-family:inherit;cursor:pointer}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #eead4b;outline-offset:3px}header{background:#153348;color:white;border-bottom:3px solid #4b96af}header .inside{max-width:1520px;margin:auto;padding:17px 18px 15px}header h1{font-size:clamp(21px,2.1vw,30px);margin:0 0 4px;line-height:1.2;font-weight:760}header p{margin:0;color:#d9e7ed;font-size:13px}main{max-width:1520px;margin:0 auto;padding:15px 16px 21px}
+.modebar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:2px 0 11px}.modebtn{border:1px solid #bacbd4;background:#fff;border-radius:8px;min-height:64px;color:#1c4257;text-align:left;padding:10px 12px;transition:border-color .15s,background .15s,transform .15s}.modebtn:hover{border-color:#428ba6;background:#f8fcff}.modebtn.active{border:2px solid #1a6487;background:#e6f3f8;padding:9px 11px;box-shadow:0 3px 12px #164c6412}.modebtn small{display:block;color:#567282;font-weight:650;font-size:12px;letter-spacing:.01em}.modebtn strong{font-size:14.5px;line-height:1.32;display:block;margin-top:3px}.modebtn.active small{color:#145575}
+.actionbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin-bottom:12px}.switch{display:inline-flex;align-items:center;gap:9px;font-weight:740;cursor:pointer}.switch input{accent-color:#b53936;width:18px;height:18px;cursor:pointer}.actionbar .support{color:#54707e;font-size:12.5px}.actionbar .spacer{flex:1}.outlinebtn{border:1px solid #aebfcb;border-radius:6px;background:#fff;color:#164766;padding:7px 11px;font-size:12px;font-weight:760}.outlinebtn:hover{background:#e8f4f9}
+.layout{display:grid;grid-template-columns:minmax(0,1.64fr) minmax(332px,.9fr);gap:12px;align-items:start}.block{border:1px solid var(--line);border-radius:9px;background:#fff;box-shadow:0 2px 12px #18394a07;overflow:hidden}.blockhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#f9fbfc;border-bottom:1px solid #dce5eb;font-weight:760;font-size:14px}.blockhead .sub{font-size:12px;color:#5a7584;font-weight:600}.chart{padding:9px 10px 2px;position:relative}#mainSvg{width:100%;height:auto;display:block;touch-action:manipulation}.svgtext{font:650 16px "Segoe UI",Arial,sans-serif;fill:#1b3444}.svgsmall{font:13px "Segoe UI",Arial,sans-serif;fill:#526977}.svgtiny{font:11.5px "Segoe UI",Arial,sans-serif;fill:#637986}.svgheavy{font:760 17px "Segoe UI",Arial,sans-serif;fill:#23485d}.wire{fill:none;stroke:#1d2b37;stroke-width:3.3;stroke-linecap:square;stroke-linejoin:miter}.thick{stroke-width:5}.devicehot{cursor:pointer;outline:none}.devicehot:hover .devoutline{stroke:#137eaa;stroke-width:4}.hoverbubble{fill:#fff;stroke:#c9d9e1;stroke-width:1}.clicklabel{font:800 12px "Segoe UI",Arial,sans-serif;fill:#146b91}
+#branchStar,#branchZig,#groundR,#groundL,#groundOpen,#neutralFlow,#faultBranch,#faultRun,#isoCapFlow{display:none}.m-r #branchStar,.m-l #branchStar,.m-iso #branchStar,.m-zig #branchZig{display:inline}.m-r #groundR,.m-l #groundL,.m-iso #groundOpen{display:inline}.fault #faultBranch,.fault #faultRun{display:inline}.fault.m-r #neutralFlow,.fault.m-l #neutralFlow,.fault.m-zig #neutralFlow{display:inline}.fault.m-iso #isoCapFlow{display:inline}.m-zig .secY,.m-r .secD,.m-l .secD,.m-iso .secD{display:none}.fault #faultPath{stroke:#b53f3a}.m-iso #neutralWirePath{display:none}
+.energy{fill:none;stroke:#248275;stroke-width:3;stroke-dasharray:3 17;animation:powerflow 2.3s linear infinite}.faultpath{fill:none;stroke:#b83939;stroke-width:5;stroke-dasharray:8 15;animation:powerflow 1.15s linear infinite}.returnpath{fill:none;stroke:#b0802a;stroke-width:3.5;stroke-dasharray:5 16;animation:powerflow 1.8s linear infinite}@keyframes powerflow{to{stroke-dashoffset:-93}}.halt .energy,.halt .faultpath,.halt .returnpath{animation-play-state:paused}
+.svglegend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:4px 14px 12px;color:#486477;font-size:12px}.svglegend span::before{content:"";display:inline-block;width:21px;border-top:3px solid #243b49;margin-right:6px;vertical-align:middle}.svglegend .faultlg::before{border-color:#b83d3b;border-top-style:dashed}.svglegend .cplg::before{border-color:#b58127;border-top-style:dashed}.hintline{padding:8px 14px 11px;border-top:1px solid #e1e9ed;color:#36586b;background:#f6fafb;font-size:13px}.hintline b{color:#205877}
+.aside{padding:14px 16px}.asidetitle{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:9px}.asidetitle h2{font-size:20px;line-height:1.2;margin:0}.tag{border:1px solid #c5d4db;border-radius:5px;font-weight:750;font-size:11px;padding:3px 6px;color:#4b6a7c;background:#f9fcfd}.lead{font-size:14px;margin:5px 0 12px;color:#334d5e}.factrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}.fact{border:1px solid #d7e2e8;border-radius:6px;padding:9px;background:#f8fbfc;min-width:0}.fact b{font-size:22px;font-variant-numeric:tabular-nums;color:#175d7c;display:block;line-height:1.2}.fact small{font-size:11.5px;color:#5e7180;display:block;margin-top:3px}.fact .warnnum{color:#aa3e36}.scenario{border-left:3px solid #187d8e;background:#f0f7fa;padding:9px 11px;border-radius:3px;margin:10px 0}.scenario.faultstate{border-color:#b94336;background:#fff3f0}.scenario b{display:block;font-size:13px;margin-bottom:2px}.scenario p{margin:0;font-size:12.5px}.divider{height:1px;background:#dce7ec;margin:12px 0}.subheading{font-weight:770;font-size:14px;margin:0 0 7px}.detailbtn{background:#17698d;color:#fff;border:0;border-radius:6px;padding:10px 12px;font-size:13px;font-weight:800;width:100%;margin:7px 0 8px;cursor:pointer}.detailbtn:hover{background:#0e5674}.controls{border-top:1px solid #e1e7eb;padding-top:10px;margin-top:9px}.control{margin:9px 0}.control label{display:flex;justify-content:space-between;gap:7px;font-size:12px;font-weight:750}.control output{color:#135b7a}.control input[type=range]{width:100%;accent-color:#206d91;height:17px}.twoopt{display:flex;gap:6px;margin:6px 0}.twoopt button{flex:1;border:1px solid #b9ccd6;background:#fff;border-radius:5px;padding:7px 4px;font-size:12px;font-weight:750}.twoopt button.sel{background:#dceff6;border-color:#207c9e;color:#155a76}.modelnote{font-size:11.5px;color:#607584;margin-top:5px}.wideblocks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:12px 0}.pad{padding:14px 16px}.sectiontitle{font-size:17px;margin:0 0 8px}.sequence{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stage{border:1px solid #d7e3e7;border-radius:7px;padding:10px 11px;background:#f8fafb}.stage .n{color:#1f718f;font-weight:900;font-size:11px;letter-spacing:.06em}.stage strong{display:block;margin:4px 0;font-size:13px}.stage p{margin:0;font-size:12px;color:#526b7a}.fault .stage{background:#fffaf8}.fault .stage .n{color:#b43e37}.explainlist{margin:4px 0 0;padding-left:21px}.explainlist li{margin:7px 0;font-size:13.5px;line-height:1.5}.engineering{border-left:3px solid #bd8932;background:#fffaf0;margin:9px 0 0;padding:9px 11px;color:#775017;font-size:12.5px}.valuebox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}.val{background:#f7fafb;border:1px solid #d9e4e9;padding:9px;border-radius:6px}.val span{display:block;font-size:11.5px;color:#607382}.val strong{display:block;font-size:18px;color:#1d617f;font-variant-numeric:tabular-nums;margin:3px 0}.smallprint{font-size:12.5px;color:#536976}.footer{border-top:1px solid #d6e0e5;margin-top:12px;padding:12px 5px 4px;text-align:center;color:#5b7180;font-size:12px}.references{margin-top:11px;font-size:12px}.references a{white-space:normal}
+.dialogback{position:fixed;inset:0;background:#0a1e2bb8;display:none;align-items:center;justify-content:center;z-index:90;padding:18px}.dialogback.show{display:flex}.modal{background:#fff;border-radius:11px;max-width:970px;width:100%;max-height:min(90vh,920px);overflow:auto;box-shadow:0 28px 80px #071d2b66}.modalbar{position:sticky;top:0;background:#123448;color:#fff;padding:13px 17px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:2}.modalbar h2{font-size:19px;margin:0;line-height:1.25}.close{background:#fff;border:0;border-radius:6px;min-width:36px;height:36px;color:#143a4f;font-size:23px;font-weight:700;cursor:pointer}.modalcontent{padding:17px}.figureframe{background:#f9fbfc;border:1px solid #d9e4eb;border-radius:8px;padding:8px;overflow:hidden}.figureframe svg{width:100%;height:auto;display:block}.galleryphoto{display:none;margin:11px 0 0;gap:11px;border:1px solid #dce6ea;background:#fcfdfe;border-radius:7px;padding:10px}.galleryphoto.ready{display:grid;grid-template-columns:180px 1fr}.galleryphoto img{width:100%;height:150px;object-fit:contain;display:block;border-radius:4px;background:#edf2f5}.galleryphoto p{font-size:12px;color:#5b6e79;margin:4px 0}.modalgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.modalgrid h3{margin:13px 0 7px;font-size:15px}.modalgrid p,.modalgrid li{font-size:13px;color:#394e5e}.modalgrid li{margin:6px 0}.sourcetip{font-size:11.5px;color:#637c89;border-top:1px solid #d9e3ea;padding-top:11px;margin-top:13px}
+@media (max-width:1050px){.layout{grid-template-columns:1fr}.wideblocks{grid-template-columns:1fr}.sequence{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:740px){main{padding:10px}.modebar{grid-template-columns:repeat(2,minmax(0,1fr))}.modebtn{min-height:73px;padding:8px}.modebtn strong{font-size:12.5px}.modebtn small{font-size:11px}.modebtn.active{padding:7px}.asidetitle h2{font-size:18px}.chart{padding:1px}.blockhead{padding:9px 10px}.wideblocks{gap:9px}.modalcontent{padding:9px}.modalgrid{grid-template-columns:1fr}.galleryphoto.ready{grid-template-columns:105px 1fr}.galleryphoto img{height:110px}.fact b{font-size:19px}}@media(max-width:420px){.sequence{grid-template-columns:1fr}.valuebox{grid-template-columns:1fr 1fr}.modebtn{min-height:83px}.blockhead .sub{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.energy,.faultpath,.returnpath{animation:none}}
+
+/* Инженерна корекция v2: синя верига N–R_n–заземителна уредба и строго графично означение. */
+.m-r #branchStar .neutralLead,.m-r #groundR .neutralBlue{stroke:#0875b3;stroke-width:4.5}
+.m-r #groundR .devoutline{stroke:#0875b3;stroke-width:4;fill:#eff9ff}
+.m-r #groundR .resText,.m-r #branchStar .neutralMark{fill:#0875b3}
+.m-r #branchStar .neutralDot{fill:#0875b3}
+.m-r #neutralFlow{stroke:#0083ca;stroke-width:5.5;stroke-dasharray:2 16;animation:powerflow 1.1s linear infinite;marker-end:none;pointer-events:none}
+#earthLoop{display:none;fill:none;stroke:#ad8738;stroke-width:3.3;stroke-dasharray:4 13;animation:powerflow 2.1s linear infinite;pointer-events:none}
+.fault.m-r #earthLoop,.fault.m-zig #earthLoop{display:inline}
+#earthMark{display:none}.m-r #earthMark,.m-zig #earthMark{display:inline}
+#svgIR,#svgIF{display:none}.fault.m-r #svgIR,.fault.m-r #svgIF,.fault.m-zig #svgIF{display:inline}
+#svgIR{font:900 16px "Segoe UI",Arial,sans-serif;fill:#0875b3;paint-order:stroke;stroke:#fff;stroke-width:5px}
+#svgIF{font:800 15px "Segoe UI",Arial,sans-serif;fill:#a83c34;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.m-l #groundL .coilStroke{stroke:#174c69;stroke-width:4.4;stroke-linecap:round}
+.safetygrid{background:#f7fafc;border:1px solid #d5e5ee;border-left:3px solid #317395;border-radius:4px;padding:8px 10px;margin:9px 0;font-size:12px;color:#294c62}
+.safetygrid strong{font-weight:770}.safetygrid .formula{display:block;font-weight:770;color:#195c82;margin:3px 0}
+.safetygrid .warning{font-size:11.5px;color:#5a7282}
+.galleryphoto.ready{display:grid}.galleryphoto img.photofailed{display:none}.galleryphoto .fallback{font-size:11.5px;display:none;color:#795829}.galleryphoto.fallbackmode .fallback{display:block}
+@media (max-width:740px){.galleryphoto.ready{grid-template-columns:110px 1fr}.galleryphoto img{height:115px}}
+
+.galleryphoto .thumbslot{position:relative;display:grid;place-items:center;width:180px;min-height:145px;background:#e7f0f5;border:1px solid #d5e0e9;border-radius:4px;overflow:hidden;text-align:center}
+.galleryphoto .thumbslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .2s;background:#fff}
+.galleryphoto.loaded .thumbslot img{opacity:1}.galleryphoto.loaded .thumbmessage{display:none}
+.galleryphoto .thumbmessage{font-weight:750;font-size:12px;line-height:1.55;color:#376176;padding:9px}
+.galleryphoto .thumbmessage small{display:block;font-weight:450;font-size:10px;color:#537b8c}
+@media (max-width:740px){.galleryphoto .thumbslot{width:110px;min-height:115px}}
+
+/* Engineering SLD v3: dashed substation boundary, three-phase MV feeders and phase-earth currents */
+#substationZone{pointer-events:none}.phaseLine{fill:none;stroke-width:3.5;stroke-linecap:square}.phaseA{stroke:#923d3c}.phaseB{stroke:#296a87}.phaseC{stroke:#667c4a}.phaseLabel{font:800 17px "Segoe UI",Arial,sans-serif}.phaseMotion{fill:none;stroke:#51a0a9;stroke-width:2.6;stroke-dasharray:3 21;animation:powerflow 2.4s linear infinite;opacity:.67}.phaseCurrent{font:700 14px "Segoe UI",Arial,sans-serif;fill:#2b596e}.capWire{fill:none;stroke:#677d8b;stroke-width:2.6;stroke-dasharray:7 5}.capPlate{fill:none;stroke:#2c5368;stroke-width:4}.capMotion{fill:none;stroke:#1d9aab;stroke-width:3.1;stroke-dasharray:3 14;animation:powerflow 1.8s linear infinite;opacity:.85}.capMotion:hover{stroke:#0c7493;stroke-width:4}.groundGlyph{fill:none;stroke:#776b53;stroke-width:3.1}.halt .capMotion,.halt .phaseMotion{animation-play-state:paused}.fault #capFlowA{opacity:.07;animation:none}.fault #capFlowB,.fault #capFlowC{stroke:#d19426;stroke-width:3.8;animation-duration:1.15s}.fault #svgBalance{display:none}.m-iso #neutralFlow{display:none}.m-iso #earthLoop,.m-l #earthLoop{display:none}.fault #faultRun{display:inline}
+.phasepanel{border:1px solid #cfe0e7;background:#f7fbfd;border-radius:6px;padding:9px 10px;margin:9px 0}.phasepanel strong{display:block;color:#1c546d;font-size:12px}.phasetable{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:7px 0}.phasetable>div{border:1px solid #d5e4ec;background:#fff;border-radius:4px;padding:6px;min-width:0}.phasetable>div span:not(.dotphase){font-size:11px;color:#607584}.phasetable b{display:block;font:800 18px "Segoe UI",Arial,sans-serif;color:#265e7d;font-variant-numeric:tabular-nums}.dotphase{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px}.dotA{background:#923d3c}.dotB{background:#296a87}.dotC{background:#667c4a}.phasepanel p{font-size:11.5px;line-height:1.43;color:#4c6575;margin:4px 0 0}.fault .phasepanel{background:#fffaf6}
+@media(prefers-reduced-motion:reduce){.capMotion,.phaseMotion{animation:none}}
+
+/* Engineering extension v4: phase admittances, asymmetry and vegetation HIF */
+.factors{border-top:1px solid #dce8ee;margin-top:12px;padding-top:11px}
+.factors-title{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}.factors-title b{font-size:13px;color:#20516a}.factors-title small{font-size:11px;color:#678090}
+.factorblurb{margin:5px 0 11px;font-size:12px;line-height:1.55;color:#456174}
+.factorblurb strong{color:#1f566f}.factoropts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 4px}
+.factoropts button{font-size:11px;line-height:1.27;padding:8px 4px;border:1px solid #b9c9d4;background:#fff;border-radius:5px;color:#305466;font-weight:650}
+.factoropts button.selected{border-color:#1a6585;background:#e4f2f8;color:#13536e}.factoropts button.contactopt.selected{background:#fff0df;color:#8b4d17;border-color:#c49b60}
+.diagnosis{margin:10px 0;padding:9px 10px;background:#f6fafc;border:1px solid #cadfe9;border-left:3px solid #26769b;border-radius:5px}
+.diagnosis.issue{background:#fff8ee;border-left-color:#c27d2c}.diagnosis strong{font-size:12px;color:#1a5877}.diagnosis p{font-size:11.5px;line-height:1.5;color:#4a6573;margin:5px 0 0}
+.diagmetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0}.diagmetric{background:#fff;border:1px solid #d4e4eb;border-radius:4px;padding:7px 8px}
+.diagmetric small{display:block;color:#547083;font-size:11px}.diagmetric b{display:block;color:#1b6686;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.vegetation{cursor:pointer}.treeTrunk{stroke:#5f6853;stroke-width:6;fill:none;stroke-linecap:round}.treeCrown{fill:#789684;fill-opacity:.19;stroke:#769382;stroke-width:2}.treeBranch{stroke:#6f8568;stroke-width:2.5;fill:none}
+.vegCaption{fill:#607a6c;font:700 12px "Segoe UI",Arial,sans-serif}.treeTouch{display:none;stroke:#c08635;stroke-width:3;stroke-linecap:square;fill:none}.treeCurrent{display:none;fill:none;stroke:#bd7624;stroke-width:4;stroke-dasharray:3 12;animation:powerflow 1.65s linear infinite}
+.veg-near #treeGroup,.veg-touch #treeGroup{display:inline}.veg-none #treeGroup{display:none}.veg-touch:not(.fault) #treeTouch,.veg-touch:not(.fault) #treeCurrent{display:inline}.veg-touch #treeCaption{fill:#9d581c}.halt .treeCurrent{animation-play-state:paused}
+.neutral-leak.m-r #neutralFlow,.neutral-leak.m-zig #neutralFlow,.neutral-leak.m-l #neutralFlow{display:inline}.neutral-leak.m-r #neutralFlow{stroke-dasharray:2 16;stroke:#0875b3}.neutral-leak.m-l #neutralFlow{stroke:#b0802a}.m-r #svgIR,.m-zig #svgIR{display:inline}
+#treeEarthFlow{display:none;pointer-events:none;fill:none;stroke:#b98935;stroke-width:2.8;stroke-dasharray:4 13;animation:powerflow 2.2s linear infinite}.veg-touch:not(.fault) #treeEarthFlow{display:inline}.halt #treeEarthFlow{animation-play-state:paused}
+.vegetation-notice{margin:8px 0;border:1px solid #e8d9c0;background:#fffaf0;color:#6b542d;padding:8px 9px;border-radius:5px;font-size:12px;line-height:1.48}
+.veg-touch:not(.fault) #capFlowC{stroke:#a78b3c}.veg-touch:not(.fault) #faultRun{display:none}
+@media (max-width:740px){.factoropts{grid-template-columns:repeat(3,minmax(0,1fr))}.factoropts button{font-size:10px;padding:7px 3px}}
+@media(prefers-reduced-motion:reduce){.treeCurrent,#treeEarthFlow{animation:none}}
+
+/* v5: illustrative blue dashed return path for the resultant zero-sequence current.
+   Individual phase charging currents are not assumed to be equal to neutral current. */
+#blueReturnNormal,#blueReturnFault{display:none;pointer-events:none}
+.m-r.neutral-leak:not(.fault) #blueReturnNormal,
+.m-zig.neutral-leak:not(.fault) #blueReturnNormal{display:inline}
+.fault.m-r #blueReturnFault,.fault.m-zig #blueReturnFault{display:inline}
+.blueReturn{fill:none;stroke:#087fc7;stroke-width:3.3;stroke-dasharray:3 13;
+ animation:blueReturnMotion 1.7s linear infinite;stroke-linecap:round;opacity:.92}
+.blueReturnMain{stroke-width:4.5;stroke-dasharray:4 13;animation-duration:1.35s}
+@keyframes blueReturnMotion{to{stroke-dashoffset:-96}}
+.halt .blueReturn{animation-play-state:paused}
+.m-r #blueReturnNormal .zigreturn,.m-r #blueReturnFault .zigreturn{display:none}
+.m-zig #blueReturnNormal .starreturn,.m-zig #blueReturnFault .starreturn{display:none}
+.fault.m-r #earthLoop,.fault.m-zig #earthLoop{display:none}
+.m-zig #neutralFlow{stroke:#087fc7;stroke-width:5.5;stroke-dasharray:2 16;animation:powerflow 1.1s linear infinite}
+#blueReturnLegend{display:none;font:750 13px "Segoe UI",Arial,sans-serif;fill:#0b6d9d;paint-order:stroke;stroke:white;stroke-width:4px}
+.m-r.neutral-leak #blueReturnLegend,.m-zig.neutral-leak #blueReturnLegend,
+.fault.m-r #blueReturnLegend,.fault.m-zig #blueReturnLegend{display:inline}
+.svglegend .blueneutral::before{border-color:#087fc7;border-top-style:dashed}
+@media(prefers-reduced-motion:reduce){.blueReturn{animation:none}}
+
+/* v5 · strictly separated diagnostic impacts */
+.effectbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0}
+.underdiagram{margin:6px 14px 12px;padding:10px 12px;border:1px solid #d7e4ea;border-radius:8px;background:#f7fbfd}
+.underdiagram-title{font-size:12px;font-weight:800;color:#1d566f;margin-bottom:6px}
+.underdiagram .effectbar{margin:0 0 8px}
+.underdiagram .factoropts{margin:0}
+.underdiagram .factoropts button{font-size:11px;padding:7px 4px}
+.effectbar button{border:1px solid #b9ccd7;background:#f9fbfd;border-radius:6px;padding:8px 5px;color:#234c61;font-size:11.5px;font-weight:750;line-height:1.32}
+.effectbar button.sel{background:#dceffa;border-color:#207da5;box-shadow:inset 0 0 0 1px #207da5}
+.effect-note{padding:9px 11px;background:#eef7fc;border-left:3px solid #2680a7;border-radius:4px;font-size:12px;line-height:1.5;margin:8px 0}
+.effect-table{width:100%;border-collapse:collapse;font-size:11.5px;margin:9px 0}
+.effect-table th,.effect-table td{border-bottom:1px solid #dce7ed;padding:6px 4px;text-align:right;font-variant-numeric:tabular-nums}
+.effect-table th:first-child,.effect-table td:first-child{text-align:left}
+.effect-table tr.active{background:#e8f4fa;font-weight:800}
+.effect-table th{color:#3c637a}
+.effect-formula{background:#f8fbfc;border:1px solid #d7e7ee;padding:10px;border-radius:5px;font-size:12px;line-height:1.65}
+@media(max-width:650px){.effectbar{grid-template-columns:repeat(2,minmax(0,1fr))}.underdiagram .factoropts{grid-template-columns:repeat(3,minmax(0,1fr))}.effect-table{font-size:10px}}
+
+/* v6 · repaired independent controls and separate animated current AFTER Rn */
+.effectbar button.sel,[data-veg].selected{transition:background .15s,box-shadow .15s}
+.effectbar button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #237ca1}
+.factors .control.selected-factor{background:#eaf6fb;border:1px solid #bbdce9;border-radius:6px;padding:8px;margin-left:-8px;margin-right:-8px}
+#insLeakBranch,#insLeakMeter{display:none;pointer-events:none}
+.effect-ins:not(.fault) #insLeakBranch,.effect-ins:not(.fault) #insLeakMeter{display:inline}
+.insWire{fill:none;stroke:#976b2f;stroke-width:3}
+.insFlow{fill:none;stroke:#c38326;stroke-width:3.1;stroke-dasharray:3 10;animation:powerflow 1.45s linear infinite}
+.halt .insFlow{animation-play-state:paused}
+.ins-feedback{font-size:12px;font-weight:800;color:#8a5018;background:#fff7e9;border:1px solid #e8c99a;border-radius:6px;padding:8px 10px;margin:6px 0 10px}
+.ins-feedback[hidden]{display:none!important}
+#svgInsDelta{font:800 14px 'Segoe UI',Arial,sans-serif;fill:#8b581d}
+.effect-geom #capFlowA,.effect-geom #capFlowC{stroke-width:4.2;opacity:1}
+#resistorExitStar,#resistorExitZig{display:none;pointer-events:none}
+#treeMeter{display:none;pointer-events:none}
+.veg-touch:not(.fault) #treeMeter,.veg-near:not(.fault) #treeMeter{display:inline}
+.veg-touch #svgBalance,.veg-near #svgBalance{display:none}
+#svgTreeCurrent{font:800 15px "Segoe UI",Arial,sans-serif;fill:#99601a;paint-order:stroke;stroke:#fff;stroke-width:1.5px}
+.resBeforeZig{display:none;font:800 13px "Segoe UI",Arial,sans-serif;fill:#0872a9;paint-order:stroke;stroke:#fff;stroke-width:3.6}
+.m-zig .resBeforeZig{display:inline}
+#beforeResLabelZig{font-size:15px;font-weight:900}
+.m-r #resistorExitStar,.m-zig #resistorExitZig{display:inline}
+#afterResFlowStar,#afterResFlowZig{display:none}
+.m-r.has-neutral-current #afterResFlowStar,.m-zig.has-neutral-current #afterResFlowZig{display:inline}
+.resAfterMotion{fill:none;stroke:#0088d0;stroke-width:5.1;stroke-dasharray:3.5 10;stroke-linecap:round;animation:blueReturnMotion 1.1s linear infinite;opacity:.97}
+.halt .resAfterMotion{animation-play-state:paused}
+.resAfterLabel{font:900 14px "Segoe UI",Arial,sans-serif;fill:#0872a9;paint-order:stroke;stroke:#fff;stroke-width:4.6}
+.voltageLabel{fill:#087568;font-size:15px}
+/* The same two-measurement approach applies to the Petersen coil and the ZN neutral. */
+#coilReadings{display:none;pointer-events:none}
+.m-l #coilReadings{display:inline}
+.deviceMeterCurrent{font:900 16px "Segoe UI",Arial,sans-serif;fill:#0872a9;paint-order:stroke;stroke:#fff;stroke-width:4}
+.deviceMeterVoltage{font:900 15px "Segoe UI",Arial,sans-serif;fill:#087568;paint-order:stroke;stroke:#fff;stroke-width:4}
+#zigWindingFlow{display:none;pointer-events:none;fill:none;stroke:#0a91c6;stroke-width:3.4;stroke-dasharray:3 12;animation:powerflow 1.25s linear infinite}
+.m-zig.has-neutral-current #zigWindingFlow{display:inline}
+.halt #zigWindingFlow{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){#zigWindingFlow{animation:none}}
+@media (prefers-reduced-motion:reduce){.resAfterMotion,.insFlow{animation:none}}
+
+/* Restored full interface v8: all interactive controls reside under the original diagram. */
+.underdiagram{background:#f7fbfd;margin:5px 13px 15px;padding:12px 12px 10px}
+.underdiagram-title{font-size:13px;font-weight:800;margin:10px 0 6px;color:#1b526d}
+.underdiagram-title:first-child{margin-top:0}
+.underdiagram .modebar{margin:0 0 9px;gap:6px}
+.underdiagram .modebtn{min-height:60px;padding:8px 9px}
+.underdiagram .modebtn.active{padding:7px 8px}
+.underdiagram .modebtn small{font-size:10px}
+.underdiagram .modebtn strong{font-size:12px}
+.underdiagram .actionbar{padding:8px 10px;margin-bottom:12px;background:#fff;gap:8px}
+.underdiagram .actionbar .support{font-size:11px}
+.underdiagram .actionbar .switch{font-size:12px}
+.underdiagram .factoropts{margin:0 0 5px}
+.below-settings{border-top:1px solid #d6e5ec;margin-top:12px;padding-top:5px}
+.below-settings>.controls{border-top:0;margin-top:0;padding-top:5px}
+.below-settings .factors{border-top:1px solid #dce8ee;padding-top:8px;margin-top:8px}
+.below-settings .controls>.control,.below-settings .controls>.modelnote{max-width:100%}
+.below-settings .under-photo{margin:9px 0 0}
+.below-settings .detailbtn{margin-bottom:0}
+@media (min-width:1100px){
+ .below-settings .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px;align-items:start}
+ .below-settings .controls>.subheading,.below-settings .controls>.modelnote,.below-settings .controls>.factors{grid-column:1/-1}
+ .below-settings .controls>.factors .diagmetrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:740px){
+ .underdiagram{margin:5px 7px 9px;padding:8px}
+ .underdiagram .modebar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .underdiagram .actionbar{flex-wrap:wrap}
+ .underdiagram .actionbar .spacer{display:none}
+ .underdiagram .factoropts button{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header><div class="inside"><h1>Анимация 2.8 · Режими на заземяване на неутралата и ИЗЦ</h1><p>Инженерни еднолинейни схеми · фазни проводимости към земя · растителност и високoомни повреди · релейни защити · подстанции 110/20 и 110/10 kV</p></div></header>
+<main>
+<div class="layout">
+<section class="block" aria-label="Еднолинейна схема"><div class="blockhead"><span>Принципна еднолинейна схема <span id="diagramLabel" class="sub">· 110/20 kV · YNyn0</span></span><span class="sub">Натисни Rₙ / Lₙ / ИЗЦ за фигура</span></div>
+<div class="chart"><svg id="mainSvg" class="m-r" viewBox="0 0 1330 654" role="img" aria-label="Инженерна схема на подстанция 110/20 или 110/10 киловолта: къси шини, изходящ трифазен извод, фазно-земни капацитети и неутрална заземяваща верига">
+<defs>
+ <marker id="redarrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8Z" fill="#b73b36"/></marker>
+ <linearGradient id="groundfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f3ef"/><stop offset="1" stop-color="#fbfaf7"/></linearGradient>
+</defs>
+<rect width="1330" height="720" fill="white"/>
+<rect x="0" y="564" width="1330" height="70" fill="url(#groundfill)"/>
+<path d="M0 564H1330" stroke="#c2b9a8" stroke-width="2"/>
+<!-- The substation is distinguished from the external MV lines by a dashed engineering boundary -->
+<rect id="substationZone" x="22" y="86" width="669" height="529" rx="8" fill="#f5f9fb" fill-opacity="0.57" stroke="#6188a1" stroke-width="2.5" stroke-dasharray="12 9"/>
+<rect x="43" y="72" width="342" height="32" rx="5" fill="white" stroke="#c8dce6"/>
+<text id="stationTitle" x="56" y="94" class="svgheavy" style="font-size:17px">ПОДСТАНЦИЯ 110/20 kV</text>
+<text x="821" y="93" class="svgheavy" style="font-size:17px">ВЪНШНА МРЕЖА СРЕДНО НАПРЕЖЕНИЕ</text>
+<text x="75" y="126" class="svgsmall">Присъединение 110 kV</text>
+<!-- Conventional two overlapping circles for the power transformer -->
+<path class="wire thick" d="M177 130V135"/>
+<circle cx="177" cy="176" r="43" fill="white" stroke="#233744" stroke-width="4"/>
+<circle cx="177" cy="238" r="43" fill="white" stroke="#233744" stroke-width="4"/>
+<path d="M177 174V151M177 174l-17 11M177 174l17 11" stroke="#243541" stroke-width="3.4" fill="none"/>
+<circle cx="177" cy="174" r="3" fill="#243541"/>
+<g class="secY" stroke="#243541" stroke-width="3.4" fill="none"><path d="M177 236V214M177 236l-17 11M177 236l17 11"/></g>
+<g class="secD"><path d="M177 215L198 251H156Z" fill="none" stroke="#243541" stroke-width="3.4"/></g>
+<path class="wire thick" d="M177 281V307"/>
+<text id="transTitle" x="241" y="152" class="svgtext" style="font-size:19px">T1 · 110/20 kV</text>
+<text id="transGroup" x="241" y="175" class="svgsmall">YNyn0 · примерна група на свързване</text>
+<text x="242" y="196" class="svgtiny">Две застъпени окръжности · еднолинейно означение</text>
+<!-- Short medium-voltage busbar inside the substation -->
+<path class="wire" d="M177 307H318"/>
+<path d="M318 307H589" stroke="#223845" stroke-width="8" fill="none"/>
+<text id="busTitle" x="420" y="281" class="svgheavy">ШИНИ 20 kV</text>
+<text x="319" y="331" class="svgtiny">къса шинна система</text>
+<!-- The QS/QF and toroidal CT symbols are illustrative -->
+<circle cx="372" cy="307" r="5" fill="white" stroke="#263b4b" stroke-width="2.5"/>
+<circle cx="413" cy="307" r="5" fill="white" stroke="#263b4b" stroke-width="2.5"/>
+<path d="M377 304L409 304" stroke="white" stroke-width="9"/><path d="M377 304L409 304" stroke="#253d4c" stroke-width="2.7"/>
+<text x="395" y="352" text-anchor="middle" class="svgtiny">QS</text>
+<rect x="455" y="295" width="36" height="24" rx="2" fill="#f6f9fa" stroke="#263c4b" stroke-width="3"/>
+<text x="473" y="352" text-anchor="middle" class="svgtiny">QF</text>
+<ellipse cx="547" cy="307" rx="12" ry="25" fill="none" stroke="#28779b" stroke-width="3.2"/>
+<text x="527" y="353" class="svgtiny">ТТ · 3I₀</text>
+<!-- End of one-line diagram and explicit unpacking of the three phase conductors -->
+<path class="wire" d="M589 307H614"/>
+<rect x="614" y="260" width="55" height="94" rx="5" fill="white" stroke="#607e8e" stroke-width="2"/>
+<text x="642" y="292" class="svgtext" text-anchor="middle">3φ</text>
+<text x="642" y="312" class="svgtiny" text-anchor="middle">разгънат</text>
+<text x="642" y="326" class="svgtiny" text-anchor="middle">изглед</text>
+<path d="M669 275H683L707 205" stroke="#934d49" stroke-width="2.6" fill="none"/>
+<path d="M669 307H706" stroke="#366582" stroke-width="2.6" fill="none"/>
+<path d="M669 337H683L707 405" stroke="#6b7953" stroke-width="2.6" fill="none"/>
+<!-- Three MV phase conductors outside the dashed substation border -->
+<g class="outsidephase">
+ <path d="M708 205H1265" class="phaseLine phaseA"/>
+ <path d="M708 307H1212" class="phaseLine phaseB"/>
+ <path d="M708 405H1212" class="phaseLine phaseC"/>
+ <path d="M718 205H1230" class="phaseMotion phaseA"/>
+ <path d="M718 307H1182" class="phaseMotion phaseB"/>
+ <path d="M718 405H1182" class="phaseMotion phaseC"/>
+ <text x="723" y="184" class="phaseLabel" fill="#8b3c39">L1 / A</text>
+ <text x="723" y="286" class="phaseLabel" fill="#2a617f">L2 / B</text>
+ <text x="723" y="384" class="phaseLabel" fill="#536c3d">L3 / C</text>
+ 
+</g>
+<!-- Distributed equivalent phase–earth charging capacitances for ALL connected MV feeders -->
+<g class="devicehot" tabindex="0" role="button" data-device="cap" aria-label="Подробности за фазно-земните капацитети на мрежата">
+ <path class="capWire" d="M807 205V411M807 429V545"/>
+ <path class="capPlate" d="M781 411H833M781 429H833"/>
+ <path id="capFlowA" class="capMotion" d="M807 216V410M807 431V530"/>
+ <text id="capLabelA" x="836" y="429" class="svgtiny">C_A–земя</text>
+ <rect x="783" y="397" width="92" height="55" fill="transparent"/>
+</g>
+<g class="devicehot" tabindex="0" role="button" data-device="cap" aria-label="Подробности за капацитивния ток на фаза B">
+ <path class="capWire" d="M972 307V444M972 462V545"/>
+ <path class="capPlate" d="M946 444H998M946 462H998"/>
+ <path id="capFlowB" class="capMotion" d="M972 317V443M972 464V532"/>
+ <text id="capLabelB" x="1001" y="462" class="svgtiny">C_B–земя</text>
+ <rect x="951" y="437" width="100" height="48" fill="transparent"/>
+</g>
+<g class="devicehot" tabindex="0" role="button" data-device="cap" aria-label="Подробности за капацитивния ток на фаза C">
+ <path class="capWire" d="M1127 405V475M1127 493V545"/>
+ <path class="capPlate" d="M1101 475H1153M1101 493H1153"/>
+ <path id="capFlowC" class="capMotion" d="M1127 411V474M1127 495V533"/>
+ <text id="capLabelC" x="1155" y="492" class="svgtiny">C_C–земя</text>
+ <rect x="1108" y="465" width="95" height="45" fill="transparent"/>
+</g>
+
+<!-- Active leak of L3 insulation. Only in the insulation-asymmetry scenario. -->
+<g id="insLeakBranch" aria-label="Активна утечка по изолацията на фаза L3">
+ <path class="insWire" d="M1043 405V447 M1043 489V540"/>
+ <rect x="1030" y="447" width="26" height="42" rx="2" fill="#fff6e8" stroke="#b37b32" stroke-width="3"/>
+ <path class="insFlow" d="M1043 411V445 M1043 492V535"/>
+ <path class="groundGlyph" d="M1027 542H1059M1032 550H1054M1038 558H1048"/>
+ <text x="1020" y="578" class="vegCaption" style="fill:#93621d">G_C ↑</text>
+</g>
+<g id="insLeakMeter" aria-label="Допълнителна активна утечка на фаза L3">
+ <rect x="911" y="346" width="218" height="32" rx="6" fill="#fff7e9" stroke="#d7a363" stroke-width="1.7"/>
+ <text id="svgInsDelta" x="921" y="367">ΔI_G,L3 = 0,00 A</text>
+</g>
+<!-- Vegetation near phase L3: diagrammatic tree; becomes conductive ONLY with contact -->
+<g id="treeGroup" class="vegetation devicehot" tabindex="0" role="button" data-device="tree" aria-label="Растителност: близост и високоомно земно съединение при контакт с проводника">
+ <path class="treeTrunk" d="M1210 563V485"/>
+ <path class="treeBranch" d="M1210 502L1187 474M1210 490L1230 461M1210 481L1198 446"/>
+ <path class="treeCrown" transform="translate(0 12)" d="M1177 467Q1154 453 1172 435Q1171 417 1190 417Q1206 408 1218 421Q1238 416 1245 436Q1260 452 1238 465Q1223 477 1208 468Q1190 482 1177 467Z"/>
+ <text id="treeCaption" x="1148" y="538" class="vegCaption">РАСТИТЕЛНОСТ</text>
+ <path id="treeTouch" class="treeTouch" d="M1201 405V425L1210 442V473"/>
+ <path id="treeCurrent" class="treeCurrent" d="M1201 406V425L1210 442V553"/>
+ <rect x="1151" y="408" width="106" height="157" fill="transparent"/>
+</g>
+<path id="treeEarthFlow" d="M1210 564V603H95V548"/>
+<g id="treeMeter" aria-label="Ток през дървото към земя">
+  <rect x="1138" y="618" width="168" height="32" rx="6" fill="#fff9e9" stroke="#c9934f" stroke-width="1.7"/>
+  <text id="svgTreeCurrent" x="1298" y="639" text-anchor="end">Iраст = 0 A</text>
+</g>
+
+
+<!-- Blue dashed lines show the equivalent RETURN of the vector residual current,
+     not a claim that each individual charging current flows through Rn. -->
+<g id="blueReturnNormal" aria-label="Условен обратен път на сумарния несиметричен ток към заземителната верига">
+ <path class="blueReturn" d="M807 562V605"/>
+ <path class="blueReturn" d="M972 562V605"/>
+ <path class="blueReturn" d="M1127 562V605"/>
+ <path class="blueReturn blueReturnMain starreturn" d="M1127 605H95V539"/>
+ <path class="blueReturn blueReturnMain zigreturn" d="M1127 605H517V580"/>
+</g>
+<g id="blueReturnFault" aria-label="Условен обратен път от мястото на земното съединение към неутралния резистор">
+ <path class="blueReturn blueReturnMain starreturn" d="M1291 562V605H95V539"/>
+ <path class="blueReturn blueReturnMain zigreturn" d="M1291 562V605H517V580"/>
+</g>
+
+
+<!-- Individual earth symbols, current indications -->
+<g class="earthSymbols" stroke="#82765f" stroke-width="2.6" fill="none">
+ <path d="M790 545H824M795 553H819M802 561H812"/>
+ <path d="M955 545H989M960 553H984M967 561H977"/>
+ <path d="M1110 545H1144M1115 553H1139M1122 561H1132"/>
+</g>
+<text id="svgCA" x="742" y="590" class="phaseCurrent">I_C,A = 14,5 A</text>
+<text id="svgCB" x="921" y="590" class="phaseCurrent">I_C,B = 14,5 A</text>
+<text id="svgCC" x="1090" y="590" class="phaseCurrent">I_C,C = 14,5 A</text>
+<!-- Fault on phase L1 beyond the other two conductor endings; no physical line crossing -->
+<g id="faultBranch">
+ <path id="faultLead" d="M1265 205H1291V490" stroke="#ad3735" stroke-width="4" fill="none"/>
+ <path id="faultJumps" stroke="#ad3735" stroke-width="4" fill="none"/>
+ <path id="faultSpark" d="M1278 488L1297 506L1283 514L1295 528" stroke="#af3434" stroke-width="4.3" fill="none"/>
+ <path id="faultDrop" d="M1291 528V545" stroke="#af3434" stroke-width="3.5"/>
+ <path id="faultGround" d="M1274 545H1308M1279 553H1303M1286 561H1296" stroke="#8d7660" stroke-width="2.8"/>
+ <text id="faultLabel" x="1162" y="128" class="svgtext" style="fill:#a83b37">L1–земя</text>
+ <text id="faultRLabel" x="1150" y="150" class="svgtiny" style="fill:#a83b37">Rп = 0 Ω (модел)</text>
+ <text id="faultDistText" x="1150" y="171" class="svgtiny" style="fill:#a83b37">lзс = 80 km</text>
+</g>
+<path id="faultPath" class="faultpath" d="M1219 205H1291V481" style="display:none"/>
+<path id="isoCapFlow" class="returnpath" d="M1127 540V501 M972 539V467"/>
+<!-- The LV star neutral is a point in the winding, not an arbitrary circle connection -->
+<g id="branchStar">
+ <path class="wire neutralLead" d="M177 238H95V430"/>
+ <circle class="neutralDot" cx="177" cy="238" r="4.6" fill="#1f3341"/>
+ <circle class="neutralDot" cx="95" cy="430" r="4" fill="#1f3341"/>
+ <text x="39" y="396" class="svgsmall neutralMark">N · 20 kV</text>
+ <text x="39" y="413" class="svgtiny">звезден център</text>
+ <g id="groundR" class="devicehot" tabindex="0" role="button" data-device="r" aria-label="Конструкция и реална снимка на неутрален заземяващ резистор">
+  <path class="wire neutralBlue" d="M95 430V440"/>
+  <rect x="72" y="440" width="46" height="53" fill="#eff9ff" stroke="#0875b3" stroke-width="4" class="devoutline"/>
+  <path class="wire neutralBlue" d="M95 493V539"/>
+  <text x="134" y="450" class="svgtext resText">Rₙ · активно съпротивление</text>
+  <text id="rLabel" x="134" y="472" class="svgheavy resText">40 Ω</text>
+  <text x="134" y="494" class="clicklabel">ⓘ СНИМКА И ОБЯСНЕНИЕ</text>
+  <rect id="beforeResBox" x="166" y="392" width="184" height="32" rx="6" fill="#eef8ff" stroke="#9ac8df" stroke-width="1.3"/><text id="svgIR" x="175" y="414" class="svgtext" style="fill:#176f9f;font-size:16px">Iₙ = 0 A</text>
+  <path class="groundGlyph" d="M78 540H112M83 549H107M89 558H101"/>
+  <rect x="69" y="428" width="311" height="134" fill="transparent" style="pointer-events:all"/>
+ </g>
+ <g id="groundL" class="devicehot" tabindex="0" role="button" data-device="l" aria-label="Конструкция и снимка на Петерсенова бобина">
+  <path class="wire neutralBlue" d="M95 430V436"/>
+  <path class="coilStroke" d="M95 436C116 436 116 449 95 449S74 462 95 462S116 475 95 475S74 488 95 488" fill="none" stroke="#1c617e" stroke-width="4"/>
+  <path class="coilStroke" d="M67 499L130 427M130 427L117 431M130 427L127 441" fill="none" stroke="#1c617e" stroke-width="2.5"/>
+  <path class="wire neutralBlue" d="M95 488V539"/>
+  <text x="149" y="459" class="svgtext">Lₙ · регулируем реактор</text>
+  <text x="149" y="479" class="svgsmall">Петерсенова бобина</text>
+  <text x="149" y="502" class="clicklabel">ⓘ РЕАЛНА СНИМКА И ФИГУРА</text>
+  <path class="groundGlyph" d="M78 540H112M83 549H107M89 558H101"/>
+  <rect x="65" y="423" width="325" height="134" fill="transparent" style="pointer-events:all"/>
+ </g>
+ <!-- Neutral-to-earth voltage across the Petersen coil and its inductive current. -->
+ <g id="coilReadings" aria-label="Ток през Петерсеновата бобина и напрежение между неутралата и земята">
+  <rect x="166" y="392" width="186" height="32" rx="6" fill="#eef8ff" stroke="#9ac8df" stroke-width="1.3"/>
+  <text id="svgIL" class="deviceMeterCurrent" x="175" y="414">Iₗ = 0 A</text>
+  <rect x="120" y="509" width="194" height="30" rx="6" fill="#f0faf8" stroke="#98c9bc" stroke-width="1.3"/>
+  <text id="svgUL" class="deviceMeterVoltage" x="130" y="530">Uₗ = 0 V</text>
+ </g>
+ <g id="groundOpen" class="devicehot" tabindex="0" role="button" data-device="iso" aria-label="Разяснения за изолирана неутрала">
+  <path class="wire" d="M95 430V452"/>
+  <circle cx="95" cy="460" r="5.4" fill="white" stroke="#273c4d" stroke-width="3"/>
+  <circle cx="95" cy="496" r="5.4" fill="white" stroke="#273c4d" stroke-width="3"/>
+  <path d="M95 456L120 475" stroke="#273c4d" stroke-width="3.2"/>
+  <text x="137" y="462" class="svgtext">Изолирана неутрала</text>
+  <text x="137" y="484" class="svgsmall">няма умишлена връзка N–земя</text>
+  <text x="137" y="507" class="clicklabel">ⓘ РАЗЯСНЕНИЕ</text>
+  <rect x="68" y="425" width="328" height="113" fill="transparent" style="pointer-events:all"/>
+ </g>
+</g>
+<!-- Separate Zig-Zag grounding transformer for YNd11 10 kV -->
+<g id="branchZig">
+ <path class="wire" d="M517 307V363"/>
+ <g class="devicehot" tabindex="0" role="button" data-device="zig" aria-label="Реално устройство и принцип на изкуствен звезден център">
+  <rect class="devoutline" x="460" y="367" width="113" height="118" rx="3" fill="white" stroke="#263d4c" stroke-width="3"/>
+  <path d="M476 382L491 400L507 382L523 400L539 382L553 400M476 412L491 430L507 412L523 430L539 412L553 430" stroke="#1e638a" stroke-width="3.7" fill="none"/>
+  <text x="517" y="453" text-anchor="middle" class="svgtext">ZN / ИЗЦ</text>
+  <text x="588" y="398" class="svgsmall">Изкуствен</text>
+  <text x="588" y="416" class="svgsmall">звезден център</text>
+  <text x="588" y="439" class="clicklabel">ⓘ ФИГУРА</text>
+  <rect x="460" y="365" width="222" height="122" fill="transparent" style="pointer-events:all"/>
+ </g>
+ <!-- Animated dashes indicate zero-sequence current in the equivalent ZN windings, not load current. -->
+ <path id="zigWindingFlow" d="M476 382L491 400L507 382L523 400L539 382L553 400 M476 412L491 430L507 412L523 430L539 412L553 430"/>
+ <path class="wire" d="M517 485V499"/>
+ <g class="devicehot" tabindex="0" role="button" data-device="r" aria-label="Резистор на неутралата на изкуствения звезден център">
+  <rect class="devoutline" x="495" y="499" width="44" height="48" fill="#eff9ff" stroke="#0875b3" stroke-width="3.5"/>
+  <path class="wire neutralBlue" d="M517 547V580"/>
+  <text id="zigRLabel" x="555" y="518" class="svgtext">Rₙ = 40 Ω</text>
+  <rect id="beforeResBoxZig" x="581" y="452" width="258" height="32" rx="6" fill="#eef8ff" stroke="#9ac8df" stroke-width="1.3"/><text id="beforeResLabelZig" class="resBeforeZig" x="591" y="473">Iₙ (ИЗЦ) = 0 A</text>
+  <text x="555" y="537" class="clicklabel">ⓘ СНИМКА</text>
+  <rect x="489" y="492" width="198" height="68" fill="transparent" style="pointer-events:all"/>
+ </g>
+ <path class="groundGlyph" d="M500 580H534M505 588H529M511 596H523"/>
+</g>
+<!-- Current is identical on both resistor terminals; voltage label below indicates the resistor drop. -->
+<g id="resistorExitStar" aria-label="Напрежение върху неутралния резистор">
+ <path id="afterResFlowStar" class="resAfterMotion" d="M95 443V539"/>
+ <rect id="afterResBoxStar" x="120" y="509" width="194" height="30" rx="6" fill="#f0faf8" stroke="#98c9bc" stroke-width="1.3"/>
+ <text id="afterResLabelStar" class="resAfterLabel voltageLabel" x="130" y="529">U_Rₙ = 0 V</text>
+</g>
+<g id="resistorExitZig" aria-label="Напрежение върху резистора на изкуствения звезден център">
+ <path id="afterResFlowZig" class="resAfterMotion" d="M517 501V580"/>
+ <rect id="afterResBoxZig" x="542" y="545" width="194" height="30" rx="6" fill="#f0faf8" stroke="#98c9bc" stroke-width="1.3"/>
+ <text id="afterResLabelZig" class="resAfterLabel voltageLabel" x="552" y="565">U_Rₙ = 0 V</text>
+</g>
+<!-- Animated current in the neutral element and below the resistor -->
+<path id="neutralFlow" class="returnpath" d="M95 538V492M95 440V239H177" pointer-events="none"/>
+<!-- A schematic equivalent return via earth/cable screens, not physical current tracing -->
+<path id="earthLoop" d="M1291 560V607H95V560"/>
+<g id="earthMark">
+ <text x="42" y="587" class="svgsmall" style="font-weight:750;fill:#356f91">Rз = <tspan id="gridLabel">0,4</tspan> Ω*</text>
+ <text x="42" y="604" class="svgtiny">*примерна заземителна уредба</text>
+</g>
+<g id="faultRun">
+ <rect x="864" y="611" width="379" height="34" rx="5" fill="#fff6f4" stroke="#e1beb9"/>
+ <text id="svgIF" x="878" y="633" class="svgtext" style="fill:#aa3c38;font-size:14px">Iзс = 0 A</text>
+</g>
+<text id="svgBalance" style="display:none" aria-hidden="true"></text>
+</svg></div>
+
+<div class="underdiagram">
+  <div class="underdiagram-title">Режим на неутралата</div>
+  <nav class="modebar" aria-label="Четири режима на схемата">
+ <button class="modebtn active" data-mode="r" aria-pressed="true"><small>01 / ПОДСТАНЦИЯ 110/20 kV</small><strong>Активно съпротивление</strong></button>
+ <button class="modebtn" data-mode="l" aria-pressed="false"><small>02 / ПОДСТАНЦИЯ 110/20 kV</small><strong>Петерсенова бобина</strong></button>
+ <button class="modebtn" data-mode="iso" aria-pressed="false"><small>03 / ПОДСТАНЦИЯ 110/20 kV</small><strong>Изолирана неутрала</strong></button>
+ <button class="modebtn" data-mode="zig" aria-pressed="false"><small>04 / ПОДСТАНЦИЯ 110/10 kV</small><strong>ИЗЦ (ZN) + резистор</strong></button>
+</nav>
+  <div class="actionbar"><label class="switch" for="faultSwitch"><input id="faultSwitch" type="checkbox"><span>АВАРИЕН РЕЖИМ: земно съединение L1–земя</span></label><span class="support" id="faultCaption">Нормална работа · реалистична несиметрия на фазите</span><div class="spacer"></div><button id="pause" class="outlinebtn" type="button">⏸ Спри движението</button><button id="reset" class="outlinebtn" type="button">↺ Начални стойности</button></div>
+
+  <div class="underdiagram-title">Диагностични въздействия</div>
+  <div class="effectbar" role="group" aria-label="Независими диагностични сценарии под схемата">
+    <button type="button" data-effect="base">0 · Симетрична мрежа</button>
+    <button type="button" data-effect="geom" class="sel">1 · Геометрия (C)</button>
+    <button type="button" data-effect="ins">2 · Изолация (G)</button>
+    <button type="button" data-effect="tree">3 · Дърво (Rраст)</button>
+  </div>
+  <div class="factoropts" role="group" aria-label="Състояние на растителността под схемата">
+    <button type="button" data-veg="none">Без дървета</button>
+    <button type="button" data-veg="near">Близко, без допир</button>
+    <button type="button" data-veg="touch" class="contactopt">Влажен контакт</button>
+  </div>
+  <div id="vegDelta" aria-live="polite" class="modelnote" style="font-weight:750;color:#24647b;margin:4px 0 10px">Избери състояние, за да сравниш тока през неутралата.</div>
+  <div id="insDelta" class="ins-feedback" aria-live="polite" hidden>Изолация L3: допълнителен ток през активната утечка.</div>
+
+<div class="below-settings">
+  <div class="controls"><div class="subheading">Учебни параметри на включената мрежа</div>
+<div class="control"><label for="length">Сумарна дължина на всички включени изводи <output id="lengthOut">1000 km</output></label><input id="length" type="range" min="100" max="2000" value="1000" step="50" aria-describedby="lengthHint"><p class="modelnote" id="lengthHint">Еквивалент на всички изводи към шините (примерно около 20 извода). Определя общите C и G към земя.</p></div>
+<div class="control"><label for="faultDist">Разстояние до повредата по един извод L1 <output id="faultDistOut">40 km</output></label><input id="faultDist" type="range" min="1" max="100" value="40" step="1" aria-describedby="faultDistNote"><p class="modelnote" id="faultDistNote">Разстоянието по избрания повреден извод (1–100 km) определя неговия надлъжен импеданс. Не е сумарна дължина.</p></div>
+<div class="control"><label>Тип на включената мрежа</label><div class="twoopt"><button id="cableBtn" type="button">Кабелна</button><button id="overBtn" class="sel" type="button">Въздушна</button></div></div>
+<div class="control" id="resControl"><label for="res">Съпротивление в неутралата <output id="resOut">40 Ω</output></label><input id="res" type="range" min="20" max="200" value="40" step="10"></div>
+<div class="control" id="gridControl"><label for="grid">Примерно R<sub>з</sub> на заземителната уредба <output id="gridOut">0,4 Ω</output></label><input id="grid" type="range" min="0.1" max="2.0" value="0.4" step="0.1"></div>
+<div class="control" id="compControl" hidden><label for="comp">Степен на компенсация I<sub>L</sub>/I<sub>C</sub> <output id="compOut">100 %</output></label><input id="comp" type="range" min="50" max="125" value="100" step="5"></div>
+<p class="modelnote" id="cNote">Фазорен модел: Cф–земя = 0,20 μF/km, f = 50 Hz; възможна несиметрия.</p>
+<div class="factors" id="asymmetryControls">
+  <div class="factors-title"><b>Фактори за несиметрия на мрежата</b><small>фазорен модел, 50 Hz</small></div><p class="modelnote">Изборът на въздействие и състоянието на растителността е поставен непосредствено под схемата.</p><div class="effect-note" id="effectNote">Активно въздействие: геометрична несиметрия. Другите две въздействия са нулирани в изчислението.</div>
+  <p class="factorblurb">Изменяме поотделно <strong>капацитета на фазите</strong>, <strong>активната утечка по изолацията</strong> и <strong>високоомния контакт с растителност</strong>. При симетрия векторната сума на фазните токове е нула. Сценариите с дърво използват <b>въздушна линия</b>.</p>
+  <div class="control" id="geomControl"><label for="geom">Геометрична несиметрия C<sub>A</sub>, C<sub>B</sub>, C<sub>C</sub> <output id="geomOut">10 %</output></label><input id="geom" type="range" min="0" max="20" value="10" step="1"/><p class="modelnote">Въздушен електропровод: разположение и височини на фазите. За кабел е учебна несиметрия на еквивалентните фазни капацитети.</p></div>
+  <div class="control" id="insControl"><label for="ins">Несиметрия на активните утечки по изолацията <output id="insOut">150 %</output></label><input id="ins" type="range" min="0" max="400" value="150" step="10"/><p class="modelnote">Условно по-влажна/замърсена фаза L3: повишава се G<sub>C</sub>, без да се приема земно съединение.</p></div>
+  <div class="control" id="vegControl"><label>Растителност под електропровода (L3)</label><p class="modelnote" id="vegDescription">Близкото дърво без контакт не е активен път към земя. В учебния въздушен модел може слабо да измени C<sub>C</sub>.</p></div>
+  <div class="control" id="treeResControl" hidden><label for="treeRes">Еквивалентно R<sub>раст</sub> при влажен контакт <output id="treeResOut">10 kΩ</output></label><input id="treeRes" type="range" min="5" max="200" value="10" step="5"/><p class="modelnote">Линейна учебна апроксимация. Реалната утечка през дърво може да е нелинейна, импулсна и нестабилна.</p></div>
+  <div class="diagnosis" id="diagBox"><strong id="diagTitle">Фазорна диагностика · нормална несиметрия</strong>
+    <div class="diagmetrics"><div class="diagmetric"><small>|3I₀,Σ| · сумарен еквивалент на мрежата</small><b id="diagI0">0,0 A</b></div><div class="diagmetric"><small>|3U₀| (първичен еквивалент)</small><b id="diagU0">0,00 kV</b></div><div class="diagmetric"><small>|I<sub>раст</sub>|, фаза L3</small><b id="diagTree">0,00 A</b></div><div class="diagmetric"><small>|I<sub>G,C</sub>|, активна утечка L3*</small><b id="diagG">0,00 A</b></div></div>
+    <p id="diagText">Сумарният ток в неутралния елемент и 3I₀ на конкретен извод не са еднакви измервания.</p>
+  </div>
+  <div class="effect-formula"><b>Фазорна постановка:</b> Yₖ = Gₖ + jωCₖ; Uₙ = −Σ(YₖEₖ)/(Yₙ + ΣYₖ); Iₙ = YₙUₙ. При плътна повреда: Yп = 1/[(r+jx)lзс] към L1. <b>Три независими изменения:</b> ΔCₖ (геометрия), ΔGₖ (изолация), Gраст=1/Rраст само на L3 (дърво). При изолирана неутрала Iₙ=0, но 3U₀ може да е различно от нула.</div>
+  <div class="subheading" style="margin-top:12px">Сравнение при еднакви параметри на мрежата</div>
+  <table class="effect-table" aria-label="Съпоставка на четирите сценария"><thead><tr><th>Въздействие</th><th>|3U₀| kV</th><th>|3I₀,Σ| A</th><th>|Iₙ| A</th><th>|I<sub>G,L3</sub>| A</th></tr></thead><tbody id="effectRows"></tbody></table>
+  <p class="modelnote">3I₀,Σ е остатъчният ток на сумарния еквивалент, НЕ измереното 3I₀ на отделен извод. I<sub>G,L3</sub> включва активната утечка на L3, а при контакт — и тока през дървото в линейната апроксимация. Стойностите са учебни и се изчисляват без плътно земно съединение.</p>
+  <div class="vegetation-notice" id="hifNotice"><b>Експлоатационно уточнение.</b> Дърветата под линията <b>не винаги</b> повишават активната проводимост. Значим проводящ път възниква при допир, дъга или други условия, нарушаващи изолационното разстояние. Такъв контакт е <b>високоомна повреда</b>, а не безаварийна работа.</div>
+</div>
+
+</div>
+  <div class="under-photo"><button class="detailbtn" id="openDevice">▣ Покажи устройството, снимка/фигура и експлоатацията</button></div>
+</div>
+</div>
+</section>
+<aside class="block"><div class="blockhead">Оперативна информация <span class="sub" id="modeBadge">01 / Rₙ = 40 Ω</span></div><div class="aside">
+<div class="asidetitle"><h2 id="modeTitle">Активно съпротивление</h2><span class="tag" id="modeVoltage">20 kV</span></div>
+<p class="lead" id="modeIntro">Ограничаване на тока към земя чрез резистор в неутралата.</p>
+<div class="factrow"><div class="fact"><b id="resultIC">13,1 A</b><small>Потенциален капацитивен ток I<sub>CΣ</sub> при земно съединение</small></div><div class="fact"><b id="resultIN">0 A</b><small id="inLabel">Ток през резистора I<sub>N</sub></small></div><div class="fact"><b id="resultIF">≈ 0 A</b><small id="ifLabel">Общ ток в мястото на земната повреда I<sub>зс</sub></small></div><div class="fact"><b id="resultU">≈ 0 kV</b><small>3U₀ · първичен еквивалент</small></div></div>
+<div class="phasepanel" id="phasePanel"><strong>Токове на трите фази към земя (капацитивни съставки)</strong><div class="phasetable">
+ <div><span class="dotphase dotA"></span><span>Фаза A</span><b id="normalIA">4,8 A</b></div>
+ <div><span class="dotphase dotB"></span><span>Фаза B</span><b id="normalIB">4,4 A</b></div>
+ <div><span class="dotphase dotC"></span><span>Фаза C</span><b id="normalIC">3,9 A</b></div>
+ </div><p id="capBalanceText">Фазорите и несиметрията на проводимостите определят остатъчния ток. При идеална симетрия |Iₙ| = 0.</p></div>
+<div class="scenario" id="resultBox"><b id="resultHeading">Нормален режим</b><p id="resultText">При реална несиметрия може да има напрежение 3U₀ и ненулев ток през неутралния елемент.</p></div>
+<div class="safetygrid" id="gridSafety"><strong>Заземителна уредба на подстанцията: R<sub>з</sub> = <span id="gridOutBanner">0,4 Ω</span></strong><span class="formula">U<sub>E</sub> = I<sub>E,уредба</sub> × R<sub>з</sub></span><span class="warning">0,4 Ω е <b>пример, не универсална нормативна граница</b>. I<sub>E,уредба</sub> не е задължително равен на I<sub>N</sub> или на I<sub>зс</sub>: има екрани, метални обратни пътища, други заземители и разпределение на тока. Без тях не може да се определи действителното U<sub>E</sub> или допирното напрежение.</span></div>
+
+</div></aside></div>
+<div class="wideblocks">
+<section class="block"><div class="blockhead">Последователност при еднофазна повреда <span class="sub" id="stepBadge">Нормално състояние</span></div><div class="pad"><div class="sequence" id="steps"></div><div class="engineering" id="protectionNote">Защитната логика и времената се определят от конкретния проект и настройките; не се предполагат универсални уставки.</div></div></section>
+<section class="block"><div class="blockhead">Експлоатационни изводи и характерни рискове</div><div class="pad"><ul class="explainlist" id="insights"></ul><div class="valuebox"><div class="val"><span>Фазно напрежение Uф</span><strong id="uph">11,55 kV</strong></div><div class="val"><span>Здрава фаза към земя при повреда*</span><strong id="uhealthy">20 kV</strong></div><div class="val"><span>Сравнение: кабел / въздух</span><strong id="compare">16,7 ×</strong></div></div><p class="smallprint">Движещите се пунктири означават наличие на променлив ток, <b>не еднопосочно физическо движение на заряди</b>. В нормален режим сумата на фазните капацитивни токове е векторна, не аритметична. При плътна повреда се включва примерният надлъжен импеданс на участъка до мястото на повредата. * При плътно еднофазно земно съединение в неефективно заземена мрежа; при резистивно заземяване фазните напрежения зависят от импедансите и мястото на повредата. Не използвай тази идеализация за оценка на реални пренапрежения.</p></div></section>
+</div>
+<section class="block"><div class="blockhead">Как се тълкуват моделът и измерванията</div><div class="pad"><p style="margin:0 0 8px">Схемата показва <b>избрани примерни връзки, а не универсалното оборудване на всички подстанции</b>. ТТ за остатъчен ток и НТ за 3U₀ са условно означени; реалното получаване на тези величини зависи от фазните измервания, CBCT и/или отворен триъгълник на НТ. 110/20 kV е представена с примерна група YNyn0; 110/10 kV — с примерна група YNd11. В реална подстанция се проверяват табелката, еднолинейната схема, заземяването на 110 kV и актуалният режим на шините СН.</p><p style="margin:0 0 8px"><b>Нормален капацитивен ток към земя:</b> всеки фазен проводник (или кабелна жила към екрана) има заряден ток I<sub>C,ф</sub> = ωC<sub>ф</sub>U<sub>ф</sub>. При <b>идеална симетрия</b> фазните капацитивни токове са изместени на 120° и векторната им сума е нула. <b>Реалната несиметрия</b> на фазните капацитети и активните проводимости може да измести потенциала на неутралата и да предизвика ненулев ток през неутралния резистор, без плътно земно съединение. При изолирана неутрала сумарният ток към външна заземяваща връзка е нула, но 3U₀ може да е ненулево; остатъчните токове по отделни изводи изискват модел на самите изводи. Земята на схемата означава референтен потенциал, а не твърдение, че всички токове вървят по един и същ път в почвата; кабелни екрани и други метални пътища могат да участват. При земно съединение се изменят фазните напрежения и остатъчните токове. Пунктирът разделя подстанцията от външните електропроводи.</p><p style="margin:0 0 8px"><b>Геометрия, изолатори и растителност:</b> разположението на фазите и разстоянието им до земята влияят най-напред върху капацитивната проводимост. Неравномерното замърсяване и овлажняване на изолатори могат да увеличат активната утечка на отделна фаза. Самата близост на дърво <b>не е доказателство за активен проводящ път</b>; влажният контакт на клони с фаза може да представлява <b>високоомно земно съединение</b> с променлива нелинейна проводимост и нисък ток. Учебният R<sub>раст</sub> е линеен еквивалент за сравнение, не параметър на конкретно дърво. Наблюдават се |3I₀|, |3U₀| и активната съставка на остатъчния ток, но само по тях не може еднозначно да се диагностицира дърво без допълнителен анализ.</p><p style="margin:0 0 8px"><b>Фазорен модел при липса на плътно земно съединение:</b> Y<sub>k</sub> = G<sub>k</sub> + jωC<sub>k</sub>; U<sub>N</sub> = −Σ(Y<sub>k</sub>E<sub>k</sub>)/(Y<sub>N</sub> + ΣY<sub>k</sub>); I<sub>N</sub> = Y<sub>N</sub>U<sub>N</sub>. Тук E<sub>k</sub> са симетричните фазни ЕДН на източника, а Y<sub>N</sub> съответства на избраното заземяване. При контакт на дърво с L3 добавяме G<sub>раст</sub>=1/R<sub>раст</sub> към Y<sub>C</sub>. Разпределените проводимости са обединени в еквивалент, с примерен надлъжен импеданс само в режима на плътно L1–земя; без пълно моделиране на различни заземители и разклонения.</p><p style="margin:0 0 8px"><b>Изкуственият звезден център</b> се създава чрез заземителен трансформатор, когато няма достъпна неутрала (например Δ на 10 kV). Самият ИЗЦ не определя дали режимът е резистивен, компенсиран или друг: това зависи от свързания към неговата неутрала импеданс.</p><p style="margin:0 0 8px"><b>Кабелните изводи:</b> при еднаква дължина обикновено имат по-голям капацитет спрямо земя от въздушните, затова сумарният капацитивен ток расте при присъединяване на още кабели. Коефициентите 0,20 и 0,012 μF/km са само избрани учебни стойности — действителните зависят от конструкцията и конфигурацията.</p><p style="margin:0 0 8px"><b>Съпротивлението на заземителната уредба R<sub>з</sub></b> не е същото като R<sub>n</sub> в неутралата. Стойността 0,4 Ω е примерна, а не универсално допустима за всяка подстанция. Съгласно принципите на EN 50522 се проверяват токът към земя, времето за изключване, разпределението на потенциалите и допустимите допирни напрежения; само R<sub>з</sub> не доказва безопасност. Не бива механично да се приема, че целият I<sub>зс</sub> преминава през заземителната уредба на подстанцията.</p><p style="margin:0 0 8px"><b>3I₀ и 3U₀:</b> остатъчните величини в релето се получават от конкретните ТТ/НТ и измервателна схема. <b>3I₀ на отделен извод не е задължително равен на тока в мястото на земното съединение.</b> В числената симулация се изчислява общият примерен ток за повреда с нулево преходно съпротивление, като се включва примерният сериен фазен импеданс (r+jx)l до мястото на повредата. Не се моделират изрично импедансите на източника, различните компоненти на нулева последователност и разпределените капацитети по протежение на повредения извод.</p><div class="references"><b>Технически източници:</b> <a href="https://publications.jrc.ec.europa.eu/repository/handle/JRC101680" target="_blank" rel="noopener noreferrer">JRC (ЕК) – примерни r и x за 20 kV</a> · <a href="https://www.electrical-installation.org/enwiki/Some_practical_issues_concerning_MV_distribution_networks" target="_blank" rel="noopener noreferrer">Schneider Electric – MV neutral earthing</a> · <a href="https://www.hitachienergy.com/us/en/products-and-solutions/transformers/distribution-transformers/dry-type-transformers/earthing-transformers" target="_blank" rel="noopener noreferrer">Hitachi Energy – earthing transformers</a> · <a href="https://library.e.abb.com/public/94df21521e904eceadcfd60c37c3d9f3/REX640_appl_759123_ENd.pdf" target="_blank" rel="noopener noreferrer">ABB – REX640 Petersen coil controller</a> · <a href="https://knowledge.bsigroup.com/products/power-transformers-neutral-grounding-resistors-1" target="_blank" rel="noopener noreferrer">IEC 60076-25:2023 – neutral grounding resistors</a>  · <a href="https://ecommerce.sist.si/catalog/standards/sist/8df93807-df07-4fd2-a11e-af7804f89da7/sist-en-50522-2022" target="_blank" rel="noopener noreferrer">EN 50522:2022 – заземителни уредби</a> · <a href="https://link.springer.com/article/10.1186/s41601-020-00156-w" target="_blank" rel="noopener noreferrer">Springer – capacitive asymmetry and grounding</a> · <a href="https://ietresearch.onlinelibrary.wiley.com/doi/full/10.1049/gtd2.70074" target="_blank" rel="noopener noreferrer">IET – vegetation high-impedance faults (2025)</a>.</div></div></section>
+<section class="block" style="margin-top:12px"><div class="blockhead">Диагностичен въпрос: несиметрия или начален контакт с дърво?</div><div class="pad"><p><b>Само от една тройка стойности |3I₀|, |3U₀| и активна съставка не може еднозначно да се определи причината.</b> И трите явления променят комплексните фазни проводимости. При обикновена геометрична несиметрия очакваме предимно промяна на реактивната част; при промяна на състоянието на изолаторите и при проводящ контакт с дърво — и на активната част. Възможно е еднаква моментна активна утечка да произхожда и от двете последни причини.</p><p><b>Практическо разграничаване:</b> синхронно наблюдение на комплексните 3U₀ и 3I₀ <i>по отделни изводи</i>, фазов ъгъл и активна/реактивна съставка спрямо 3U₀, резки промени и прекъсвания, хармоници, корелация с валежи/вятър, исторически базов профил и проверка на трасето. По-високата активна съставка сама по себе си не доказва дърво. За селективни изводни защити е нужен многoизводен модел; показаното тук е агрегат на всички включени изводи.</p></div></section>
+<div class="footer">© 2026 доцент д-р инж. Величко Атанасов · Учебна интерактивна анимация · Не представлява инструкция за превключвания, оценка на опасни допирни напрежения или изчисляване на уставки на релейни защити.</div>
+</main>
+<div class="dialogback" id="dialog" role="presentation"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"><div class="modalbar"><h2 id="modalTitle">Конструктивна фигура</h2><button class="close" id="modalClose" aria-label="Затвори фигурата">×</button></div><div class="modalcontent"><div class="figureframe" id="deviceFigure"></div><div class="galleryphoto" id="photoBox"><div class="thumbslot"><img id="photoImage" alt="Реална снимка на апаратура"><span class="thumbmessage">РЕАЛНА СНИМКА<br>Wikimedia Commons<br><small>За оригиналния файл използвай връзката вдясно</small></span></div><div><b id="photoTitle">Снимка</b><p id="photoCredit"></p><p class="fallback" id="photoFallback">Вградената снимка не се зарежда в момента; отворете оригиналния файл от източника.</p><a id="photoLink" href="#" target="_blank" rel="noopener noreferrer">Отвори оригиналната реална снимка и условията за използване</a></div></div><div class="modalgrid"><section><h3>Устройство и принцип на действие</h3><div id="modalPrinciple"></div></section><section><h3>Какво се проверява при експлоатация?</h3><div id="modalChecks"></div></section></div><div class="sourcetip" id="modalFootnote">Фигурите са авторски учебни конструктивни схеми, не каталожни чертежи. Не са в мащаб.</div></div></div></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);let state={mode:'r',fault:false,length:1000,faultDist:40,line:'over',res:40,grid:0.4,comp:100,pause:false,geom:10,ins:150,vegetation:'none',treeRes:10,effect:'geom'};
+let restoreFocus=null;const V=()=>state.mode==='zig'?10:20, fmt=(num,digits=1)=>Number(num).toLocaleString('bg-BG',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const modeData={
+ r:{title:'110/20 kV · активно съпротивление',name:'Активно съпротивление',intro:'Токът при земно съединение зависи и от Rₙ между неутралата и земята, и от импеданса до повредата. Пример: Rₙ=40 Ω.',device:'r',steps:[['Повреда на извод','Изолацията на фаза L1 към земя се нарушава.'],['Ток през Rₙ','В неутралата възниква активна съставка Iᵣ ≈ Uф/Rₙ.'],['Измерване','3U₀ и остатъчните токове се анализират от земните защити.'],['Изключване','Селективната защита изключва повредения извод по конкретната логика.']],insights:['Rₙ ограничава тока спрямо ефективно заземена неутрала, но стойността може да е стотици ампери — проверяват се термичната издържливост и допустимото време.','Следи се целостта на резисторната верига, връзката към заземителната уредба и термосъстоянието при наличие на съответния мониторинг.','Прекъснал резистор може да промени режима на мрежата към фактически изолирана неутрала; защитната чувствителност и пренапреженията се променят.','Кабелният капацитет добавя реактивна съставка; земните защити се избират според схемата (например 50N/51N/67N).'],protection:'При повреда се решава фазорен еквивалент с (r+jx)l до мястото на дефекта. За реални уставки са необходими импедансите на източника, нулевата последователност и конкретният обратен път.'},
+ l:{title:'110/20 kV · Петерсенова бобина',name:'Петерсенова бобина',intro:'Регулируема дъгогасителна бобина Lₙ свързва неутралата със земя и компенсира капацитивната съставка на земното съединение.',device:'l',steps:[['Земно съединение','Появява се остатъчно напрежение 3U₀ и капацитивен ток I꜀.'],['Компенсация','Бобината създава ток Iₗ, приблизително противоположен по фаза на I꜀.'],['Остатъчен ток','При добра настройка остава малък активен ток и неточност на компенсацията.'],['Защита/наблюдение','Използват се чувствителни посочни и адмитансни функции; режимът на изключване е проектен.']],insights:['Сумарният капацитет се изменя с включването и изключването на кабелни и въздушни изводи. Автоматиката трябва да следи настройката на бобината.','Почти пълната компенсация подпомага самозагасването на преходни дъгови повреди, но не гарантира безопасна продължителна работа при всеки дефект.','Малкият остатъчен ток затруднява селективното откриване; използват се напрежение 3U₀, активна съставка, посочна адмитансна защита и/или допълнителен резистор.','При откачена или разстроена бобина земният ток може рязко да нарасне; това трябва да се отчита от защитната конфигурация.'],protection:'Компенсацията в този модел: Iₗ = k·I꜀. Приема се условно активно затихване чрез еквивалентна проводимост; остатъчният ток се изчислява фазорно. Реалните мрежи имат различни загуби и динамика.'},
+ iso:{title:'110/20 kV · изолирана неутрала',name:'Изолирана неутрала',intro:'Изведената неутрална точка няма умишлена връзка със земя. При земно съединение токът се формира главно от капацитетите на цялата включена мрежа.',device:'iso',steps:[['Първа повреда','Фаза L1 контактува със земята; неутралата се измества по потенциал.'],['Фазни напрежения','При плътна повреда здравите фази могат да достигнат линейното напрежение към земя.'],['Капацитивен ток','Зарядните токове на здравите фази се затварят през мястото на повредата.'],['Издирване/изключване','Защитата сигнализира и/или изключва според проекта, рисковете и допустимото време.']],insights:['Няма умишлено заземяващ резистор или бобина, но земният ток не е непременно нулев — определя се от капацитета на цялата включена мрежа.','При плътно земно съединение напреженията на здравите фази спрямо земя се повишават приблизително √3 пъти спрямо нормалните фазни напрежения.','Прекъсващите дъгови земни съединения могат да причинят опасни преходни пренапрежения и да прераснат в междуфазни повреди.','В разклонени кабелни мрежи капацитивният ток може да стане значителен; изолираната неутрала не се приема автоматично за оптимален избор.'],protection:'Няма ток през умишлен неутрален елемент. Реле може да използва 3U₀, 3I₀ и посочни величини; предупредителен сигнал не означава, че дефектът е безопасен.'},
+ zig:{title:'110/10 kV · ИЗЦ (ZN) + Rₙ',name:'ИЗЦ – изкуствен звезден център',intro:'В примерната група YNd11 намотката 10 kV е триъгълник (Δ) без достъпна неутрала; отделен трансформатор ZN създава неутрален извод, заземен през Rₙ = 40 Ω.',device:'zig',steps:[['Земна повреда 10 kV','На кабелен извод възниква еднофазен дефект L1–земя.'],['Път през ИЗЦ','ZN осигурява път на токовете с нулева последователност; Rₙ ограничава активната съставка.'],['Контрол на ИЗЦ','Измерват се неутралният ток, 3I₀/3U₀, състоянието на ИЗЦ и резистора.'],['Селективна защита','Защитата на повредения извод/неутралния клон действа според проекта.']],insights:['ИЗЦ е отделно устройство за създаване на неутрала, а не название на самия режим на заземяване.','При намотка 10 kV в триъгълник не може директно да се изведе звезден център от главния трансформатор; ZN създава достъпна точка за свързване на Rₙ или друг импеданс.','Необходима е проверка на тока при повреда, термичното време, импеданса на нулева последователност и съвместимостта с релейните защити.','Причината за ИЗЦ е отсъствието на достъпна неутрала; големият капацитет на кабелите влияе отделно върху избрания режим и тока на земно съединение.'],protection:'Пример YNd11 + ZN + Rₙ = 40 Ω. При 10 kV Uф/Rₙ ≈ 144,3 A преди отчитане на импедансите на ИЗЦ, силовия трансформатор и мястото на повредата.'}
+};
+function cx(re=0,im=0){return {re,im}}
+function cadd(a,b){return cx(a.re+b.re,a.im+b.im)}
+function cneg(a){return cx(-a.re,-a.im)}
+function cmul(a,b){return cx(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re)}
+function cdiv(a,b){const den=b.re*b.re+b.im*b.im;return den<1e-22?cx(0,0):cx((a.re*b.re+a.im*b.im)/den,(a.im*b.re-a.re*b.im)/den)}
+function cabs(a){return Math.hypot(a.re,a.im)}
+function cscale(a,k){return cx(a.re*k,a.im*k)}
+function phasor(r,deg){const t=deg*Math.PI/180;return cx(r*Math.cos(t),r*Math.sin(t))}
+// Linear phasor admittance model for the entire connected medium-voltage network;
+// not a time-domain HIF or distributed multi-feeder relay model.
+function normalModel(Uphase,ckm,effect=state.effect,vegetation=state.vegetation,faultImpedance=null){
+ const omega=2*Math.PI*50;const Cbase=state.length*ckm*1e-6;
+ const geom=effect==='geom'?state.geom/100:0;
+ const treeNear=effect==='tree'&&state.line==='over'&&vegetation!=='none';
+ const nearCapDelta=0.06; // illustrative equivalent impact of multiple nearby vegetation sections, not one tree
+  const caps=[Cbase*(1+geom),Cbase*(1+geom*.08),Cbase*(1-geom + (treeNear?nearCapDelta:0))];
+ const g0=state.length*(state.line==='over'?.20:.08)*1e-6; // illustrative µS/km, not measured data
+ const g=[g0,g0,g0*(1+(effect==='ins'?state.ins/100:0))];
+ const activeTree=effect==='tree'&&vegetation==='touch'&&state.line==='over';
+ const gtree=activeTree?1/(state.treeRes*1000):0;
+ // Separate distributed shunts from the new fault admittance at distance l_zs.
+ const Ysh=caps.map((cap,i)=>cx(g[i]+(i===2?gtree:0),omega*cap));
+ const Yfault=faultImpedance?cdiv(cx(1,0),faultImpedance):cx(0,0);
+ const Y=Ysh.map((y,i)=>i===0?cadd(y,Yfault):y);
+ let YN=cx(0,0);if(state.mode==='r'||state.mode==='zig')YN=cx(1/state.res,0);
+ if(state.mode==='l'){
+   const ct=caps.reduce((a,b)=>a+b,0);
+   YN=cx(.08*omega*ct,-state.comp/100*omega*ct); // 8% illustrative damping
+ }
+ const E=[phasor(Uphase,0),phasor(Uphase,-120),phasor(Uphase,120)];
+ let sumYE=cx(),sumY=YN;
+ for(let i=0;i<3;i++){sumYE=cadd(sumYE,cmul(Y[i],E[i]));sumY=cadd(sumY,Y[i])}
+ const n=cdiv(cneg(sumYE),sumY);
+ const Uf=E.map(e=>cadd(e,n));
+ const shunt=Uf.map((u,i)=>cmul(Ysh[i],u));
+ const faultPhasor=cmul(Yfault,Uf[0]);
+ const ic=Uf.map((u,i)=>cabs(cmul(cx(0,omega*caps[i]),u)));
+ const ig=Uf.map((u,i)=>cabs(cmul(cx(g[i],0),u)));
+ const inx=cmul(YN,n);
+ const itree=gtree*cabs(Uf[2]);
+ const IshSum=shunt.reduce((a,b)=>cadd(a,b),cx());
+ const nearCapIncrement=treeNear?omega*Cbase*nearCapDelta*cabs(Uf[2]):0;
+ return {caps,g,Y,Ysh,YN,n,Uf,shunt,ic,ig,in:inx,IshSum,itree,g0,gtree,nearCapIncrement,faultPhasor};
+}
+// The series impedance to the L1 fault is illustrative, adapted from JRC reference MV feeders.
+function seriesLine(){
+ return state.line==='cable'?{r:.21,x:.11,kind:'кабел 3×120 mm²'}:{r:.42,x:.39,kind:'ВЛ LA80'};
+}
+function values(){
+ const U=V()*1000;const Uphase=U/Math.sqrt(3);const ckm=state.line==='cable'?.20:.012;
+ const rz=seriesLine();const l=state.faultDist; // distance along ONE selected feeder, never tied to total network length
+ // Z_fault = R_fault + (r+jx) * l, with R_fault=0 Ω; single-phase educational approximation.
+ const Zfault=state.fault?cx(Math.max(.001,rz.r*l),rz.x*l):null;
+ const nm=normalModel(Uphase,ckm,state.fault?'base':state.effect,state.fault?'none':state.vegetation,Zfault);
+ const IC=2*Math.PI*50*nm.caps.reduce((a,b)=>a+b,0)*Uphase;
+ const IN=cabs(nm.in);
+ const IR=(state.mode==='r'||state.mode==='zig')?IN:0;
+ const IL=state.mode==='l'?cabs(nm.n)*(state.comp/100)*2*Math.PI*50*nm.caps.reduce((s,c)=>s+c,0):0;
+ const IF=state.fault?cabs(nm.faultPhasor):0;
+ return {U,Uphase,IC,IR,IL,IN,IF,ckm,nm,rz,Zfault,
+   ICcable:3*2*Math.PI*50*state.length*.2e-6*Uphase,
+   ICover:3*2*Math.PI*50*state.length*.012e-6*Uphase};
+}
+function render(){
+ const m=modeData[state.mode],vals=values(),fault=state.fault,nm=vals.nm;
+ const neutralCurrent=cabs(nm.in), neutralVoltage=cabs(nm.n), residual=cabs(nm.IshSum);
+ const contact=state.effect==='tree'&&state.vegetation==='touch'&&!fault&&state.line==='over';
+ const nearTree=state.effect==='tree'&&state.vegetation==='near'&&!fault&&state.line==='over';
+ const showNeutral=neutralCurrent>=.002;
+ const insExtra=(state.effect==='ins'&&!fault)?Math.max(0,nm.g[2]-nm.g0)*cabs(nm.Uf[2]):0;
+ // The diagram depicts one representative 100 km outgoing feeder, not the total of all outgoing feeders.
+ const faultFrac=state.faultDist/100;
+ const faultX=Math.round(708+faultFrac*(1265-708));
+ const elbowX=Math.min(faultX+26,1300);
+ const labelX=Math.max(860,Math.min(faultX-110,1160));
+ const root=$('mainSvg');
+ const cls=`m-${state.mode} ${fault?'fault':''} ${state.pause?'halt':''} ${showNeutral&&!fault?'neutral-leak':''} ${(showNeutral||fault)?'has-neutral-current':''} effect-${state.effect} veg-${state.effect==='tree'?state.vegetation:'none'}`;
+ root.setAttribute('class',cls);
+ $('neutralFlow').setAttribute('d',state.mode==='zig'?'M517 580V548 M517 499V483 M517 364V309':'M95 539V494 M95 439V238H177');
+ $('faultPath').style.display=fault?'inline':'none';
+ // A bridge symbol passes the L2/L3 conductors without indicating phase contact.
+ const crossings=elbowX<=1212;
+ $('faultLead').setAttribute('d',crossings?`M${faultX} 205H${elbowX}V294 M${elbowX} 320V392 M${elbowX} 417V490`:`M${faultX} 205H${elbowX}V490`);
+ $('faultJumps').setAttribute('d',crossings?`M${elbowX} 294C${elbowX+18} 294 ${elbowX+18} 320 ${elbowX} 320 M${elbowX} 392C${elbowX+18} 392 ${elbowX+18} 417 ${elbowX} 417`:'' );
+ $('faultSpark').setAttribute('d',`M${elbowX-13} 488L${elbowX+6} 506L${elbowX-8} 514L${elbowX+4} 528`);
+ $('faultDrop').setAttribute('d',`M${elbowX} 528V545`);
+ $('faultGround').setAttribute('d',`M${elbowX-17} 545H${elbowX+17}M${elbowX-12} 553H${elbowX+12}M${elbowX-5} 561H${elbowX+5}`);
+ $('faultPath').setAttribute('d',crossings?`M${Math.max(718,faultX-46)} 205H${elbowX}V294C${elbowX+18} 294 ${elbowX+18} 320 ${elbowX} 320V392C${elbowX+18} 392 ${elbowX+18} 417 ${elbowX} 417V481`:`M${Math.max(718,faultX-46)} 205H${elbowX}V481`);
+ $('earthLoop').setAttribute('d',`M${elbowX} 560V607H95V560`);
+ const ret=$('blueReturnFault');
+ ret.querySelector('.starreturn').setAttribute('d',`M${elbowX} 562V605H95V539`);
+ ret.querySelector('.zigreturn').setAttribute('d',`M${elbowX} 562V605H517V580`);
+ $('faultLabel').setAttribute('x',String(labelX));
+ $('faultRLabel').setAttribute('x',String(labelX-12));
+ $('faultDistText').setAttribute('x',String(labelX-12));
+ $('faultDistText').textContent='lзс = '+fmt(state.faultDist,0)+' km';
+ $('stationTitle').textContent=state.mode==='zig'?'ПОДСТАНЦИЯ 110/10 kV':'ПОДСТАНЦИЯ 110/20 kV';
+ $('diagramLabel').textContent=state.mode==='zig'?'· 110/10 kV · YNd11 + ZN':'· 110/20 kV · YNyn0';
+ $('transTitle').textContent=`T1 · 110/${V()} kV`;
+ $('transGroup').textContent=state.mode==='zig'?'YNd11 · примерна група на свързване':'YNyn0 · примерна група на свързване';
+ $('busTitle').textContent=`ШИНИ ${V()} kV`;
+ $('modeBadge').textContent={r:`01 / Rₙ = ${state.res} Ω`,l:'02 / регулиране на Lₙ',iso:'03 / без умишлена връзка',zig:`04 / ZN + Rₙ ${state.res} Ω`}[state.mode];
+ $('modeVoltage').textContent=V()+' kV';$('modeTitle').textContent=m.name;$('modeIntro').textContent=m.intro;
+ $('rLabel').textContent=`${state.res} Ω`;$('zigRLabel').textContent=`Rₙ = ${state.res} Ω`;
+ $('resControl').hidden=!(state.mode==='r'||state.mode==='zig');
+ $('gridControl').hidden=!(state.mode==='r'||state.mode==='zig');
+ $('compControl').hidden=state.mode!=='l';
+ $('faultCaption').textContent=fault?'L1–земя · '+fmt(state.faultDist,0)+' km · с надлъжен импеданс':contact?'Високоомна повреда · влажен контакт дърво–L3':nearTree?'Близко дърво без допир · учебно изменение на C_C':state.effect==='geom'?'Нормален режим · геометрична несиметрия C':state.effect==='ins'?'Нормален режим · несиметрия на утечките G':'Нормален режим · симетричен еквивалент';
+ $('faultSwitch').checked=fault;$('stepBadge').textContent=fault?'Активен сценарий L1–земя · '+fmt(state.faultDist,0)+' km':contact?'Високоомна повреда L3–земя':nearTree?'Дърво без допир':state.effect==='ins'?'Активни утечки':state.effect==='geom'?'Геометрична несиметрия':'Симетрична мрежа';
+ $('resultIC').textContent=fmt(vals.IC)+' A';
+ const indicatedCurrent=state.mode==='l'?vals.IL:(fault?vals.IN:neutralCurrent);
+ $('resultIN').textContent=fmt(indicatedCurrent,indicatedCurrent<1?3:1)+' A';
+ $('resultIF').textContent=fault?fmt(vals.IF)+' A':contact?fmt(nm.itree,2)+' A':'≈ 0 A';
+ $('resultU').textContent=fmt(3*neutralVoltage/1000,3)+' kV';
+ $('resultIF').classList.toggle('warnnum',fault||contact);$('resultU').classList.toggle('warnnum',fault||contact);
+ const inDisplayed=fault?vals.IN:neutralCurrent;
+ $('svgIR').textContent='Iₙ = '+fmt(inDisplayed,!fault?3:1)+' A';
+ $('beforeResLabelZig').textContent='Iₙ (ИЗЦ) = '+fmt(inDisplayed,!fault?3:1)+' A';
+ // The ZN star point carries I_N = 3 I_0 in the zero-sequence equivalent; the actual zigzag coil currents are not equated to I_N.
+ $('svgIL').textContent='Iₗ = '+fmt(vals.IL,vals.IL<1?3:1)+' A';
+ const coilVoltageVolts=neutralVoltage; // Both terminals of the idealized coil are N and earth.
+ $('svgUL').textContent='Uₗ = '+(coilVoltageVolts>=1000?fmt(coilVoltageVolts/1000,2)+' kV':fmt(coilVoltageVolts,1)+' V');
+ const resistorDropVolts=inDisplayed*state.res;
+ const resistorVoltageDisplay=resistorDropVolts>=1000?fmt(resistorDropVolts/1000,2)+' kV':fmt(resistorDropVolts,1)+' V';
+ $('svgTreeCurrent').textContent=nearTree?'ΔI_C,L3 = +'+fmt(nm.nearCapIncrement,3)+' A':'Iраст = '+fmt(contact?nm.itree:0,3)+' A';
+ $('svgInsDelta').textContent='ΔI_G,L3 = '+fmt(insExtra,2)+' A';
+ $('insDelta').hidden=state.effect!=='ins'||fault;
+ $('insDelta').textContent='Несиметрия на изолацията L3: G_A = G_B = '+fmt(nm.g0*1e6,1)+' μS; G_C = '+fmt(nm.g[2]*1e6,1)+' μS; допълнителна активна утечка ΔI_G,L3 ≈ '+fmt(insExtra,2)+' A; ток през неутралата |Iₙ| ≈ '+fmt(neutralCurrent,2)+' A.';
+ $('afterResLabelStar').textContent='U_Rₙ = '+resistorVoltageDisplay;
+ $('afterResLabelZig').textContent='U_Rₙ = '+resistorVoltageDisplay;
+ $('svgIF').textContent='Iзс ≈ '+fmt(vals.IF)+' A';
+ // The first and second phase magnitudes from the actual normal-state network solution.
+ const phaseIc=nm.ic;
+ ['normalIA','normalIB','normalIC'].forEach((id,i)=>{$(id).textContent=fmt(phaseIc[i],2)+' A'});
+ ['svgCA','svgCB','svgCC'].forEach((id,i)=>{$(id).textContent='I_C,'+'ABC'[i]+' = '+fmt(phaseIc[i],2)+' A'});
+ $('capLabelA').textContent=state.effect==='geom'&&!fault?'C_A ↑–земя':'C_A–земя';
+ $('capLabelB').textContent='C_B–земя';
+ $('capLabelC').textContent=state.effect==='geom'&&!fault?'C_C ↓–земя':nearTree?'C_C (+6%)': 'C_C–земя';
+ $('svgBalance').textContent=fault?'Повреда L1–земя: I_C на здравите фази нараства':contact?'ВЛАЖЕН КОНТАКТ L3: високoомна земна повреда, |Iраст| = '+fmt(nm.itree,2)+' A':`Несиметрия: |Iₙ| ≈ ${fmt(neutralCurrent,2)} A; |3U₀| ≈ ${fmt(3*neutralVoltage/1000,3)} kV`;
+ $('capBalanceText').textContent=fault?`Повреда L1–земя при l=${fmt(state.faultDist,0)} km. Фазните капацитивни токове са изчислени при полученото изместване на неутралата; I_CΣ,ном≈${fmt(vals.IC)} A.`:`Фазни зарядни токове: ${phaseIc.map(x=>fmt(x,2)).join(' / ')} A. Резултантният фазорен ток към земя се балансира от тока на неутралния елемент при съществуваща връзка; измереното 3I₀ на отделен извод е различна величина.`;
+ $('gridLabel').textContent=fmt(state.grid);$('gridOut').textContent=fmt(state.grid)+' Ω';$('gridOutBanner').textContent=fmt(state.grid)+' Ω';$('grid').value=state.grid;
+ $('inLabel').innerHTML=state.mode==='r'||state.mode==='zig'?'Ток през резистора I<sub>N</sub>':state.mode==='l'?'Индуктивен ток на Петерсеновата бобина I<sub>L</sub>':'Ток през неутрален заземяващ елемент';
+ $('ifLabel').innerHTML=contact&&!fault?'Ток през контакт с дърво I<sub>раст</sub>': 'Ток в мястото на земно съединение I<sub>зс</sub>';
+ $('lengthOut').textContent=fmt(state.length,0)+' km';$('faultDist').value=String(Math.round(state.faultDist));$('faultDistOut').textContent=fmt(state.faultDist,0)+' km';$('faultDistNote').textContent='Избраният извод: '+vals.rz.kind+'; r='+fmt(vals.rz.r,2)+' Ω/km, x='+fmt(vals.rz.x,2)+' Ω/km. |Zл|='+fmt(Math.hypot(vals.rz.r*state.faultDist,vals.rz.x*state.faultDist),1)+' Ω. Разстоянието е независимо от сумарните '+fmt(state.length,0)+' km.';$('resOut').textContent=state.res+' Ω';$('compOut').textContent=state.comp+' %';
+ $('length').value=state.length;$('res').value=state.res;$('comp').value=state.comp;
+ $('cableBtn').classList.toggle('sel',state.line==='cable');$('overBtn').classList.toggle('sel',state.line==='over');
+ $('cNote').innerHTML=`Еквивалентни учебни проводимости за всички ${fmt(state.length,0)} km: Cф,уд=${fmt(vals.ckm,3)} μF/km; Gф,уд=${fmt(nm.g0*1e6/state.length,3)} μS/km; f=50 Hz. Избраният повреден извод е отделен модел с дължина до 100 km. Параметрите са условни, не измерени.`;
+ $('uph').textContent=fmt(vals.Uphase/1000,2)+' kV';
+ $('uhealthy').textContent=fault&&['iso','l'].includes(state.mode)?fmt(V(),1)+' kV':'зависи';
+ $('compare').textContent=fmt(vals.ICcable/vals.ICover,1)+' ×';
+ // Phasor-based diagnostic outputs for non-bolted scenarios.
+ $('geomOut').textContent=state.geom+' %';$('geom').value=state.geom;
+ $('insOut').textContent=state.ins+' %';$('ins').value=state.ins;
+ $('treeResOut').textContent=state.treeRes+' kΩ';$('treeRes').value=state.treeRes;
+ $('treeResControl').hidden=state.effect!=='tree'||state.vegetation!=='touch';
+ document.querySelectorAll('[data-veg]').forEach(b=>{const sel=state.effect==='tree'&&b.dataset.veg===state.vegetation;b.classList.toggle('selected',sel);b.setAttribute('aria-pressed',String(sel))});
+ document.querySelectorAll('[data-effect]').forEach(b=>{const sel=b.dataset.effect===state.effect;b.classList.toggle('sel',sel);b.setAttribute('aria-pressed',String(sel))});
+ ['geom','ins','veg'].forEach(e=>$(e+'Control').classList.toggle('selected-factor',state.effect===(e==='veg'?'tree':e)));
+ $('treeCaption').textContent=contact?'КОНТАКТ L3–ЗЕМЯ':'РАСТИТЕЛНОСТ';
+ const noTree=normalModel(vals.Uphase,vals.ckm,'tree','none');
+ const inNoTree=cabs(noTree.in);
+ const deltaIN=neutralCurrent-inNoTree;
+ $('vegDelta').textContent=fault?'Авариен режим L1–земя · растителността не участва в това изчисление':state.effect!=='tree'?'Растителност: избери един от трите бутона за сравнение':state.vegetation==='none'?'Без дървета: |Iₙ| = '+fmt(inNoTree,3)+' A (база)':state.vegetation==='near'?'Близко без допир: |Iₙ| = '+fmt(neutralCurrent,3)+' A (Δ = '+(deltaIN>=0?'+':'')+fmt(deltaIN,3)+' A); Iраст = 0 A':'Влажен контакт: |Iₙ| = '+fmt(neutralCurrent,3)+' A; Iраст = '+fmt(nm.itree,3)+' A';
+ $('vegDescription').textContent=state.effect!=='tree'?'За изолирано разглеждане на растителността избери „3 · Дърво“ или състояние по-долу. Другите въздействия са изключени.':state.vegetation==='none'?'Без дървета: няма допълнителна проводимост или влияние от растителност.':state.vegetation==='near'?'Близко без допир: Gраст=0; за демонстрацията е прието ΔC_C=+6% в еквивалента на няколко участъка с растителност (не едно дърво).':'Влажен контакт с L3: добавя се Gраст=1/Rраст. Това е високoомна повреда, а не нормално експлоатационно състояние.';
+ const effectNotes={base:'Симетрична учебна мрежа: C_A=C_B=C_C и G_A=G_B=G_C. Няма контакт с растителност; неутралният ток клони към нула.',geom:'Изолирано въздействие 1: геометрична несиметрия на капацитетите C_A, C_B, C_C. Активните утечки остават еднакви, а растителността не участва.',ins:'Изолирано въздействие 2: повишена активна утечка G_C по изолацията на L3. Капацитетите остават еднакви, а контакт с дърво няма.',tree:state.vegetation==='none'?'Изолирано въздействие 3: без дървета. Допълнителната проводимост и капацитивното влияние от растителността са нула.':state.vegetation==='near'?'Изолирано въздействие 3: дърво близо до L3 без допир. Няма активен път към земята; показваме само условно изменение на еквивалентния C_C с +6% (група участъци с растителност, не единично дърво).':'Изолирано въздействие 3: влажен контакт с L3. Има допълнителен високоомен активен път Gраст=1/Rраст; другите несиметрии са изключени.'};
+ $('effectNote').textContent=(fault?'Плътното земно съединение L1–земя е отделен авариен модел. Премини в нормален режим, за да сравниш въздействията. ':'')+effectNotes[state.effect];
+ const names={base:'0 · Симетрична',geom:'1 · Геометрия',ins:'2 · Изолация',tree:'3 · Дърво'};
+ const treeNames={none:'без дървета',near:'близко',touch:'влажен контакт'};
+ $('effectRows').innerHTML=['base','geom','ins','tree'].map(key=>{
+   const t=normalModel(vals.Uphase,vals.ckm,key,key==='tree'?state.vegetation:'none');
+   const current=cabs(t.in),resid=cabs(t.IshSum),u0=3*cabs(t.n)/1000;
+   const activeL3=(t.g[2]+t.gtree)*cabs(t.Uf[2]);
+   const active=key===state.effect?' class="active"':'';
+   const name=names[key]+(key==='tree'?' ('+treeNames[state.vegetation]+')':'');
+   return `<tr${active}><td>${name}</td><td>${fmt(u0,4)}</td><td>${fmt(resid,3)}</td><td>${fmt(current,3)}</td><td>${fmt(activeL3,3)}</td></tr>`;
+ }).join('');
+ $('diagI0').textContent=fmt(fault?vals.IF:residual,2)+' A';$('diagI0').parentElement.querySelector('small').textContent=fault?'Iзс · общ ток в мястото на повредата':'|3I₀,Σ| · сумарен еквивалент на мрежата';
+ $('diagU0').textContent=fmt(3*neutralVoltage/1000,3)+' kV';
+ $('diagTree').textContent=fmt(nm.itree,3)+' A';
+ $('diagG').textContent=fmt(nm.ig[2],3)+' A';
+ $('diagBox').classList.toggle('issue',contact);
+ $('diagTitle').textContent=fault?'Плътно земно съединение · отделен учебен модел':contact?'ВИСОКООМНА ПОВРЕДА: влажен контакт дърво–L3':nearTree?'Растителност без допир · капацитивно влияние':state.effect==='base'||(state.effect==='tree'&&state.vegetation==='none')?'Симетрична мрежа · без несиметрия':state.effect==='ins'?'Активна несиметрия G_C':'Капацитивна несиметрия C_A, C_B, C_C';
+ $('diagText').textContent=fault?'При плътна повреда L1–земя числата в горния панел са от приближен авариен модел. Активният контакт на L3 не се добавя едновременно.':contact?`Контактът с влажно дърво дава Iраст≈${fmt(nm.itree,3)} A и променя напрежението на неутралата. Защитите може да не реагират при малък/прекъсващ ток; необходим е отделен анализ.`:state.mode==='iso'?'Изолираната неутрала може да се измести по потенциал. Сумарният остатъчен ток за цялата агрегирана мрежа е близо до 0, но отделните изводи може да имат различни 3I₀.':`В реална несиметрия |I_N|≈${fmt(neutralCurrent,3)} A и |3U₀|≈${fmt(3*neutralVoltage/1000,3)} kV. Това не е ток при плътно земно съединение.`;
+ const result=fault?
+  `Плътно L1–земя на ${fmt(state.faultDist,0)} km: Zл = (${fmt(vals.Zfault.re,2)} + j${fmt(vals.Zfault.im,2)}) Ω; I_N≈${fmt(vals.IN,1)} A; Iзс≈${fmt(vals.IF,1)} A; 3U₀≈${fmt(3*neutralVoltage/1000,2)} kV. Надлъжният импеданс е включен, но импедансите на източника и пълната нулева последователност не са моделирани.`:
+  contact?`Влажен контакт с L3: Rраст=${state.treeRes} kΩ, Iраст≈${fmt(nm.itree,3)} A; |I_N|≈${fmt(neutralCurrent,3)} A. Токовете не са равни поради останалите фазни проводимости.`:
+  `Нормална несиметрия: |3U₀|≈${fmt(3*neutralVoltage/1000,3)} kV, |I_N|≈${fmt(neutralCurrent,3)} A. Активните и капацитивните проводимости G_A,B,C и C_A,B,C са различни.`;
+ $('resultHeading').textContent=fault?'АВАРИЯ · плътно L1–земя':contact?'ВИСОКООМНА ПОВРЕДА · дърво–L3':nearTree?'ДЪРВО БЕЗ ДОПИР · капацитивно влияние':state.effect==='ins'?'НЕСИМЕТРИЯ НА ИЗОЛАЦИЯТА':state.effect==='geom'?'ГЕОМЕТРИЧНА НЕСИМЕТРИЯ':'СИМЕТРИЧНА МРЕЖА';
+ $('resultText').textContent=(!fault&&!contact&&(state.effect==='base'||(state.effect==='tree'&&state.vegetation==='none')))?`Симетричен еквивалент: |3U₀|≈${fmt(3*neutralVoltage/1000,4)} kV; |I_N|≈${fmt(neutralCurrent,3)} A. Няма допълнително въздействие.`:nearTree?`Дърво без допир: прието е условно изменение на еквивалентния C_C с +6% (група участъци с растителност, не единично дърво) без активен ток през дървото. |I_N|≈${fmt(neutralCurrent,3)} A.`:result;$('resultBox').classList.toggle('faultstate',fault||contact);
+ $('steps').innerHTML=m.steps.map(([title,desc],i)=>`<article class="stage"><div class="n">ЕТАП ${i+1}</div><strong>${title}</strong><p>${desc}</p></article>`).join('');
+ const insightExtra=contact?'Влажният контакт на фаза с дърво е високoомна земна повреда: наблюдават се 3U₀, 3I₀, активни и преходни съставки; токът може да е малък и неустойчив.':'Неравномерното окачване и различното състояние на изолаторите могат да внесат капацитивна и активна несиметрия дори без земно съединение.';
+ $('insights').innerHTML=m.insights.map(t=>`<li>${t}</li>`).join('')+`<li><b>Несиметрия и растителност:</b> ${insightExtra}</li>`;
+ $('protectionNote').textContent=m.protection+' Изчисленията на нормалната несиметрия са линейни фазорни еквиваленти; за истински контакт с растителност не се замества анализът на динамиката и хармониците.';
+ document.querySelectorAll('[data-mode]').forEach(b=>{const sel=b.dataset.mode===state.mode;b.classList.toggle('active',sel);b.setAttribute('aria-pressed',String(sel))});
+ $('pause').textContent=state.pause?'▶ Пусни движението':'⏸ Спри движението';
+}
+const commonFigStyle=`<defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8eef1"/><stop offset="0.5" stop-color="#a9b8c2"/><stop offset="1" stop-color="#dce4e9"/></linearGradient><linearGradient id="cu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfa374"/><stop offset="0.5" stop-color="#a65c31"/><stop offset="1" stop-color="#e9b288"/></linearGradient></defs>`;
+const svgWrap=(inner,txt)=>`<svg viewBox="0 0 860 430" role="img" aria-label="${txt}" xmlns="http://www.w3.org/2000/svg">${commonFigStyle}<rect width="860" height="430" fill="#fbfdfe"/>${inner}</svg>`;
+const coilArcs=Array.from({length:11},(_,i)=>`<path d="M${245+i*24} 143q14 15 0 29q-14 15 0 29" fill="none" stroke="url(#cu)" stroke-width="10"/>`).join('');
+const resFins=Array.from({length:12},(_,i)=>`<path d="M${155+i*28} 125v194" stroke="#8d9da7" stroke-width="8"/><path d="M${162+i*28} 130v184" stroke="#556c7a" stroke-width="3"/>`).join('');
+const isoCaps=[184,364,544].map((x,i)=>`<path d="M${x} 135V215M${x-23} 215H${x+23}M${x-23} 234H${x+23}M${x} 234V312" stroke="#26404f" stroke-width="4" fill="none"/><text x="${x+32}" y="231" fill="#27546b" font-size="17">C${i+1}</text>`).join('');
+const figures={
+ tree:svgWrap(`<rect x="35" y="29" width="791" height="52" rx="5" fill="#e9f1f5"/><text x="55" y="63" fill="#183f56" font-size="22" font-weight="800">ВИСОКООМЕН КОНТАКТ С РАСТИТЕЛНОСТ · L3–ЗЕМЯ</text><path d="M78 129H760" stroke="#527887" stroke-width="6"/><text x="89" y="114" fill="#31576a" font-size="17">Фазов проводник L3, Uф</text><path d="M395 129V188" stroke="#ad7a30" stroke-width="5"/><rect x="366" y="188" width="58" height="78" fill="#fff" stroke="#b67a31" stroke-width="4"/><text x="435" y="231" fill="#9a5c1f" font-size="19">Rраст · еквивалент</text><path d="M395 266V318" stroke="#9c7442" stroke-width="5"/><path d="M370 319H420M378 329H412M386 339H404" stroke="#745e47" stroke-width="4"/><path d="M355 315L323 293M355 300L381 274" stroke="#7c9a7f" stroke-width="5"/><path d="M295 308Q270 276 298 252Q295 222 327 226Q349 214 362 242Q393 239 405 271Q397 304 367 312" fill="#a2b9a2" fill-opacity=".27" stroke="#819a84" stroke-width="3"/><rect x="97" y="357" width="675" height="42" rx="5" fill="#fff4e2"/><text x="118" y="383" fill="#72562b" font-size="17">Без допир няма основание за допълнителна активна проводимост Gраст.</text>`, 'Условна инженерна схема: влажна растителност с високoомно земно съединение'),
+  r:svgWrap(`<rect x="33" y="33" width="794" height="44" rx="5" fill="#e8f0f5"/><text x="51" y="61" fill="#163a50" font-size="22" font-weight="800">РЕЗИСТОР ЗА ЗАЗЕМЯВАНЕ НА НЕУТРАЛА (NGR)</text><path d="M80 366H756" stroke="#889ba7" stroke-width="5"/><rect x="100" y="110" width="480" height="238" rx="3" fill="url(#steel)" stroke="#455a6b" stroke-width="5"/><rect x="126" y="122" width="429" height="209" fill="#f3f6f7" stroke="#526a76" stroke-width="2"/>${resFins}<g fill="#a16e51" stroke="#654b3f" stroke-width="2"><rect x="129" y="150" width="429" height="13"/><rect x="129" y="290" width="429" height="13"/></g><g fill="#f5f4e9" stroke="#b5a98b" stroke-width="2"><rect x="142" y="130" width="18" height="27"/><rect x="511" y="130" width="18" height="27"/><rect x="142" y="300" width="18" height="27"/><rect x="511" y="300" width="18" height="27"/></g><path d="M579 132H700V353H580" fill="none" stroke="#8b9fac" stroke-width="4"/><rect x="605" y="165" width="178" height="92" rx="4" fill="#fff" stroke="#c5d9e3"/><text x="621" y="192" fill="#174961" font-size="17" font-weight="800">NGR · Iₙ</text><text x="621" y="217" fill="#425c6a" font-size="16">Метални елементи</text><text x="621" y="239" fill="#425c6a" font-size="16">Керамични опори</text><text x="113" y="397" fill="#3e6173" font-size="15">Конструктивна фигура: резисторни пакети в защитен метален шкаф</text>`, 'Конструктивна фигура на неутрален заземяващ резистор'),
+ l:svgWrap(`<rect x="33" y="33" width="794" height="44" rx="5" fill="#e8f0f5"/><text x="51" y="61" fill="#163a50" font-size="22" font-weight="800">ПЕТЕРСЕНОВА БОБИНА · РЕГУЛИРУЕМА ИНДУКТИВНОСТ</text><path d="M76 361H781" stroke="#8499a5" stroke-width="5"/><rect x="130" y="135" width="355" height="205" rx="16" fill="url(#steel)" stroke="#4b6371" stroke-width="5"/><ellipse cx="307" cy="135" rx="177" ry="27" fill="#bccad2" stroke="#5d717d" stroke-width="4"/><ellipse cx="307" cy="340" rx="177" ry="19" fill="#98aab6"/><path d="M285 108V75M268 75H302" fill="none" stroke="#364e5c" stroke-width="7"/><path d="M285 115v-63" stroke="#303f49" stroke-width="7"/><g stroke="#87594b" stroke-width="5">${[66,77,88,99].map(y=>`<path d="M271 ${y}h28"/>`).join('')}</g><rect x="530" y="152" width="228" height="160" rx="5" fill="#dde7ed" stroke="#526c7c" stroke-width="4"/><rect x="550" y="177" width="187" height="85" rx="5" fill="#fbfdff" stroke="#b1c8d6"/><text x="562" y="204" fill="#2a6176" font-size="17" font-weight="800">АВТОМАТИКА НА</text><text x="562" y="225" fill="#2a6176" font-size="17" font-weight="800">КОМПЕНСАЦИЯТА</text><text x="562" y="249" fill="#536e7c" font-size="14">U₀ · Iₗ · настройка</text><text x="130" y="395" fill="#3e6173" font-size="15">Маслен реактор с изменяема индуктивност и управляващ шкаф (примерна конструкция)</text>`, 'Конструктивна фигура на Петерсенова бобина'),
+ iso:svgWrap(`<rect x="33" y="33" width="794" height="44" rx="5" fill="#e8f0f5"/><text x="51" y="61" fill="#163a50" font-size="21" font-weight="800">ИЗОЛИРАНА НЕУТРАЛА · КАПАЦИТЕТИ КЪМ ЗЕМЯ</text><path d="M90 128H706" stroke="#293b48" stroke-width="5"/>${isoCaps}<path d="M90 312H706" stroke="#766a55" stroke-width="5"/><path d="M70 330H726" stroke="#c0b49e" stroke-width="2"/><text x="89" y="112" fill="#214d61" font-size="18" font-weight="700">Мрежа СН – трифазен еквивалент</text><path d="M706 128V203" stroke="#b33e39" stroke-width="5"/><path d="M684 204L718 232L696 238L713 262" stroke="#b33e39" stroke-width="6" fill="none"/><path d="M706 262V312" stroke="#b33e39" stroke-width="4"/><text x="720" y="193" fill="#b33e39" font-size="17">Земно</text><text x="720" y="217" fill="#b33e39" font-size="17">съединение</text><rect x="178" y="339" width="505" height="50" rx="5" fill="#e8f2f7"/><text x="198" y="359" fill="#1a4e68" font-size="16" font-weight="800">Няма умишлена връзка N–земя.</text><text x="198" y="379" fill="#475f6e" font-size="15">Токът се затваря през капацитетите на мрежата.</text>`, 'Конструктивна схема на изолирана неутрала и капацитивни токове'),
+ zig:svgWrap(`<rect x="33" y="33" width="794" height="44" rx="5" fill="#e8f0f5"/><text x="51" y="61" fill="#163a50" font-size="22" font-weight="800">ЗАЗЕМИТЕЛЕН ТРАНСФОРМАТОР · ZN (ИЗЦ)</text><rect x="87" y="102" width="500" height="261" rx="10" fill="url(#steel)" stroke="#526d7e" stroke-width="5"/><rect x="109" y="123" width="458" height="214" rx="3" fill="#f4f8fa" stroke="#afc1cb" stroke-width="2"/>${[182,326,470].map(x=>`<rect x="${x-25}" y="152" width="50" height="156" rx="10" fill="#576979"/>${[0,1,2,3,4,5].map(i=>`<path d="M${x-34} ${164+i*25}q34 15 68 0" fill="none" stroke="url(#cu)" stroke-width="8"/>`).join('')}`).join('')}<path d="M163 145V118M326 145V118M490 145V118" stroke="#284657" stroke-width="6"/><text x="164" y="108" text-anchor="middle" fill="#1a465c" font-size="17">L1</text><text x="326" y="108" text-anchor="middle" fill="#1a465c" font-size="17">L2</text><text x="490" y="108" text-anchor="middle" fill="#1a465c" font-size="17">L3</text><path d="M326 310V386H660V335" stroke="#233d4b" stroke-width="5" fill="none"/><rect x="634" y="282" width="53" height="53" fill="#fff" stroke="#314a5a" stroke-width="4"/><path d="M660 335V371" stroke="#2c4655" stroke-width="4"/><path d="M635 371H685M643 380H677M651 389H669" stroke="#78664e" stroke-width="4"/><text x="695" y="307" fill="#184b67" font-size="17" font-weight="800">Rₙ</text><text x="695" y="328" fill="#496474" font-size="15">към земя</text><text x="92" y="407" fill="#426273" font-size="14">Три разделени магнитни стълба с взаимно свързани части на фазните намотки (условен разрез)</text>`, 'Конструктивна фигура на заземителен трансформатор със зигзаг намотки')
+};
+const deviceInfo={
+ tree:{title:'Растителност под електропровод СН · несиметрия и високoомни повреди',principle:`<p><b>Дърво без допир:</b> самото присъствие под или близо до проводниците не означава проводим път към земя. Възможно е слабо изменение на електрическото поле и капацитета; не го тълкуваме като ток по ствола.</p><p><b>Влажен контакт с фазов проводник:</b> възниква допълнителна проводимост на една фаза, което е <b>високоомно земно съединение</b>. Токът може да е нисък, нелинеен, с прекъсвания и дъга — не е просто стабилен синусоидален ток.</p><p><b>Учебен модел:</b> Y_C = G_C + jωC_C + 1/Rраст. При линейната апроксимация Rраст=100 kΩ на 20 kV дава ток от порядъка на 0,1 A за напрежение Uф≈11,55 kV, но действителните токове зависят от вида и влажността на дървото, контакта, земята и източника.</p><p><b>Не забравяй:</b> нито изместването на звездния център, нито токът през резистора са автоматично равни на тока в мястото на контакта.</p>`,checks:`<ul><li>Проверка на безопасните габарити и сервитутите; дърветата под линията се оценяват спрямо нормативните отстояния, а не по произволна учебна височина.</li><li>При подозрение за контакт се извършва експлоатационна проверка по действащите правила, без приближаване до проводника или дървото.</li><li>Съпоставят се 3U₀, 3I₀, активната и реактивната съставка, посоката на остатъчния ток, времето и осцилограмата.</li><li>Промени при дъжд и вятър не доказват сами по себе си, че конкретно дърво е причина — изискват обследване.</li></ul>`},
+  r:{title:'Заземяване през активно съпротивление · NGR',principle:`<p><b>Назначение.</b> Елементът се включва между достъпната неутрала на мрежата и защитната заземителна уредба. Металните резисторни елементи ограничават тока на еднофазното земно съединение.</p><p><b>Учебен пример.</b> При 20 kV и Rₙ=40 Ω получаваме Uф/Rₙ≈289 A; при 10 kV ≈144 A. Това е само неутралната активна съставка преди отчитане на други импеданси.</p><p>Резисторът може да е в метален шкаф с решетки, проходни изолатори, температурен контрол и измервателен трансформатор — според изпълнението.</p>
+<p><b>Примери за 20 kV (НЕ конкретни подстанции):</b> при 20 Ω ≈577 A; 30 Ω ≈385 A; 40 Ω ≈289 A; 60 Ω ≈192 A; 100 Ω ≈115 A (Iₙ≈11,547 kV/Rₙ). Във всяка подстанция се вземат действителните проектни и паспортни данни, включително допустимо време на тока.</p>
+<p><b>Две различни съпротивления:</b> Rₙ е резисторът между звездния център и заземителната уредба; Rз характеризира еквивалентната заземителна уредба. Показаните 0,4 Ω са само пример. От Rз не следва еднозначно нито токът към почвата, нито допирното напрежение.</p>`,checks:`<ul><li>Проверка на непрекъснатостта на неутралната верига и свързването към заземителната уредба.</li><li>Съпротивление, номинален ток, кратковременна термична издържливост и време по табелка.</li><li>Състояние на контактите, изолаторите, клемните връзки и термосигнализацията при наличие.</li><li>Съгласуваност на схемата и настройките на 50N/51N/67N и измерване 3I₀.</li><li>Отделно: измерено Rз, ток към земната уредба, изравняване на потенциалите, допирни/крачни напрежения и време за изключване според проекта.</li></ul>`,photo:{url:'https://commons.wikimedia.org/wiki/Special:FilePath/33kV_liquid_earthing_resistor.jpg?width=600',source:'https://commons.wikimedia.org/wiki/File:33kV_liquid_earthing_resistor.jpg',title:'РЕАЛНА СНИМКА: течен заземителен резистор 33 kV',credit:'Автор BillC · Wikimedia Commons · CC BY-SA 4.0. Снимката е на 33 kV, 21 Ω, 750 A/10 s по описанието на автора. Това е реален пример за друга конструкция, НЕ резисторът 40 Ω от схемата.'}},
+ l:{title:'Петерсенова бобина · реактор за дъгогасене',principle:`<p><b>Назначение.</b> Настройваемият реактор между неутралата и земята осигурява индуктивен ток, приблизително противоположен на капацитивния ток при еднофазно земно съединение.</p><p><b>Регулиране.</b> При изменение на свързаните изводи се изменя I꜀Σ. Автоматиката може да регулира въздушната междина / индуктивността, за да поддържа необходимата компенсация.</p><p><b>Реално изпълнение.</b> Маслен или друг тип реактор, проходен изолатор, система за настройване, измервания и управление. Понякога има допълнителен паралелен резистор за повишаване на активната остатъчна съставка.</p>`,checks:`<ul><li>Настроеност при текущата конфигурация на мрежата и сигналите за крайно положение.</li><li>Напрежение на неутралата 3U₀, ток на бобината и състояние на автоматика за регулиране.</li><li>Температура, изолация, масло и сигнализация според конкретното изпълнение.</li><li>Координация с посочни, ватметрични или адмитансни земни защити.</li><li>Действие при разстроена/изключена бобина — проектна логика.</li></ul>`,photo:{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Zwei_Erdschlussl%C3%B6schspulen_RESPE_%28crop%29.jpg?width=620',source:'https://commons.wikimedia.org/wiki/File:Zwei_Erdschlussl%C3%B6schspulen_RESPE_(crop).jpg',title:'Реални Петерсенови бобини в подстанция',credit:'Wikimedia Commons · Pedalito / wdwd · CC0. Снимката е примерен тип оборудване, не от българска подстанция.'}},
+ iso:{title:'Изолирана неутрала · без заземяващ импеданс',principle:`<p><b>Няма отделен заземяващ апарат.</b> Неутралната точка не е умишлено свързана със земя. Разпределените капацитети на трите фази към земя съществуват и при нормална работа.</p><p>При първо земно съединение се получава изместване на неутралата. Токът се затваря през фазно-земните капацитети на здравите части на мрежата.</p><p>При плътно земно съединение напрежението на здравите фази спрямо земя може да достигне линейното напрежение.</p>`,checks:`<ul><li>Отчитане на общия капацитивен ток от <b>всички</b> включени изводи.</li><li>Наличие на 3U₀ и чувствителност на селективните земни защити.</li><li>Следене на повторни и прекъсващи дъгови съединения, които могат да дадат високи пренапрежения.</li><li>Незабавно експлоатационно оценяване на състоянието и изключване според утвърдените правила — не е „безопасна повреда“.</li></ul>`},
+ zig:{title:'ИЗЦ · заземителен трансформатор със зигзаг намотки (ZN)',principle:`<p><b>Защо е необходим?</b> При вторична намотка 10 kV в Δ (например YNd11) няма изведена неутрална точка. Отделен заземителен трансформатор ZN осигурява електрически достъпна неутрала към земя.</p><p><b>Зигзаг.</b> Разделени части от фазните намотки са свързани така, че да предоставят път за токовете с нулева последователност; при симетричен режим не пренасят основния товарен ток като силовия трансформатор.</p><p><b>Режим на неутралата.</b> В тази анимация N от ZN е свързан с Rₙ=40 Ω — резистивно заземяване. В други проекти може да се използва друг импеданс, включително Петерсенова бобина.</p>`,checks:`<ul><li>Група на главния трансформатор и реално отсъствие на N на 10 kV.</li><li>Състояние и защити на ZN; термична издържливост при земна повреда.</li><li>Цялост на неутралната верига N–Rₙ–земя и мониторинг на резистора.</li><li>Измерване в неутралата и правилно действие на изходящите земни защити.</li><li>Оценка на нулевата последователност и включената кабелна мрежа при избор на апаратурата.</li></ul>`,photo:{url:'https://commons.wikimedia.org/wiki/Special:FilePath/Aardingstansformator.jpg?width=540',source:'https://commons.wikimedia.org/wiki/File:Aardingstansformator.jpg',title:'Реален заземителен трансформатор',credit:'Wikimedia Commons · Philippe Mertens · CC BY-SA 3.0. Снимката показва заземителен трансформатор 36 kV; не е точно апарат ZN 10 kV от българска подстанция.'}},
+ cap:{title:'Кабелен извод · капацитет на фазите спрямо земя',principle:`<p>Всеки кабелен извод създава разпределен капацитет между фазните проводници/екрана и земята. При еднофазна повреда капацитетите на <b>всички включени изводи</b> определят важна част от тока в мястото на повредата.</p><p>При типични конструктивни изпълнения този капацитет за единица дължина е много по-голям, отколкото при въздушни електропроводи.</p><p>Това мотивира подходящ избор на неутрален режим и земна защита, но <b>кабелът сам по себе си не създава нужда от ИЗЦ</b>.</p>`,checks:`<ul><li>Действителни видове кабели, напречно сечение, екрани и дължини.</li><li>Сумарно присъединен капацитет и режим на шини / свързани изводи.</li><li>Оценка на I꜀Σ и необходимия диапазон за компенсация, ако има бобина.</li><li>Чувствителност на земната защита за капацитивните, активните и остатъчните токове.</li></ul>`}
+};
+function openDevice(key){if(key==='cap')key='cap';const d=deviceInfo[key]||deviceInfo[modeData[state.mode].device];restoreFocus=document.activeElement;$('modalTitle').textContent=d.title;$('deviceFigure').innerHTML=key==='cap'?figures.iso:figures[key];$('modalPrinciple').innerHTML=d.principle;$('modalChecks').innerHTML=d.checks;const box=$('photoBox');box.classList.remove('ready','fallbackmode','loaded');$('photoImage').classList.remove('photofailed');$('photoImage').removeAttribute('src');if(d.photo){box.classList.add('ready');$('photoTitle').textContent=d.photo.title;$('photoCredit').textContent=d.photo.credit;$('photoLink').href=d.photo.source;const img=$('photoImage');img.onload=()=>{img.classList.remove('photofailed');box.classList.remove('fallbackmode');box.classList.add('loaded');};img.onerror=()=>{img.classList.add('photofailed');box.classList.add('fallbackmode');};img.src=d.photo.url;} $('dialog').classList.add('show');document.body.style.overflow='hidden';$('modalClose').focus();}
+function closeDevice(){if(!$('dialog').classList.contains('show'))return;$('dialog').classList.remove('show');$('photoImage').src='';document.body.style.overflow='';if(restoreFocus?.focus)restoreFocus.focus();}
+document.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{state.mode=btn.dataset.mode;render()}));$('faultSwitch').addEventListener('change',e=>{state.fault=e.target.checked;render()});$('pause').addEventListener('click',()=>{state.pause=!state.pause;render()});$('reset').addEventListener('click',()=>{state={mode:'r',fault:false,length:1000,faultDist:40,line:'over',res:40,grid:0.4,comp:100,pause:false,geom:10,ins:150,vegetation:'none',treeRes:10,effect:'geom'};render()});$('length').addEventListener('input',e=>{state.length=+e.target.value;render()});$('faultDist').addEventListener('input',e=>{state.faultDist=+e.target.value;render()});$('geom').addEventListener('input',e=>{state.geom=+e.target.value;state.effect='geom';state.vegetation='none';state.fault=false;render()});$('ins').addEventListener('input',e=>{state.ins=+e.target.value;state.effect='ins';state.vegetation='none';state.fault=false;render()});$('treeRes').addEventListener('input',e=>{state.treeRes=+e.target.value;state.effect='tree';state.vegetation='touch';state.line='over';state.fault=false;render()});document.querySelectorAll('[data-effect]').forEach(b=>b.addEventListener('click',()=>{state.effect=b.dataset.effect;state.fault=false;if(state.effect==='tree'){state.line='over';state.vegetation='touch'}else{state.vegetation='none'}render()}));document.querySelectorAll('[data-veg]').forEach(b=>b.addEventListener('click',()=>{state.vegetation=b.dataset.veg;state.effect='tree';state.line='over';state.fault=false;render()}));$('res').addEventListener('input',e=>{state.res=+e.target.value;render()});$('grid').addEventListener('input',e=>{state.grid=+e.target.value;render()});$('comp').addEventListener('input',e=>{state.comp=+e.target.value;render()});$('cableBtn').addEventListener('click',()=>{state.line='cable';state.vegetation='none';if(state.effect==='tree')state.effect='base';render()});$('overBtn').addEventListener('click',()=>{state.line='over';render()});$('openDevice').addEventListener('click',()=>openDevice(modeData[state.mode].device));document.querySelectorAll('[data-device]').forEach(el=>{el.addEventListener('click',()=>openDevice(el.dataset.device));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDevice(el.dataset.device)}})});$('modalClose').addEventListener('click',closeDevice);$('dialog').addEventListener('click',e=>{if(e.target===$('dialog'))closeDevice()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDevice();if(e.key==='Tab'&&$('dialog').classList.contains('show')){let f=Array.from($('dialog').querySelectorAll('button,a[href]')).filter(x=>x.offsetParent!==null);if(f.length){if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}}});render();
+})();
+</script></body></html>

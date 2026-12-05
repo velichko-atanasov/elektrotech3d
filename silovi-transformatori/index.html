@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="доц. д-р инж. Величко Атанасов">
+<meta name="description" content="Анимация 2.3: реални фотографии на силови трансформатори 110/20 kV и 110/10 kV, мощности до 80 MVA, групи на свързване YNyn0 и YNd11 и обяснение на заземяването на неутралата.">
+<title>Анимация 2.3 | Силови трансформатори 110/20 и 110/10 kV</title>
+<style>
+:root {--navy:#11344a;--blue:#126c8b;--bluebg:#e6f4f7;--text:#253846;--muted:#557080;--line:#d3e2e8;--bg:#f4f7f9;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.53 'Segoe UI',Arial,sans-serif}
+main{max-width:1320px;padding:20px;margin:auto}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+h1{font-size:clamp(23px,2.4vw,32px);line-height:1.2;color:var(--navy);margin:0 0 7px}
+.top p{margin:0;color:var(--muted)}
+.chapter{font-size:12px;background:#dff1f4;border:1px solid #b1d6dd;color:#17546a;border-radius:8px;padding:7px 10px;font-weight:700;white-space:nowrap}
+.card{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 6px 21px rgba(0,40,65,.045)}
+.switch{display:flex;gap:12px;padding:14px;background:#f9fbfc;border-bottom:1px solid var(--line)}
+.switch button{font:700 17px 'Segoe UI',Arial,sans-serif;flex:1;cursor:pointer;background:white;color:#244f66;border:1.5px solid #bbd3dc;border-radius:10px;padding:13px 15px;transition:background .22s,border .22s}
+.switch button:hover{border-color:#1681a1}
+.switch button.active,.switch button[aria-pressed=true]{color:#fff;border-color:#0c6581;background:#0b6581}
+.content{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(340px,1fr);align-items:stretch}
+.photoArea{position:relative;min-height:510px;background:linear-gradient(130deg,#dce6e9,#eef2f5);display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.photoArea img{max-width:100%;width:100%;height:100%;max-height:590px;object-fit:contain;display:block;position:absolute;inset:0;margin:auto;opacity:0;transform:scale(1);transition:opacity .55s ease,transform 13s ease}
+.photoArea img.visible{opacity:1;transform:scale(1.025)}
+.photoArea .shade{position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(0deg,rgba(8,27,42,.83),transparent);pointer-events:none;z-index:2}
+.photocap{position:absolute;left:19px;right:19px;bottom:14px;z-index:3;color:white;text-shadow:0 1px 3px #142b3b}
+.photocap b{display:block;font-size:19px}
+.photocap small{font-size:12px;color:#e3edf2}
+.loading{z-index:1;text-align:center;padding:20px;color:#466173;max-width:410px;font-weight:600}
+.loading a{color:#0b6581;font-weight:700}
+.detail{border-left:1px solid var(--line);padding:24px 23px 20px;min-height:510px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#0b7a95;margin-bottom:5px}
+.detail h2{color:#14374e;font-size:23px;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stats > div{background:#f1f7f9;border:1px solid #d6e8ed;padding:10px 12px;border-radius:10px}
+.stats span{font-size:12px;color:#587488;display:block}
+.stats strong{font-size:16px;color:#163c51;display:block}
+.detail h3{margin:13px 0 4px;color:#174e68;font-size:15px}
+.detail p{margin:5px 0 9px;line-height:1.57}
+.detail ul{margin:5px 0 8px;padding-left:22px}
+.detail li{margin:4px 0}
+.group{border-left:4px solid #0b8494;padding:9px 11px;background:#edf7f8;border-radius:0 8px 8px 0;margin-top:8px}
+.group b{color:#0b526a}
+.warning{font-size:12.5px;border:1px solid #f3dfaa;background:#fff9eb;color:#645222;padding:9px 11px;border-radius:9px;margin-top:12px}
+.photoSource{margin-top:13px;font-size:12px;color:#627683;line-height:1.53;border-top:1px solid var(--line);padding-top:10px}
+.photoSource a,.note a{color:#08678b}
+.actionrow{display:flex;gap:8px;align-items:center;padding:11px 15px;border-top:1px solid var(--line);background:#fbfdfe;flex-wrap:wrap}
+.smallBtn{cursor:pointer;background:white;border:1px solid #c7dce5;border-radius:8px;color:#214a5e;padding:9px 13px;font-weight:680}
+.smallBtn:hover{background:#e8f4f7}
+#status{font-size:13px;color:#557080;margin-left:auto}
+.note{font-size:13px;color:#536c7d;line-height:1.57;margin:14px 0}
+footer{border-top:1px solid #d9e5e9;padding-top:12px;color:#6b7981;font-size:12px;display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+@media (max-width:950px){.content{grid-template-columns:1fr}.photoArea{min-height:410px}.detail{border-left:0;border-top:1px solid var(--line);min-height:0}.chapter{display:none}}
+@media (max-width:540px){main{padding:10px}.switch{padding:9px}.switch button{font-size:15px;padding:11px 6px}.photoArea{min-height:310px}.detail{padding:15px}.detail h2{font-size:21px}.stats strong{font-size:15px}#status{width:100%;margin-left:0}}
+@media (prefers-reduced-motion:reduce){.photoArea img{transition:none}}
+</style>
+</head>
+<body><main>
+<div class="top"><div><h1>Анимация 2.3 · Силови трансформатори</h1><p>Разпределителни подстанции 110/20 kV и 110/10 kV — действителни фотографии и пояснения.</p></div><div class="chapter">ГЛАВА 2 · ПОДСТАНЦИИ</div></div>
+<section class="card">
+<div class="switch" role="group" aria-label="Изберете номинални напрежения">
+<button id="b20" type="button" class="active" aria-pressed="true">Трансформатор 110/20 kV</button>
+<button id="b10" type="button" aria-pressed="false">Трансформатор 110/10 kV</button>
+</div>
+<div class="content">
+<div class="photoArea" id="photoArea" aria-live="polite">
+<div class="loading" id="loading">Зареждане на фотографията…</div>
+<img id="photo" alt="Реална фотография на силов трансформатор" decoding="async" referrerpolicy="no-referrer">
+<div class="shade"></div><div class="photocap"><b id="imageTitle"></b><small id="imageNote"></small></div>
+</div>
+<article class="detail">
+<div class="eyebrow">Технически коментар</div>
+<h2 id="title"></h2>
+<div class="stats"><div><span>Напрежение</span><strong id="voltage"></strong></div><div><span>Примери за номинални мощности</span><strong id="powers"></strong></div></div>
+<h3>Предназначение</h3><p id="purpose"></p>
+<h3>Свързване на намотките</h3><div class="group" id="windings"></div>
+<h3>Експлоатационни особености</h3><ul id="features"></ul>
+<div class="warning"><strong>Важно:</strong> Групите YNyn0 и YNd11 са <b>примерни</b> и не следва да се приписват на заснетите машини. Неутралата, групата и допустимите режими се определят от заводската табелка и проектните документи. За конкретен трансформатор се използва заводската табелка и проектната документация.</div>
+<div class="photoSource" id="credits"></div>
+</article>
+</div>
+<div class="actionrow"><button id="prev" class="smallBtn" type="button">← Предишен</button><button id="next" class="smallBtn" type="button">Следващ →</button><span id="status">Избран трансформатор: 110/20 kV</span></div>
+</section>
+<p class="note"><b>Учебно уточнение:</b> Номиналните мощности са в <b>MVA (мегаволтампери)</b>, не в kVA: 80 MVA = 80 000 kVA. Изведената неутрала на страна СН позволява съответните режими на заземяване. При свързване в триъгълник на страната 10 kV отделен заземителен трансформатор може да формира изкуствен звезден център; изборът зависи от конкретната мрежа.</p>
+<footer><span>© 2026 доцент д-р инж. Величко Атанасов · Всички права запазени (за авторския учебен текст и интерфейс)</span><span>Фотографии: автор и лиценз — посочени към всяка снимка</span></footer>
+</main>
+<script>
+'use strict';
+const DATA = [
+ {
+  title:'Силов трансформатор 110/20 kV',voltage:'110 / 20 kV',powers:'16 · 25 · 31,5 · 40 · 50 · 63 · 80 MVA',
+  purpose:'Понижава напрежението от мрежа 110 kV към разпределителните шини 20 kV и осигурява захранване на изходящите изводи на средно напрежение.',
+  windings:'<b>Примерна векторна група YNyn0 — звезда/звезда.</b> Намотката 110 kV е свързана в звезда с достъпна неутрала (YN). Намотката 20 kV също е свързана в звезда с изведена неутрала (yn), а индексът 0 означава нулево фазово изместване. На страна 20 kV това позволява да се реализира заземяване през резистор или реактор при съответните проектни условия. Възможни са и други групи на свързване.',
+  features:[
+   'Мощностите са примери от различни поколения и проекти. Предвиждани са и трансформатори 80 MVA, но това не означава, че са изградени във всяка подстанция.',
+   'В практиката се използват маслени трансформатори с естествено или принудително охлаждане.',
+   'Регулирането на напрежението под товар (РПН) поддържа напрежението на шините 20 kV в допустими граници.',
+   'Следят се товарът, температурата, охлаждането, състоянието на маслото и действието на защитите.'
+  ],
+  photo:'Трансформатор 110/20 kV — подстанция Pfahlbronn, Германия',caption:'Реална фотография · мощността и групата на заснетата машина не са публикувани.',
+  image:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Transformer_110_kV_20_kV.jpg/960px-Transformer_110_kV_20_kV.jpg',
+  fallback:'https://commons.wikimedia.org/wiki/Special:FilePath/Transformer_110_kV_20_kV.jpg?width=960',
+  source:'https://commons.wikimedia.org/wiki/File:Transformer_110_kV_20_kV.jpg',
+  author:'Kreuzschnabel',license:'CC BY-SA 3.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/3.0/',
+  reference:'https://webapps.eso.bg/zop_profile/page3download.php?faID=116038&fn=1&fname=%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.pdf&id=91846'
+ },
+ {
+  title:'Силов трансформатор 110/10 kV',voltage:'110 / 10 kV',powers:'16 · 25 · 40 · 63 · 80 MVA',
+  purpose:'Понижава напрежението 110 kV до 10 kV за градски разпределителни мрежи, включително участъци от електроснабдяването на София.',
+  windings:'<b>Примерна векторна група YNd11 — звезда/триъгълник.</b> Намотката 110 kV е свързана в звезда с изведена неутрала (YN), която може да бъде заземена според системните изисквания. Намотката 10 kV е свързана в триъгълник (d). Индексът 11 задава часовата група — фазово изместване 30° спрямо намотката ВН.<br><br><b>Защо понякога се избира триъгълник на 10 kV?</b> Затвореният триъгълник осигурява вътрешен път за циркулация на токове на трети хармоник и други хармоници с кратност три, свързани с намагнитването; също така не допуска директно пренасяне на токове с нулева последователност от линейните проводници на едната страна към другата. Няма достъпна неутрала на 10 kV, затова при необходимост от резистивно или компенсирано заземяване тя може да се създаде посредством отделен заземителен трансформатор (изкуствен звезден център). <b>Това не е задължително решение за всички трансформатори 110/10 kV</b> — срещат се и звезда/звезда и други конфигурации.',
+  features:[
+   'Използва се за захранване на разпределителни кабелни мрежи 10 kV и присъединени потребители. Мощност 80 MVA се среща и при специализирани приложения, но не е задължително характерна за всяка градска подстанция.',
+   'РПН и охлаждането се подбират според номиналната мощност и проектните изисквания.',
+   'Групата на свързване влияе върху нулевата последователност и върху избора на земна защита; тя винаги се проверява по заводската табелка и експлоатационната схема.'
+  ],
+  photo:'Реална фотография на намотките — трансформатор 110/10 kV, 40 MVA',caption:'Технически музей, Виена · показана е една фаза в разрез, а не цялата машина; от снимката не може да се определи векторната група.',
+  image:'https://upload.wikimedia.org/wikipedia/commons/0/05/TMW_50971_Transformatorschenkel_eines_Leistungstransformators_mit_aufgeschnittenen_Wicklungen.jpg',
+  fallback:'https://commons.wikimedia.org/wiki/Special:FilePath/TMW_50971_Transformatorschenkel_eines_Leistungstransformators_mit_aufgeschnittenen_Wicklungen.jpg?width=960',
+  source:'https://commons.wikimedia.org/wiki/File:TMW_50971_Transformatorschenkel_eines_Leistungstransformators_mit_aufgeschnittenen_Wicklungen.jpg',
+  author:'Tmw11w1',license:'Обществено достояние (Public domain)',licenseUrl:'https://creativecommons.org/publicdomain/mark/1.0/',
+  reference:'https://library.e.abb.com/public/7dca4ffad2206d36c1257be30048d4be/DAHandbook_Section_3_Power_distribution_systems_757959_ENa.pdf'
+ }
+];
+let index=0,requestSerial=0;
+const $=id=>document.getElementById(id);
+function link(txt,url){const a=document.createElement('a');a.textContent=txt;a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
+function showError(d){const l=$('loading');l.replaceChildren();l.append('Неуспешно зареждане на фотографията. ',link('Отвори оригиналната снимка в Wikimedia Commons',d.source));l.style.display='block';}
+function display(i){
+ index=(i+DATA.length)%DATA.length; const d=DATA[index];
+ $('title').textContent=d.title;$('voltage').textContent=d.voltage;$('powers').textContent=d.powers;
+ $('purpose').textContent=d.purpose;$('windings').innerHTML=d.windings;
+ $('features').replaceChildren();d.features.forEach(t=>{const li=document.createElement('li');li.textContent=t;$('features').appendChild(li);});
+ $('imageTitle').textContent=d.photo;$('imageNote').textContent=d.caption;
+ const credit=$('credits');credit.replaceChildren();credit.append('Фотография: '+d.author+' · ',link(d.license,d.licenseUrl),' · ',link('Оригинал',d.source),'. Група на свързване: ',link('допълнителен технически източник',d.reference),'.');
+ $('b20').classList.toggle('active',index===0);$('b10').classList.toggle('active',index===1);
+ $('b20').setAttribute('aria-pressed',String(index===0));$('b10').setAttribute('aria-pressed',String(index===1));
+ $('status').textContent='Избран трансформатор: '+d.voltage;
+ const pic=$('photo'),ldr=$('loading'),serial=++requestSerial;pic.classList.remove('visible');pic.removeAttribute('src');
+ ldr.style.display='block';ldr.textContent='Зареждане на действителната фотография…';
+ let tried=false;
+ pic.onload=()=>{if(serial!==requestSerial)return;pic.classList.add('visible');ldr.style.display='none'};
+ pic.onerror=()=>{if(serial!==requestSerial)return;if(!tried){tried=true;pic.src=d.fallback;}else showError(d);};
+ pic.alt=d.photo;pic.src=d.image;
+}
+$('b20').addEventListener('click',()=>display(0));$('b10').addEventListener('click',()=>display(1));
+$('prev').addEventListener('click',()=>display(index-1));$('next').addEventListener('click',()=>display(index+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')display(index+1);if(e.key==='ArrowLeft')display(index-1)});
+display(0);
+</script>
+</body></html>

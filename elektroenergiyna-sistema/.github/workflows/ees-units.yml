@@ -1,0 +1,39 @@
+name: EES units
+"on":
+  schedule:
+    - cron: "27 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ees-units
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Refresh plant output
+        run: python3 .github/scripts/ees_units.py
+      - name: Commit only changes to the archive
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -eu
+          file=elektroenergiyna-sistema/ees-units.json
+          git add -- "$file"
+          if git diff --cached --quiet -- "$file"; then
+            echo "No changes in plant output."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Bulgarian generation by unit" -- "$file"
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"

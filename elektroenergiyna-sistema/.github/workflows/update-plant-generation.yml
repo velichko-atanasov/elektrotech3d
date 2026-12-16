@@ -1,0 +1,54 @@
+# Repository-root workflow: .github/workflows/update-plant-generation.yml
+# Publicly available operator readings only. No SCADA or invented readings.
+name: Update plant generation
+
+"on":
+  workflow_dispatch:
+  schedule:
+    # GitHub's minimum supported frequency is five minutes; execution may lag.
+    - cron: '2-57/5 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plant-generation-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      PLANT_BRANCH: ${{ github.event.repository.default_branch }}
+      PLANT_DATA_PATH: elektroenergiyna-sistema/plant-generation.json
+    steps:
+      - name: Check out the current default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+
+      - name: Collect published production readings
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 elektroenergiyna-sistema/update_plant_generation.py --output "$PLANT_DATA_PATH"
+          python3 -m json.tool "$PLANT_DATA_PATH" > /dev/null
+
+      - name: Commit only the published data file
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- "$PLANT_DATA_PATH"
+          if git diff --cached --quiet -- "$PLANT_DATA_PATH"; then
+            echo "No change to the published plant feed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update public plant generation" -- "$PLANT_DATA_PATH"
+          git fetch --no-tags origin "$PLANT_BRANCH"
+          git rebase FETCH_HEAD
+          git push origin "HEAD:refs/heads/$PLANT_BRANCH"

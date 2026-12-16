@@ -1,0 +1,53 @@
+name: Update plant generation
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every 5 minutes, offset from the busiest start of the hour (UTC).
+    - cron: '2-57/5 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: plant-generation-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      PLANT_BRANCH: ${{ github.event.repository.default_branch }}
+      PLANT_DATA_PATH: elektroenergiyna-sistema/plant-generation.json
+    steps:
+      - name: Check out the current default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7; verified against official tag
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+
+      - name: Collect published production readings
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/update_plant_generation.py --output "$PLANT_DATA_PATH"
+          python3 -m json.tool "$PLANT_DATA_PATH" > /dev/null
+
+      - name: Commit only the data file
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- "$PLANT_DATA_PATH"
+          if git diff --cached --quiet -- "$PLANT_DATA_PATH"; then
+            echo "No change to the published production data."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --only -m "Update public plant generation" -- "$PLANT_DATA_PATH"
+          # Preserve concurrent human commits. A conflict or rejected push fails
+          # visibly; this workflow never force-pushes or overwrites the branch.
+          git fetch --no-tags origin "$PLANT_BRANCH"
+          git rebase FETCH_HEAD
+          git push origin "HEAD:refs/heads/$PLANT_BRANCH"

@@ -1,0 +1,43 @@
+{
+  "schema": "ees-plant-generation/v1",
+  "generated_at": "2026-11-25T19:37:32Z",
+  "plants": {
+    "npp": {
+      "plant_id": "npp",
+      "source_url": "https://www.kznpp.org/bg/proizvodstvo/danni-za-elektroproizvodstvoto",
+      "source_label": "АЕЦ „Козлодуй“ · официално публикуван брутен товар",
+      "measurement": "gross_electrical_power",
+      "unit": "MW",
+      "source_published_at": "2026-11-25T19:37:00Z",
+      "collected_at": "2026-11-25T19:37:32Z",
+      "units": [
+        {
+          "id": "5",
+          "label": "Блок 5",
+          "value_mw": 1050
+        },
+        {
+          "id": "6",
+          "label": "Блок 6",
+          "value_mw": 989
+        }
+      ],
+      "total_mw": 2039,
+      "state": "ok"
+    },
+    "me2": {
+      "plant_id": "me2",
+      "measurement": "active_electrical_power",
+      "measurement_basis": "unspecified",
+      "source_url": "https://www.tpp2.com/site/realTimeData.html",
+      "source_label": "ТЕЦ „Марица изток 2“ · официално публикувана активна мощност",
+      "source_data_url": "https://www.tpp2.com/dispatch/loadrealtimedata.php",
+      "unit": "MW",
+      "source_published_at": null,
+      "collected_at": "2026-11-25T19:37:32Z",
+      "units": [],
+      "total_mw": 1267.0,
+      "state": "ok"
+    }
+  }
+}

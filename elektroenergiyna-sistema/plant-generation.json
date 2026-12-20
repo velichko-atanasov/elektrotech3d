@@ -1,6 +1,6 @@
 {
   "schema": "ees-plant-generation/v1",
-  "generated_at": "2026-12-20T08:01:47Z",
+  "generated_at": "2026-12-20T14:23:14Z",
   "plants": {
     "npp": {
       "plant_id": "npp",
@@ -8,21 +8,21 @@
       "source_label": "АЕЦ „Козлодуй“ · официално публикуван брутен товар",
       "measurement": "gross_electrical_power",
       "unit": "MW",
-      "source_published_at": "2026-12-20T08:01:00Z",
-      "collected_at": "2026-12-20T08:01:47Z",
+      "source_published_at": "2026-12-20T14:23:00Z",
+      "collected_at": "2026-12-20T14:23:14Z",
       "units": [
         {
           "id": "5",
           "label": "Блок 5",
-          "value_mw": 1053
+          "value_mw": 1052
         },
         {
           "id": "6",
           "label": "Блок 6",
-          "value_mw": 994
+          "value_mw": 990
         }
       ],
-      "total_mw": 2047,
+      "total_mw": 2042,
       "state": "ok"
     },
     "me2": {
@@ -34,12 +34,10 @@
       "source_data_url": "https://www.tpp2.com/dispatch/loadrealtimedata.php",
       "unit": "MW",
       "source_published_at": null,
-      "collected_at": "2026-12-20T02:07:39Z",
+      "collected_at": "2026-12-20T14:23:14Z",
       "units": [],
-      "total_mw": 1444.0,
-      "state": "stale",
-      "last_attempt_at": "2026-12-20T08:01:47Z",
-      "error_code": "source_unavailable"
+      "total_mw": 1466.0,
+      "state": "ok"
     }
   }
 }

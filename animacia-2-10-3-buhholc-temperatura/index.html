@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="доцент д-р инж. Величко Атанасов">
+<meta name="description" content="Интерактивен учебен модел на Буххолцова защита, температура и термично претоварване на маслен силов трансформатор 110/20 kV.">
+<title>Анимация 2.10.3 · Буххолцова защита, температура и претоварване</title>
+<style>
+:root {--navy:#173c54;--ink:#1b3d51;--text:#344f60;--muted:#607e8f;--blue:#217a9f;--sky:#e8f5fb;--bg:#edf3f7;--line:#d2e3eb;--green:#148566;--amber:#b67a23;--red:#c54740;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.48 'Segoe UI',Arial,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e8a73a;outline-offset:2px}
+header{background:#183c53;color:#fff;border-bottom:3px solid #2988aa}header .inside{max-width:1450px;margin:auto;padding:17px 18px 15px}header h1{font-size:clamp(20px,2.1vw,30px);margin:0 0 3px;line-height:1.24}header p{font-size:13px;color:#d7e8f2;margin:0}
+main{max-width:1450px;margin:auto;padding:14px 14px 24px}.card{background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 3px 14px #143f5110;overflow:hidden}.bar-title{background:linear-gradient(180deg,#fcfeff,#eef6fa);border-bottom:1px solid #dce8ee;padding:10px 14px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:12px}.bar-title small{color:#668496;font-weight:600}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(330px,.66fr);gap:12px}.sim-bg{background:linear-gradient(#fbfeff,#f1f8fb);padding:4px 7px 3px}svg{display:block;width:100%;height:auto}.right{padding:14px 16px}.right h2{font-size:19px;line-height:1.3;margin:0 0 6px}.description{font-size:13px;min-height:54px;color:#4f6b7c;margin:0 0 9px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{border:1px solid #d7e6ed;background:#f8fbfd;padding:8px 10px;border-radius:8px}.metric span{display:block;font-size:11px;color:#627d8c}.metric b{font-size:clamp(17px,2.1vw,22px);display:block;white-space:nowrap;color:#17688a;font-variant-numeric:tabular-nums;margin:2px 0 0}.metric b.red{color:var(--red)}.metric b.warn{color:#a76a13}.metric b.good{color:var(--green)}.event{border-radius:7px;background:#eff8fc;border-left:4px solid #2a86a7;font-size:13px;line-height:1.45;padding:10px 11px;margin-top:11px;min-height:67px}.event.alarm{background:#fff8e9;border-color:#c6902e}.event.trip{background:#fff1f0;border-color:#c64e46}.event.good{background:#effaf4;border-color:#218e68}
+.controls{padding:13px 15px}.label{font-weight:800;color:#2c6076;font-size:13px;margin:0 0 8px}.scenario-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.scenario{border:1px solid #bdd3df;background:#fff;border-radius:8px;color:#2c5366;padding:10px 7px;font-size:12px;font-weight:800;line-height:1.3;min-height:60px}.scenario:hover,.btn:hover{filter:brightness(.978)}.scenario.active{border:2px solid #247da4;background:#e8f6fc;color:#166186;padding:9px 6px}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.btn{border:1px solid #b7d0de;color:#26546c;background:#fff;border-radius:7px;padding:9px 13px;font-size:12.5px;font-weight:800}.btn.primary{background:#187b9f;color:white;border-color:#187b9f}.btn.reset{border-color:#e4b7b1;background:#fff6f5;color:#984942}.small{color:#647e8e;font-size:11.5px}.stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:10px}.stage{min-height:76px;padding:8px 7px;text-align:center;background:#f7fafc;border:1px solid #dce8ef;border-radius:8px;display:flex;flex-direction:column;justify-content:center;gap:3px}.stage small{color:#738e9b;font-weight:850;font-size:10px}.stage b{font-size:11.5px;line-height:1.3}.stage.done{background:#eef9f4;border-color:#b3dac9}.stage.current{background:#e8f5fb;border-color:#2689b2}.stage.current.danger{background:#fff0ee;border-color:#cf7c73}.stage.current.caution{background:#fff8e8;border-color:#d9ac52}.lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.pad{padding:13px 15px}.pad h3{margin:0 0 8px;font-size:16px}.pad p{font-size:12.6px;color:#3e6072;line-height:1.52;margin:7px 0}.op-table{width:100%;border-collapse:collapse;font-size:12px}.op-table td,.op-table th{border-bottom:1px solid #e1edf1;text-align:left;padding:7px 6px;vertical-align:top}.op-table th{font-size:11px;color:#527185}.op-table td:first-child{font-weight:800;color:#205a75;white-space:nowrap}.hint{background:#f4f9fb;border:1px solid #dbeaf0;padding:9px;border-radius:7px;font-size:12px;color:#486779;margin:10px 0}.settings{margin-top:12px}.settings>summary{cursor:pointer;background:#f5fafc;padding:12px 15px;font-weight:800;color:#255872}.settings .inside{padding:13px 15px}.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.slide label{display:flex;justify-content:space-between;gap:7px;font-size:12px;font-weight:750}.slide output{color:#197196;font-weight:800;white-space:nowrap}.slide input{width:100%;accent-color:#2787a6}.fine{font-size:11px;color:#687f8b}.footer{text-align:center;font-size:11.5px;color:#637c89;padding:15px 3px 4px}.footer a{color:#246f94}.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:15px;color:#4d7083;font-size:11px;padding:2px 10px 8px}.legend i{width:10px;height:10px;border-radius:100%;display:inline-block;margin-right:5px}.muted-bg{background:#f9fcff}
+/* SVG */
+.text-svg{font-family:'Segoe UI',Arial,sans-serif;fill:#244b62}.text-svg.small{font-size:12px}.text-svg.mid{font-size:15px;font-weight:700}.text-svg.bold{font-size:18px;font-weight:850}.label-svg{font-size:13px;font-weight:800;fill:#2e647e}.bubble{opacity:0}.active-bubble .bubble{opacity:1;animation:float-bubble 3.1s linear infinite}.bubble.two{animation-delay:-.9s}.bubble.three{animation-delay:-1.7s}.bubble.four{animation-delay:-2.3s}.active-flow .oil-surge-arrow{opacity:1;animation:surge 1.1s ease-in-out infinite}.oil-surge-arrow{opacity:0}.active-heat .hotglow{opacity:.7;animation:heatblink 1.8s ease-in-out infinite}.hotglow{opacity:0}.active-heat .temperature-rays{opacity:.9}.temperature-rays{opacity:0}.lamp{transition:fill .25s}.breaker-blade{transform-box:fill-box;transform-origin:5% 50%;transition:transform .35s ease,stroke .35s ease}.breaker-open .breaker-blade{transform:rotate(-41deg);stroke:#c34b42}.breaker-open .breaker-box{fill:#fff4f2;stroke:#c45a51}.breaker-closed .breaker-box{fill:#eaf8f1;stroke:#5c9d85}.alarm-banner{fill:#e6f4fa}.oillevel{transition:y .4s,height .4s}.relay-float{transition:transform .5s ease}.surge-paddle{transition:transform .25s ease;transform-box:fill-box;transform-origin:50% 0%}.oil-wave{animation:sway 4.5s ease-in-out infinite;transform-origin:center}.lines{stroke:#466878;stroke-width:6;fill:none;stroke-linecap:round}.substation{stroke:#a3c6d9;stroke-width:2;stroke-dasharray:12 9;fill:none}.noMotion *, .noMotion{animation:none!important}
+@keyframes float-bubble{0%{transform:translate(0,8px);opacity:0}12%{opacity:.9}35%{transform:translate(70px,-85px);opacity:.95}55%{transform:translate(116px,-177px);opacity:.95}83%{transform:translate(210px,-229px);opacity:.9}100%{transform:translate(268px,-244px);opacity:0}}@keyframes heatblink{50%{opacity:.30}}@keyframes surge{50%{opacity:.5;transform:translate(4px,-1px)}}@keyframes sway{50%{transform:translateY(-2px)}}
+@media (max-width:1150px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.description{min-height:0}}@media (max-width:800px){.lower{grid-template-columns:1fr}.scenario-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stages{grid-template-columns:repeat(3,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sliders{grid-template-columns:1fr}}
+@media (max-width:500px){main{padding:9px 7px}header .inside{padding:13px 12px}.controls{padding:10px}.right{padding:12px}.bar-title{padding:9px 10px}.bar-title small{display:none}.scenario-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.scenario{min-height:54px}.stage{min-height:67px}.stage b{font-size:10.7px}.stage small{font-size:9px}.actions .btn{flex-grow:1}.legend{gap:7px}}
+@media (prefers-reduced-motion:reduce){.bubble,.hotglow,.oil-surge-arrow,.oil-wave{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="inside"><h1>Анимация 2.10.3 · Буххолцова защита, температура и претоварване</h1><p>Учебен модел · Маслен силов трансформатор 110/20 kV с разширител · 63 / 26 / 49 · Аларма и изключване</p></div></header>
+<main>
+<div class="layout">
+<section class="card">
+  <div class="bar-title">Подстанция 110/20 kV · Силов трансформатор Т1 и релейни защити <small>Разположение и действие — принципна схема</small></div>
+  <div class="sim-bg">
+  <svg id="scheme" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Силов маслен трансформатор с Буххолцово реле на наклонения маслопровод към разширителя, газови мехурчета, индикатори, температурни датчици, защити и два прекъсвача" viewBox="0 0 1200 615">
+    <defs>
+      <linearGradient id="oil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9f0f8"/><stop offset="1" stop-color="#8fbfd5"/></linearGradient>
+      <linearGradient id="tank" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4edf1"/><stop offset=".55" stop-color="#ccdbe3"/><stop offset="1" stop-color="#a9c2cf"/></linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6fbfe"/><stop offset="1" stop-color="#a5bdca"/></linearGradient>
+      <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5 0 10" fill="#d46c36"/></marker>
+    </defs>
+    <rect x="11" y="13" width="1178" height="589" rx="13" fill="#f7fcff"/>
+    <rect class="substation" x="27" y="27" width="1146" height="563" rx="10"/>
+    <text class="text-svg mid" x="46" y="54">ПОДСТАНЦИЯ 110/20 kV · ТРАНСФОРМАТОР Т1</text>
+    <!-- Conservator -->
+    <g id="conservator">
+      <rect x="910" y="75" rx="32" width="232" height="79" fill="url(#metal)" stroke="#426779" stroke-width="3"/>
+      <rect x="928" y="96" rx="16" width="191" height="45" fill="#d8eef7" opacity=".8"/>
+      <path d="M928 113 H1119 V131 Q1119 142 1107 142 H940 Q928 142 928 131 Z" fill="#83bad1" opacity=".9"/>
+      <path d="M928 113 Q954 108 978 113 T1030 113 T1085 113 T1119 113" fill="none" stroke="#3e91b4" stroke-width="2"/>
+      <text class="text-svg bold" x="1026" y="62" text-anchor="middle">РАЗШИРИТЕЛ</text>
+      <text class="text-svg small" x="1026" y="176" text-anchor="middle">(консерватор)</text>
+      <circle cx="1125" cy="114" r="8" fill="#e5f7fb" stroke="#5083a0" stroke-width="2"/>
+    </g>
+    <!-- Pipe: oil tank to conservator -->
+    <path d="M668 283 L668 216 L941 151" stroke="#54778a" stroke-width="27" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M668 283 L668 216 L941 151" stroke="#a8d7e9" stroke-width="19" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M670 277 L670 219 L943 153" stroke="#e1f4fa" stroke-width="2" stroke-dasharray="11 12" fill="none" opacity=".85"/>
+    <text class="label-svg" x="868" y="220" text-anchor="middle">маслопровод</text>
+    <path d="M870 210 L829 192" stroke="#789bad" stroke-width="1.7" fill="none"/>
+    <!-- Buchholz relay main -->
+    <g id="buchRelay">
+      <rect x="737" y="139" width="126" height="83" rx="16" fill="#b9dbe9" stroke="#416c83" stroke-width="3.5"/>
+      <rect x="746" y="148" width="108" height="65" rx="9" fill="url(#oil)" stroke="#9dbfce" stroke-width="1"/>
+      <rect id="gasPocket" class="oillevel" x="746" y="148" width="108" height="0" rx="8" fill="#fff4bc" opacity=".95"/>
+      <path id="oilWaterline" d="M747 149 H853" stroke="#518eaa" stroke-width="2"/>
+      <g id="upperFloat" class="relay-float"><circle cx="777" cy="171" r="10" fill="#f6d990" stroke="#876725" stroke-width="2"/><path d="M785 171 L798 171" stroke="#755e44" stroke-width="2.5"/></g>
+      <g id="lowerFloat"><circle cx="780" cy="198" r="9" fill="#d1e5ed" stroke="#517083" stroke-width="2"/></g>
+      <path id="vane" class="surge-paddle" d="M816 180 L816 208" stroke="#b45b35" stroke-width="6" stroke-linecap="round"/>
+      <rect x="777" y="129" width="47" height="12" rx="3" fill="#7492a2" stroke="#426778" stroke-width="1.5"/>
+      <circle cx="788" cy="124" r="3" fill="#607e8e"/><circle cx="816" cy="124" r="3" fill="#607e8e"/>
+      <text class="text-svg mid" x="805" y="244" text-anchor="middle">БУХХОЛЦОВО РЕЛЕ</text>
+      <text class="text-svg small" x="805" y="261" text-anchor="middle">63G · 63F</text>
+    </g>
+    <!-- oil flow emphasized -->
+    <g class="oil-surge-arrow"><path d="M700 208 L728 201" stroke="#d76c35" stroke-width="5" fill="none" marker-end="url(#arrow)"/><path d="M872 169 L901 162" stroke="#d76c35" stroke-width="5" fill="none" marker-end="url(#arrow)"/></g>
+    <!-- Main transformer tank -->
+    <g id="transformer">
+      <rect x="352" y="288" width="397" height="234" rx="17" fill="url(#tank)" stroke="#456b7e" stroke-width="4"/>
+      <rect x="367" y="303" width="367" height="203" rx="12" fill="url(#oil)" stroke="#7aa7bb" stroke-width="2"/>
+      <path class="oil-wave" d="M369 326 Q410 319 446 326 T522 326 T602 326 T681 326 T731 326" fill="none" stroke="#5d9bb5" stroke-width="2"/>
+      <!-- core and copper winding -->
+      <rect x="437" y="346" width="192" height="128" rx="7" fill="#d9e3e7" stroke="#7a8a91" stroke-width="12"/>
+      <rect x="485" y="342" width="95" height="138" fill="#96a9b5" opacity=".85"/>
+      <g stroke="#bf773d" stroke-width="9" fill="none" stroke-linecap="round">
+        <path d="M476 363 Q453 381 476 397 Q497 412 476 430 Q453 446 476 462"/>
+        <path d="M542 363 Q519 381 542 397 Q562 412 542 430 Q519 446 542 462"/>
+        <path d="M610 363 Q588 381 610 397 Q631 412 610 430 Q588 446 610 462"/>
+      </g>
+      <circle class="hotglow" cx="536" cy="404" r="43" fill="#f47c48" filter="url(#soft)"/>
+      <g class="temperature-rays" stroke="#d65b2d" stroke-width="3" stroke-linecap="round"><path d="M505 363 l-7 -16 M536 353 v-15 M565 361 l8 -16 M585 380 l14 -7"/></g>
+      <!-- bushing tops -->
+      <rect x="406" y="279" width="26" height="18" fill="#728f9b"/>
+      <path d="M410 282 L415 261 L412 257 L425 257 L422 261 L427 282" fill="#cfdee5" stroke="#507386" stroke-width="2"/>
+      <path d="M404 271 H432 M407 265 H429" stroke="#6e91a4" stroke-width="2"/>
+      <rect x="676" y="279" width="26" height="18" fill="#728f9b"/>
+      <path d="M680 282 L684 261 L683 257 L697 257 L694 261 L698 282" fill="#cfdee5" stroke="#507386" stroke-width="2"/>
+      <path d="M674 271 H705 M679 265 H700" stroke="#6e91a4" stroke-width="2"/>
+      <!-- radiator -->
+      <g fill="url(#metal)" stroke="#4d7788" stroke-width="2">
+        <rect x="760" y="313" width="15" height="166" rx="4"/><rect x="778" y="313" width="15" height="166" rx="4"/><rect x="796" y="313" width="15" height="166" rx="4"/><rect x="814" y="313" width="15" height="166" rx="4"/>
+        <path d="M752 325 H829 M752 464 H829" stroke-width="5" fill="none"/>
+      </g>
+      <rect x="384" y="520" width="37" height="14" fill="#476c7e"/><rect x="675" y="520" width="37" height="14" fill="#476c7e"/>
+      <text class="text-svg bold" x="545" y="560" text-anchor="middle">Т1 · 110/20 kV</text>
+      <text class="text-svg small" x="545" y="580" text-anchor="middle">Маслен трансформатор с разширител</text>
+      <circle cx="690" cy="320" r="16" fill="#e9f8fd" stroke="#487a93" stroke-width="2.5"/>
+      <path d="M690 311 L690 321 L698 316" stroke="#df6544" stroke-width="2.7" fill="none"/>
+      <text class="text-svg small" x="714" y="318">T° масло</text>
+    </g>
+    <!-- Bubble cloud starts in tank, heads towards pipe -->
+    <g id="bubbleCloud">
+      <circle class="bubble one" cx="550" cy="392" r="7" fill="#fff6c2" stroke="#bfa76f" stroke-width="1.5"/>
+      <circle class="bubble two" cx="559" cy="374" r="6" fill="#fff6c2" stroke="#bfa76f" stroke-width="1.5"/>
+      <circle class="bubble three" cx="582" cy="395" r="5" fill="#fff6c2" stroke="#bfa76f" stroke-width="1.4"/>
+      <circle class="bubble four" cx="567" cy="420" r="4" fill="#fff6c2" stroke="#bfa76f" stroke-width="1.1"/>
+    </g>
+    <!-- HV and LV electrical circuit -->
+    <g class="lines"><path d="M44 355 H176"/><path d="M241 355 H353"/><path d="M748 355 H944"/><path d="M1008 355 H1152"/></g>
+    <text class="text-svg mid" x="91" y="330" text-anchor="middle">110 kV</text><text class="text-svg mid" x="1087" y="331" text-anchor="middle">20 kV</text>
+    <g id="hvBreaker" class="breaker-closed">
+      <rect class="breaker-box" x="172" y="330" width="75" height="51" rx="7" stroke-width="2.4"/>
+      <circle cx="184" cy="355" r="4.7" fill="#2a6176"/><circle cx="236" cy="355" r="4.7" fill="#2a6176"/>
+      <path class="breaker-blade" d="M184 355 L236 355" fill="none" stroke="#168263" stroke-width="4.5" stroke-linecap="round"/>
+      <text class="text-svg mid" x="210" y="403" text-anchor="middle">QF 110 kV</text>
+    </g>
+    <g id="lvBreaker" class="breaker-closed">
+      <rect class="breaker-box" x="940" y="330" width="73" height="51" rx="7" stroke-width="2.4"/>
+      <circle cx="951" cy="355" r="4.7" fill="#2a6176"/><circle cx="1002" cy="355" r="4.7" fill="#2a6176"/>
+      <path class="breaker-blade" d="M951 355 L1002 355" fill="none" stroke="#168263" stroke-width="4.5" stroke-linecap="round"/>
+      <text class="text-svg mid" x="979" y="403" text-anchor="middle">QF 20 kV</text>
+    </g>
+    <!-- Protection panel inside substation, to left of tank -->
+    <g>
+      <path d="M798 221 L790 287 L270 287 L270 424" fill="none" stroke="#7ba9bb" stroke-dasharray="6 6" stroke-width="2"/>
+      <rect x="48" y="420" width="266" height="145" rx="11" fill="#fff" stroke="#77a7bf" stroke-width="2"/>
+      <rect x="58" y="429" width="245" height="33" rx="6" fill="#1d465b"/>
+      <text x="181" y="451" text-anchor="middle" style="font:800 16px 'Segoe UI',Arial;fill:#fff">ЗАЩИТИ Т1</text>
+      <g font-size="14" font-weight="800" fill="#365f74">
+        <text x="75" y="484">63G · Газ</text><text x="205" y="484">ALARM</text>
+        <text x="75" y="509">63F · Поток</text><text x="205" y="509">TRIP</text>
+        <text x="75" y="534">26 · Темп.</text><text x="205" y="534">AL / TR</text>
+        <text x="75" y="558">49 · Терм.</text><text x="205" y="558">AL / TR</text>
+      </g>
+      <circle id="lampGas" class="lamp" cx="186" cy="479" r="8.5" fill="#45b38c" stroke="#fff" stroke-width="2"/>
+      <circle id="lampSurge" class="lamp" cx="186" cy="504" r="8.5" fill="#45b38c" stroke="#fff" stroke-width="2"/>
+      <circle id="lampTemp" class="lamp" cx="186" cy="529" r="8.5" fill="#45b38c" stroke="#fff" stroke-width="2"/>
+      <circle id="lampThermal" class="lamp" cx="186" cy="553" r="8.5" fill="#45b38c" stroke="#fff" stroke-width="2"/>
+    </g>
+    <!-- Trip dashed command paths -->
+    <g id="tripWires" opacity="0" style="display:none"><path d="M180 420 V405 H210 M306 420 V409 H979" stroke="#c24543" stroke-width="3" stroke-dasharray="8 5" fill="none"/><text x="510" y="403" fill="#c24543" font-size="18" font-weight="900">TRIP · ДВАТА ПРЕКЪСВАЧА</text></g>
+    <!-- color state banner -->
+    <rect id="stateBanner" class="alarm-banner" x="315" y="63" width="493" height="48" rx="8"/>
+    <text id="stateBannerText" x="562" y="92" text-anchor="middle" style="font:800 19px 'Segoe UI',Arial;fill:#205874">НОРМАЛЕН РЕЖИМ</text>
+    <!-- extra a few labels -->
+    <text class="text-svg small" x="447" y="245">Датчик T°</text>
+    <path d="M490 250 L490 280" stroke="#8badbd" stroke-width="1.5"/>
+  </svg>
+  <div class="legend"><span><i style="background:#64add0"></i> Трансформаторно масло</span><span><i style="background:#eccc74"></i> Отделен газ</span><span><i style="background:#d26538"></i> Маслен удар / нагряване</span><span><i style="background:#168263"></i> Нормално</span><span><i style="background:#c64640"></i> Изключване</span></div>
+  </div>
+  <div class="controls">
+    <div class="label">Избери учебен сценарий</div>
+    <div class="scenario-grid" role="group" aria-label="Учебни сценарии">
+      <button class="scenario active" data-sc="normal" aria-pressed="true">1 · Нормална работа</button>
+      <button class="scenario" data-sc="gas" aria-pressed="false">2 · Газообразуване / ALARM</button>
+      <button class="scenario" data-sc="surge" aria-pressed="false">3 · Маслен удар / TRIP</button>
+      <button class="scenario" data-sc="overload" aria-pressed="false">4 · Претоварване / 49</button>
+      <button class="scenario" data-sc="cooling" aria-pressed="false">5 · Прегряване / 26</button>
+    </div>
+    <div class="actions">
+      <button id="play" class="btn primary">▶ Покажи процеса</button>
+      <button id="next" class="btn">Следващ етап →</button>
+      <button id="reset" class="btn reset">↺ Нулирай</button>
+      <span class="small">По време на лекция използвай „Следващ етап“ за обяснение на всяка стъпка.</span>
+    </div>
+    <div class="stages" id="stages"></div>
+  </div>
+</section>
+<aside class="card">
+  <div class="bar-title">Какво се случва? <small>Оперативна информация</small></div>
+  <div class="right">
+    <h2 id="headline">Нормален режим</h2>
+    <p id="description" class="description">Релето е запълнено с масло. Няма необичайно газообразуване и маслен удар. Двата прекъсвача са включени.</p>
+    <div class="metrics">
+      <div class="metric"><span>Натоварване на Т1</span><b id="loadVal">85 %</b></div>
+      <div class="metric"><span>Температура на маслото</span><b id="oilTempVal">62 °C</b></div>
+      <div class="metric"><span>Гореща точка намотка</span><b id="hotTempVal">88 °C</b></div>
+      <div class="metric"><span>Газ / ниво в релето</span><b id="gasVal">Няма газ</b></div>
+      <div class="metric"><span>Буххолц 63G / 63F</span><b id="buchVal" class="good">ГОТОВА</b></div>
+      <div class="metric"><span>QF 110 kV / QF 20 kV</span><b id="breakerVal" class="good">ВКЛ. / ВКЛ.</b></div>
+    </div>
+    <div id="event" class="event good" role="status" aria-live="polite">**Избери сценарий**, след това стартирай процеса или преминавай стъпка по стъпка.</div>
+    <div class="hint"><strong>Ключово разграничение:</strong> газовият орган подава сигнал за развиваща се вътрешна повреда; масленият удар подава TRIP. Температурната и термичната защита следят различни показатели.</div>
+  </div>
+</aside>
+</div>
+<div class="lower">
+  <section class="card pad"><h3>Как да прочетем схемата</h3>
+    <table class="op-table">
+      <thead><tr><th>Функция</th><th>Измервано явление</th><th>Типично действие</th></tr></thead>
+      <tbody>
+      <tr><td>Буххолц 63G</td><td>Натрупване на газ, понижаване нивото на масло в релето</td><td><strong>ALARM</strong> и проверка на причината</td></tr>
+      <tr><td>Буххолц 63F</td><td>Внезапен интензивен маслен поток към разширителя</td><td><strong>TRIP</strong> към прекъсвачите, изолиращи трансформатора</td></tr>
+      <tr><td>Температура 26</td><td>Измерена температура на маслото/намотката чрез датчик или индикатор</td><td>Сигнализация и/или изключване по проект</td></tr>
+      <tr><td>Термична защита 49</td><td>Оценка на нагряването от тока и охлаждането във времето</td><td>Сигнализация и/или изключване със закъснение</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="card pad"><h3>Инженерно обяснение</h3>
+    <p><strong>Монтаж:</strong> Буххолцовото реле е на наклонения маслопровод между казана и разширителя на <strong>маслен трансформатор с консерватор</strong>. При бавна вътрешна повреда газът се събира в горната част на релето и променя положението на горния поплавък.</p>
+    <p><strong>Тежка повреда:</strong> силен маслен поток отклонява долната клапа/лопатка и затваря изключващия контакт. Този процес <strong>не изисква първо да е имало газова аларма</strong>. Показаното изключване на двата QF е пример за изолиране на Т1 от двата източника.</p>
+    <p><strong>Претоварване:</strong> нагряването има топлинна инерция. В реална защита 49 се използва термичен модел, а температурата се измерва или оценява по схема. Алармените и изключващите прагове в тази анимация са <strong>само учебни</strong>.</p>
+    <p><strong>След TRIP:</strong> автоматично повторно включване на трансформатора обичайно се блокира до диагностика и разрешение от оперативния персонал.</p>
+  </section>
+</div>
+<details class="card settings"><summary>Допълнителни настройки и пояснения (за преподавателя)</summary>
+<div class="inside">
+  <div class="sliders">
+    <div class="slide"><label for="speed">Продължителност на един етап <output id="speedLabel">2,0 s</output></label><input id="speed" type="range" min="1" max="5" step="0.5" value="2"></div>
+    <div class="slide"><label for="loadK">Натоварване при сценарий 49 <output id="loadLabel">150 %</output></label><input id="loadK" type="range" min="115" max="180" step="5" value="150"></div>
+  </div>
+  <p class="fine">При нормален режим е зададена илюстративна температура на маслото 62 °C. При сценарий 49 топлинната инерция е представена с последователни условни стойности — това не е изчисление по IEC 60076-7, нито изпитателна настройка. Символите 63G/63F са учебни означения на газовата и потоковата функция. Реалната сигнализация и логиката зависят от използваното реле, електрическата схема и проекта на подстанцията.</p>
+  <p class="fine"><strong>Препоръчана редакция за учебника:</strong> „Буххолцовото реле се монтира на маслопровода между казана на силовия трансформатор и разширителя (консерватора). При бавно газообразуване подава предупредителен сигнал, а при интензивен маслен поток, характерен за тежка вътрешна повреда — команда за изключване.“</p>
+  <p class="fine"><strong>Технически източници:</strong> <a href="https://www.usbr.gov/tsc/techreferences/mands/mands-pdfs/Trnsfrmr.pdf" target="_blank" rel="noopener">USBR, Transformers: Basics, Maintenance, and Diagnostics</a> · <a href="https://eas.wilsonpowersolutions.co.uk/wp-content/uploads/Cedaspe-Buchholz-Relay-EE-Series-WPS-2021.pdf" target="_blank" rel="noopener">Cedaspe EE Series Buchholz Relay</a> · <a href="https://restservice.epri.com/publicdownload/000000003002003258/0/Product" target="_blank" rel="noopener">EPRI, Sudden Pressure Devices</a>. <strong>Не е предназначено за настройка на реална защита.</strong></p>
+</div></details>
+<div class="footer">Учебна анимация 2.10.3 · Експлоатация на разпределителните мрежи · доцент д-р инж. Величко Атанасов · 2026 г.</div>
+</main>
+<script>
+'use strict';
+(() => {
+const S = {
+ normal:{title:'Нормален режим',steps:['Готовност','Нормална работа','Без газ','Без маслен удар','Температурен баланс','QF остават включени'],expl:['Трансформаторът работи с допустимо натоварване и нормално охлаждане.','Маслото в казана и Буххолцовото реле е в нормално състояние.','Не се натрупва свободен газ в релето.','Няма интензивен поток на масло към разширителя.','Температурите са устойчиви в учебния пример.','И двата прекъсвача остават включени.']},
+ gas:{title:'Бавно вътрешно газообразуване · 63G',steps:['Готовност','Локална повреда','Образуване на газ','Газ в релето','63G · ALARM','Проверка'],expl:['Релето е напълнено с масло; QF са включени.','Локално прегряване или частични разряди започват да разлагат изолационното масло.','Малки газови мехурчета се издигат към разширителя през наклонения маслопровод.','Газът се събира в горната част на релето и измества част от маслото.','Горният поплавък сработва: подава се предупредителна сигнализация 63G.','QF не се изключват автоматично от алармения контакт в показаната схема. Необходими са оперативна преценка, газова проба и диагностика.']},
+ surge:{title:'Тежка вътрешна повреда · 63F',steps:['Готовност','Вътрешно к.с.','Маслен удар','63F · TRIP','QF отварят','Блокирано АПВ'],expl:['В нормално състояние маслопроводът е запълнен с масло.','Тежка вътрешна повреда предизвиква дъга и рязко отделяне на енергия.','Налягането създава интензивен поток масло от казана към разширителя.','Долната клапа/лопатка на Буххолцовото реле се отклонява и задейства контакт за TRIP.','Прекъсвачите на двете страни отварят и отделят трансформатора от захранващите източници.','Повторно включване не се допуска без установяване на причината и оперативно разрешение. Газова аларма не е задължително да е предшествала TRIP.']},
+ overload:{title:'Продължително претоварване · 49',steps:['Готовност','Ток над In','Нагряване','49 · ALARM','49 · TRIP','QF отварят'],expl:['Нормално натоварване и топлинен баланс.','Токът надвишава номиналния. Загубите в намотките нарастват приблизително пропорционално на I².','Температурите на маслото и горещата точка на намотките се повишават постепенно вследствие на топлинната инерция.','Термичният модел 49 достига учебния праг за сигнализация.','Продължаващото претоварване води до учебен праг за изключване 49 TRIP.','След действие на защитата QF отварят. В реална уредба логиката и закъсненията се задават по проект.']},
+ cooling:{title:'Нарушено охлаждане · 26',steps:['Готовност','Охлаждане ↓','Масло се загрява','26 · ALARM','26 · TRIP','QF отварят'],expl:['Нормална работа на трансформатора и системата за охлаждане.','Охлаждането се влошава: вентилатор, помпа или друг елемент не изпълнява необходимата функция.','При сходен товар температурата на маслото започва да се повишава.','Температурният контрол 26 задейства сигнализация при достигане на учебния праг.','При по-нататъшно нагряване се задейства изключващата температурна степен.','Трансформаторът е изведен от работа от QF. Причината за прегряването трябва да се отстрани.']}
+};
+let scenario='normal',step=0,running=false,timer=null;
+const $=id=>document.getElementById(id);
+function stop(){running=false;if(timer!==null){clearInterval(timer);timer=null;} $('play').textContent='▶ Покажи процеса';}
+function sliderVal(){ $('speedLabel').textContent=Number($('speed').value).toFixed(1).replace('.',',')+' s'; $('loadLabel').textContent=$('loadK').value+' %'; }
+function setIndicator(id,color){$(id).setAttribute('fill',color)}
+function metric(id,val,cls=''){let e=$(id);e.textContent=val;e.classList.remove('red','good','warn');if(cls)e.classList.add(cls);}
+function configureMotion(showGas,showFlow,showHeat){const svg=$('scheme');svg.classList.toggle('active-bubble',showGas);svg.classList.toggle('active-flow',showFlow);svg.classList.toggle('active-heat',showHeat);}
+function render(){const c=S[scenario];
+ const activeGas=scenario==='gas'&&step>=2; const alarmGas=scenario==='gas'&&step>=4;
+ const activeSurge=scenario==='surge'&&step>=2;const tripSurge=scenario==='surge'&&step>=3;
+ const loadHeat=scenario==='overload'&&step>=2; const coolHeat=scenario==='cooling'&&step>=2;
+ const tempAlarm=(scenario==='cooling'&&step>=3); const thermalAlarm=scenario==='overload'&&step>=3;
+ const tempTrip=scenario==='cooling'&&step>=4;const thermalTrip=scenario==='overload'&&step>=4;
+ const trip=tripSurge||tempTrip||thermalTrip;
+ const qfOpen= (scenario==='surge'&&step>=4)||(scenario==='overload'&&step>=5)||(scenario==='cooling'&&step>=5);
+ const alarm=alarmGas||tempAlarm||thermalAlarm;
+ $('headline').textContent=c.title;
+ $('description').textContent=c.expl[step];
+ let load=85,oil=62,hot=88;
+ if(scenario==='overload'){
+  const L=Number($('loadK').value); if(step>=1)load=L;
+  if(step===2){oil=73;hot=105}if(step===3){oil=84;hot=127}if(step>=4){oil=99;hot=150}
+ } else if(scenario==='cooling'){
+  load=100; if(step===2){oil=78;hot=106}if(step===3){oil=93;hot=127}if(step>=4){oil=111;hot=146}
+ } else if(scenario==='surge'&&step>=1) {hot=106}
+ else if(scenario==='gas'&&step>=1){hot=104}
+ metric('loadVal',load+' %',load>110?'warn':'');metric('oilTempVal',oil+' °C',oil>=105?'red':oil>=85?'warn':'');metric('hotTempVal',hot+' °C',hot>=145?'red':hot>=120?'warn':'');
+ let gasText=activeGas?(step>=4?'Натрупан газ':'Газови мехурчета'):'Няма газ';
+ if(scenario==='surge'&&step>=2)gasText='Маслен удар';
+ metric('gasVal',gasText,activeSurge?'red':alarmGas?'warn':'');
+ metric('buchVal',tripSurge?'63F · TRIP':alarmGas?'63G · ALARM':'ГОТОВА',tripSurge?'red':alarmGas?'warn':'good');
+ metric('breakerVal',qfOpen?'ОТВ. / ОТВ.':'ВКЛ. / ВКЛ.',qfOpen?'red':'good');
+ setIndicator('lampGas',alarmGas?'#e1a33f':'#45b38c');setIndicator('lampSurge',tripSurge?'#cf4d43':'#45b38c');setIndicator('lampTemp',tempTrip?'#cf4d43':tempAlarm?'#e1a33f':'#45b38c');setIndicator('lampThermal',thermalTrip?'#cf4d43':thermalAlarm?'#e1a33f':'#45b38c');
+ for (const id of ['hvBreaker','lvBreaker']){$(id).classList.toggle('breaker-open',qfOpen);$(id).classList.toggle('breaker-closed',!qfOpen)}
+ $('tripWires').setAttribute('opacity',trip?'1':'0');
+ let pocket=activeGas?Math.min(34,(step-1)*9):0;
+ $('gasPocket').setAttribute('height',pocket);$('oilWaterline').setAttribute('d','M747 '+(148+pocket)+' H853');
+ $('upperFloat').setAttribute('transform','translate(0 '+(pocket>=22?16:pocket*0.52)+')');
+ $('vane').setAttribute('transform',activeSurge?'rotate(-35 816 180)':'');
+ configureMotion(activeGas||activeSurge,activeSurge,loadHeat||coolHeat||activeSurge);
+ const banner=$('stateBanner'),banText=$('stateBannerText');
+ let bannerText='НОРМАЛЕН РЕЖИМ',bannerFill='#e5f4fa',banColor='#205874';
+ if(qfOpen){bannerText='QF ОТВОРЕНИ · ТРАНСФОРМАТОРЪТ Е ИЗКЛЮЧЕН';bannerFill='#ffe8e5';banColor='#b53f38'}
+ else if(trip){bannerText='TRIP · КОМАНДА КЪМ ПРЕКЪСВАЧИТЕ';bannerFill='#ffe8e5';banColor='#b53f38'}
+ else if(alarm){bannerText='ALARM · СИГНАЛИЗАЦИЯ';bannerFill='#fff1d2';banColor='#995f12'}
+ else if(scenario==='surge'&&step>=1){bannerText='ВЪТРЕШНА ПОВРЕДА';bannerFill='#fff1e0';banColor='#aa541f'}
+ else if(scenario!=='normal'&&step>=1){bannerText='РАЗВИВА СЕ НЕНОРМАЛЕН РЕЖИМ';bannerFill='#fff4dc';banColor='#95691b'}
+ banner.setAttribute('fill',bannerFill);banText.setAttribute('fill',banColor);banText.textContent=bannerText;
+ const e=$('event');e.classList.remove('alarm','trip','good');e.classList.add(trip?'trip':alarm?'alarm':'good');
+ let message=c.expl[step]; if(scenario==='normal'&&step===0)message='Избери сценарий и натисни „Покажи процеса“ или „Следващ етап“. За лекция е най-ясно да показваш стъпките една по една.';
+ if(scenario==='gas'&&step>=4)message+=' Важно: сигнализацията не е автоматично изключване в тази примерна схема.';
+ e.textContent=message;
+ const st=$('stages');st.innerHTML='';c.steps.forEach((v,i)=>{let div=document.createElement('div');div.className='stage'+(i<step?' done':'')+(i===step?' current':'')+(i===step&&trip?' danger':'')+(i===step&&alarm&&!trip?' caution':'');let small=document.createElement('small');small.textContent='ЕТАП '+(i+1);let b=document.createElement('b');b.textContent=v;div.append(small,b);st.appendChild(div)})
+ document.querySelectorAll('[data-sc]').forEach(btn=>{const sel=btn.dataset.sc===scenario;btn.classList.toggle('active',sel);btn.setAttribute('aria-pressed',String(sel))});
+ $('next').disabled=step>=5;
+ }
+ function advance(){if(step<5){step++;render();}else stop()}
+ function select(name){scenario=name;step=0;stop();render()}
+ document.querySelectorAll('[data-sc]').forEach(btn=>btn.addEventListener('click',()=>select(btn.dataset.sc)));
+ $('next').addEventListener('click',()=>{stop();advance()});
+ $('reset').addEventListener('click',()=>{stop();step=0;render()});
+ $('play').addEventListener('click',()=>{
+  if(running){stop();return}
+  if(step>=5)step=0;
+  running=true;$('play').textContent='❚❚ Пауза';advance();
+  if(!running)return;
+  timer=setInterval(()=>{if(step>=5){stop();return}advance();if(step>=5)stop()},Number($('speed').value)*1000)
+ });
+ $('speed').addEventListener('input',()=>{sliderVal();if(running){stop();}});
+ $('loadK').addEventListener('input',()=>{sliderVal();render()});
+ sliderVal();render();
+})();
+</script>
+</body>
+</html>

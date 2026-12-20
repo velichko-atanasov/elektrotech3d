@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="доцент д-р инж. Величко Атанасов">
+<meta name="description" content="Интерактивна учебна анимация 2.10.1 – максималнотокова защита 51P и токова отсечка 50P на въздушна линия 20 kV, с време, уставки и АПВ 79.">
+<title>Анимация 2.10.1 · Максималнотокова защита 51P и отсечка 50P</title>
+<style>
+:root {--ink:#172e3f;--sub:#577080;--line:#d6e3ea;--sky:#f0f7fb;--bg:#edf3f7;--navy:#143549;--blue:#227da4;--green:#238c64;--red:#c44343;--amber:#bd8628;--shadow:0 6px 21px rgba(22,58,77,.07)}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.53 "Segoe UI",Arial,sans-serif} button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ecb354;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.5}header{background:linear-gradient(110deg,#123049,#1a5572);border-bottom:3px solid #64a7c7;color:white}header .hinside{max-width:1530px;margin:auto;padding:17px 20px;display:flex;align-items:center;gap:15px}.lesson-no{font-weight:900;background:#e6f4fb;color:#165674;border-radius:9px;padding:8px 13px;font-size:19px;white-space:nowrap}h1{font-size:clamp(20px,2.1vw,28px);line-height:1.2;margin:0 0 4px}header p{margin:0;color:#d9eaf4;font-size:12.5px}main{max-width:1530px;margin:auto;padding:14px 16px 27px}.main-grid{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(340px,.84fr);gap:13px;align-items:start}.block{background:white;border:1px solid #cbdae3;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}.blockhead{padding:10px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(#fbfdff,#f1f7fa);font-size:14px;font-weight:800;border-bottom:1px solid #dce7ed}.blockhead small{font-size:11.5px;font-weight:600;color:#5c7583} .scenearea{padding:5px 9px 0;background:linear-gradient(180deg,#f7fcff,#f0f7fb)}#scene{display:block;width:100%;height:auto}.scenebar{padding:9px 14px;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid #dce7ed;background:#f8fbfd;font-size:12px}.scenebar .legend{display:flex;gap:15px;flex-wrap:wrap;color:#547183}.legend span::before{content:"";display:inline-block;width:17px;border-top:3px solid #4388b3;margin-right:5px;vertical-align:middle}.legend span:nth-child(2)::before{border-color:#d04c46}.legend span:nth-child(3)::before{border-color:#b38934}
+.panelpad{padding:13px 15px}.sectitle{font-weight:850;font-size:12.5px;color:#245a72;margin:10px 0 7px}.sectitle:first-child{margin-top:0}.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.scenario{border:1px solid #c8dbe5;background:#f8fcfe;color:#254d64;border-radius:8px;min-height:77px;padding:8px 7px;text-align:left}.scenario strong{display:block;font-size:12.4px;line-height:1.3}.scenario small{display:block;font-size:11px;color:#607b8b;margin-top:3px}.scenario.active{border:2px solid #2279a1;background:#e8f4fa;padding:7px 6px;box-shadow:inset 0 0 0 1px #acd5e6}.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;row-gap:2px}.ctl{margin:9px 0}.ctl label{display:flex;gap:7px;align-items:baseline;justify-content:space-between;font-size:12px;font-weight:750}.ctl label output{color:#17668d;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}.ctl input[type=range]{width:100%;accent-color:#2a81a7;margin:8px 0 2px}.small{color:var(--sub);font-size:11.5px;margin:3px 0}.togglebar{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin:12px 0}.togglebar label{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px}.togglebar input{accent-color:#22779c;width:16px;height:16px}.strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.strip button{border:1px solid #b9cfdb;background:#fff;color:#245671;border-radius:6px;padding:7px 10px;font-size:11.5px;font-weight:750}.strip button.on{background:#e2f2fa;border-color:#207ca5;box-shadow:inset 0 0 0 1px #207ca5}.bar-actions{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 5px}.act{padding:10px 14px;border:1px solid #b4cbd7;border-radius:7px;background:#fff;font-size:12.5px;color:#24546b;font-weight:850;min-width:100px}.act.primary{background:#156f98;color:white;border-color:#156f98}.act.warn{background:#fffaf6;color:#9e572a;border-color:#dfb48b}.notice{font-size:12px;line-height:1.5;border-left:3px solid #347a9b;background:#f1f8fb;padding:8px 11px;margin:11px 0;border-radius:4px}.notice.warning{background:#fff8e9;border-color:#c9953e;color:#76501a}.notice.bad{background:#fff1ee;border-color:#c95443;color:#9b3b31}.steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:9px 0}.step{padding:7px 2px;background:#f5f8fa;border:1px solid #d6e1e7;border-radius:5px;font-size:10px;min-height:50px;text-align:center;color:#6b808d;line-height:1.28}.step strong{font-size:11px;display:block;margin:0 auto 4px}.step.active{background:#e1f3fc;border-color:#2484ad;color:#155474;font-weight:800}.step.done{background:#e7f6ef;border-color:#97ccb4;color:#28795b}.step.failed{background:#fff0eb;border-color:#df9d8b;color:#9e392f}
+.aside{padding:13px}.relay{background:linear-gradient(#edf2f5,#e0e9ed);border:2px solid #8da7b7;border-radius:13px;padding:12px 13px;box-shadow:inset 0 2px 6px #ffffffbb,0 4px 10px #19455913}.relayTop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.relayTop strong{font-size:16px;color:#203e51}.relayTop small{font-size:11px;color:#557083}.relLine{display:grid;grid-template-columns:53px 1fr 16px;align-items:center;gap:9px;padding:9px 8px;background:#fff;border:1px solid #cfdae0;border-radius:7px;margin:6px 0}.relLine .fn{font-size:16px;font-weight:900;color:#264c61}.relLine .fnState{font-weight:850;font-size:12px;text-align:left}.lamp{width:15px;height:15px;border-radius:50%;background:#32b478;border:2px solid #c2ead5;box-shadow:0 0 0 2px #1b604523}.lamp.off{background:#a1b0b9;border-color:#e1e9ec;box-shadow:none}.lamp.amber{background:#edb640;border-color:#fff1c8;box-shadow:0 0 0 2px #986b25aa}.lamp.red{background:#e34f4d;border-color:#ffe8e5;box-shadow:0 0 0 2px #a32e2c70;animation:blink 1s infinite alternate}@keyframes blink{to{filter:brightness(.7)}}.relayFoot{font-size:11px;color:#597081;margin-top:8px}.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}.kpi{padding:10px;background:#f6fafc;border:1px solid #d5e5eb;border-radius:8px}.kpi small{display:block;font-size:11px;color:#6b7e88}.kpi strong{display:block;color:#175d7f;font-size:23px;font-variant-numeric:tabular-nums;line-height:1.3}.kpi.red strong{color:#b43e3b}.status{border-left:4px solid #219069;background:#eaf7f0;border-radius:6px;padding:10px 12px;margin:11px 0 9px}.status strong{display:block;font-size:15px;color:#1b6d50}.status p{margin:3px 0 0;font-size:12px;color:#456b62}.status.warn{border-color:#d0a247;background:#fff9eb}.status.warn strong{color:#94641b}.status.error{border-color:#c34841;background:#fff0ed}.status.error strong{color:#a63634}.qfpill{display:inline-flex;align-items:center;padding:4px 8px;background:#e1f3e9;color:#1b7954;font-size:11px;font-weight:900;border-radius:12px}.qfpill.open{background:#ffe9e5;color:#ad3d35}.meter{height:20px;border-radius:4px;background:linear-gradient(90deg,#ebf6f1,#fff6e6,#fff0ea);border:1px solid #c8d8df;position:relative;margin:25px 6px 10px}.meter .fill{height:100%;background:#2b7fa8aa;width:2%;transition:width .2s}.meter .mark{position:absolute;width:2px;height:32px;top:-6px;background:#856d4c}.meter .mark.max{background:#bd3e37}.meter .mark span{position:absolute;white-space:nowrap;top:-18px;font-size:10px;font-weight:800;left:-18px;color:#5e6b70}.meter .pointer{position:absolute;top:-4px;bottom:-4px;width:3px;background:#1a5078;transition:left .2s}
+.chartgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}.chartcard .pad{padding:9px 13px 13px}.chartcard svg{width:100%;display:block;height:auto}.chartcard .small{padding:0 2px;margin:0}.formula{font-size:12.5px;color:#2d4d62;border:1px solid #d8e6ed;background:#f7fbfd;border-radius:7px;margin:11px 0 0;padding:10px 11px;line-height:1.72}.formula strong{color:#21566e}.formula code{color:#1b607d;font-size:12px}.footer{color:#6b8290;font-size:11.5px;border-top:1px solid #d8e5e9;padding:12px 3px;margin-top:14px}.footer a{color:#1c719b}.qf-bridge{stroke:#22a06e;stroke-width:6;fill:none;stroke-linecap:round}.sceneSvgText{font:700 13px 'Segoe UI',Arial,sans-serif;fill:#375d73}.phaseWire{fill:none;stroke-width:5.5;stroke-linecap:round}.phaseA{stroke:#bb524c}.phaseB{stroke:#377eaa}.phaseC{stroke:#af903f}.flowMotion{stroke:#59aaba;stroke-width:3;stroke-dasharray:3 26;fill:none;animation:phaseflow 2.5s linear infinite;opacity:.65}@keyframes phaseflow{to{stroke-dashoffset:-116}}.halt .flowMotion{animation-play-state:paused}.qf-open .flowMotion{display:none}.qf-open .phaseWire{opacity:.42}.fault-bolt{animation:arcflash .21s infinite alternate}@keyframes arcflash{from{opacity:.64}to{opacity:1;filter:brightness(1.3)}}.deenergized .phaseLine{opacity:.45}@media(max-width:1120px){.main-grid{grid-template-columns:1fr}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:800px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.chartgrid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(4,minmax(0,1fr))}header .hinside{padding:13px}.settings{grid-template-columns:1fr 1fr}}@media(max-width:510px){.main-grid{gap:9px}.settings{grid-template-columns:1fr}.steps{grid-template-columns:repeat(4,1fr)}.kpi strong{font-size:19px}main{padding:8px}.panelpad{padding:10px}header .hinside{align-items:flex-start}.lesson-no{font-size:14px;padding:7px}header p{font-size:11px}}@media(prefers-reduced-motion:reduce){.flowMotion,.fault-bolt,.lamp.red{animation:none}}
+
+/* Version 2 — pedagogical, clean layout: protection located physically inside the substation. */
+.main-grid{grid-template-columns:minmax(0,1.94fr) minmax(295px,.66fr);gap:12px}
+.scenearea{padding:9px 10px 0;background:#f7fbfd}
+#scene{border:1px solid #d5e5ee;border-radius:8px;background:#fff}
+.blockhead{padding:11px 15px}
+.scenebar{padding:7px 13px}.scenebar .legend{display:none}
+.choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.scenario{min-height:63px;text-align:center;padding:8px;border-radius:8px}
+.scenario strong{font-size:12px}.scenario small{font-size:10.5px}
+.scenario.active{padding:7px}
+.panelpad{padding:12px 15px 14px}
+.distance-teach{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f4f9fc;border:1px solid #d5e5ed;padding:9px 12px;border-radius:8px;margin:12px 0 2px}
+.distance-teach label{font-size:13px;font-weight:780;display:flex;align-items:center;gap:10px;flex:0 0 220px}
+.distance-teach output{font-size:16px;font-weight:900;color:#176f93}
+.distance-teach input{flex:1;min-width:170px;accent-color:#287eaa;height:25px}
+.distance-teach .distance-note{font-size:11px;color:#627a89}
+.bar-actions{margin:11px 0 9px;justify-content:center}
+.bar-actions .act{min-height:39px;font-size:12px}
+.steps{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.step{min-height:55px;display:flex;flex-direction:column;justify-content:center;font-size:10.5px;padding:8px 3px}
+.step strong{font-size:12px}
+#explain{margin:10px 0 0;font-size:13px;padding:12px 13px}
+.extra-settings{margin-top:13px;border:1px solid #d6e5ec;border-radius:9px;background:#fbfdff;overflow:hidden}
+.extra-settings>summary{cursor:pointer;padding:12px 14px;list-style:none;color:#275b73;font-size:13px;font-weight:820;display:flex;align-items:center;justify-content:space-between}
+.extra-settings>summary::after{content:'+';font-size:20px;line-height:1;color:#377b9d}
+.extra-settings[open]>summary{border-bottom:1px solid #d6e5ec;background:#f1f8fb}
+.extra-settings[open]>summary::after{content:'−'}
+.extra-settings>.advanced-pad{padding:10px 14px 14px}
+.extra-settings .settings{grid-template-columns:repeat(2,minmax(0,1fr))}
+.extra-settings .togglebar{gap:9px 16px}
+.extra-settings .strip{margin-top:9px}
+.aside{padding:13px 14px}
+.aside .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.aside .kpi{padding:10px 9px}
+.aside .kpi strong{font-size:21px}
+.aside .status{margin-top:0}
+.aside .qfrow{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:8px 3px;border-bottom:1px solid #e5eef2}
+.aside .tech-summary{border:1px solid #d4e4eb;background:#f7fbfd;border-radius:8px;padding:10px 12px;margin:12px 0;line-height:1.55}
+.aside .tech-summary strong{display:block;color:#1c5d7d}
+.aside .tech-summary p{margin:5px 0 9px;font-size:12px}
+.aside .tech-summary p:last-child{margin-bottom:0}
+.chart-details{margin-top:13px;background:#fff;border:1px solid #ccdfe8;border-radius:10px;overflow:hidden}
+.chart-details>summary{cursor:pointer;font-size:14px;font-weight:800;padding:13px 16px;color:#285d77;background:#f7fbfd}
+.chart-details .chartgrid{padding:0 12px 12px;margin:11px 0 0}
+.svg-relay-device .case{fill:#e9f1f5;stroke:#718f9e;stroke-width:2.1}
+.svg-relay-device .screen{fill:#fbfefd;stroke:#c3d6df;stroke-width:1.2}
+.svg-relay-device text{font-family:'Segoe UI',Arial,sans-serif}
+.svg-relay-device .svg-fn{font-weight:900;fill:#234d63;font-size:16px}
+.svg-relay-device .svg-state{font-weight:850;fill:#33687c;font-size:11px}
+.svg-relay-device .cabtitle{fill:#285569;font-size:14px;font-weight:900}
+.svg-relay-device .svg-lamp{fill:#28ae77;stroke:#0c744e;stroke-width:1.5;transition:fill .1s}
+.svg-relay-device .svg-lamp.amber{fill:#f4bd3b;stroke:#ad7828}
+.svg-relay-device .svg-lamp.red{fill:#e45248;stroke:#a32929;filter:drop-shadow(0 0 2px #e45248)}
+.svg-relay-device .svg-lamp.off{fill:#a6b5bf;stroke:#748a98}
+.svg-relay-device #svgTripCommand{font-size:12px;fill:#bc443d;font-weight:900}
+#signalCt{stroke:#2682a8;stroke-width:2.6;stroke-dasharray:6 5;fill:none}
+#signalTrip{stroke:#c54742;stroke-width:2.8;stroke-dasharray:5 5;fill:none;opacity:0;transition:opacity .15s}
+@media (max-width:1180px){.main-grid{grid-template-columns:1fr}.aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px}.aside>.status,.aside>.tech-summary{grid-column:1/-1}.aside>.kpis{grid-column:1/-1}.aside>.qfrow,.aside>.sectitle,.aside>.meter,.aside>.small,.aside>details{grid-column:1/-1}}
+@media (max-width:750px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.distance-teach label{flex:1 1 100%}.distance-teach input{flex:1 1 100%}.extra-settings .settings{grid-template-columns:1fr}.aside{display:block}}
+@media (max-width:480px){.bar-actions .act{flex:1 1 42%;min-width:0}.step{font-size:10px}#scene{min-width:0}}
+</style>
+</head>
+<body>
+<header><div class="hinside"><div class="lesson-no">2.10.1</div><div><h1>Максималнотокова защита и токова отсечка — 51P и 50P</h1><p>Интерактивен модел · подстанция 110/20 kV · железорешетъчна ВЛ 20 kV · токови трансформатори, QF и реле 50/51/79</p></div></div></header>
+<main>
+<div class="main-grid">
+<section class="block">
+ <div class="blockhead"><span>Подстанция 110/20 kV и въздушен извод</span><small>50P и 51P са в подстанцията до ТТ и QF</small></div>
+ <div class="scenearea">
+ <svg id="scene" viewBox="0 0 1120 550" role="img" aria-label="Еднолинейна подстанция и разгъната въздушна линия 20 kV; металорешетъчни стълбове, фазни токове, защита 50P и 51P, прекъсвач QF и местоположение на двуфазна или трифазна повреда">
+ <defs>
+  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9fdff"/><stop offset="1" stop-color="#eaf4f8"/></linearGradient>
+  <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7ede2"/><stop offset="1" stop-color="#dce6da"/></linearGradient>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fcfe"/><stop offset=".52" stop-color="#a2b9c3"/><stop offset="1" stop-color="#5e7d8d"/></linearGradient>
+  <filter id="flashGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <rect width="1120" height="550" fill="url(#skyGrad)"/>
+ <path d="M0 465H1120V550H0Z" fill="url(#groundGrad)"/><path d="M0 465H1120" fill="none" stroke="#b2cbb8" stroke-width="2"/>
+ <rect x="20" y="78" width="390" height="412" rx="8" fill="#f7fbff" fill-opacity=".87" stroke="#759aaf" stroke-dasharray="10 7" stroke-width="2"/>
+ <rect x="33" y="65" width="275" height="33" rx="5" fill="#e2f1f9" stroke="#b4d2e0"/>
+ <text x="45" y="87" font-size="16" font-weight="850" fill="#234e66">ПОДСТАНЦИЯ 110/20 kV</text>
+ <g><text x="45" y="132" font-size="13" font-weight="700" fill="#587386">T1 · 110/20 kV · YNyn0</text>
+   <circle cx="110" cy="196" r="37" fill="#fff" stroke="#324e60" stroke-width="3.5"/><circle cx="110" cy="251" r="37" fill="#fff" stroke="#324e60" stroke-width="3.5"/>
+   <path d="M110 197V176M110 197L92 207M110 197L128 207M110 253V232M110 253L92 264M110 253L128 264" stroke="#2b414f" stroke-width="3.5" fill="none"/>
+   <path d="M110 289V322H186" fill="none" stroke="#314c5e" stroke-width="4.5"/>
+   <path d="M183 322H302" fill="none" stroke="#29465b" stroke-width="9"/><text x="180" y="299" font-size="15" font-weight="850" fill="#31576a">Шини 20 kV</text>
+   <circle cx="208" cy="322" r="4" stroke="#294b61" stroke-width="2.5" fill="#fff"/>
+   <path d="M215 322H266" stroke="#2c5269" stroke-width="4.5"/>
+   <rect x="277" y="296" width="63" height="55" rx="4" fill="#edf5fa" stroke="#7aa0b5" stroke-width="2"/>
+   <text x="309" y="289" text-anchor="middle" font-size="15" font-weight="850" fill="#305b72">QF</text>
+   <path id="breakerBlade" d="M285 322H332" class="qf-bridge"/>
+   <circle cx="285" cy="322" r="4" fill="#30566d"/><circle cx="331" cy="322" r="4" fill="#30566d"/>
+   <text id="qfLabelSvg" x="308" y="369" font-size="13" font-weight="850" text-anchor="middle" fill="#218763">ЗАТВОРЕН</text>
+   <path d="M341 322H405" stroke="#36546a" stroke-width="4"/>
+   <ellipse cx="375" cy="322" rx="12" ry="23" fill="none" stroke="#3b92b3" stroke-width="3"/>
+   <text x="354" y="381" font-size="12" font-weight="800" fill="#3a7391">ТТ · Iф</text>
+   <path d="M390 322L422 169M400 322L422 263M409 322L422 357" fill="none" stroke="#8697a1" stroke-width="2"/>
+ </g>
+ <text x="472" y="104" font-size="17" font-weight="850" fill="#234d64">ВЪЗДУШНА ЛИНИЯ 20 kV</text>
+ <g id="steelTowers"></g>
+ <g id="powerWires">
+  <path class="phaseWire phaseA" d="M425 169Q862 208 1100 169"/>
+  <path class="phaseWire phaseB" d="M425 263Q862 300 1100 263"/>
+  <path class="phaseWire phaseC" d="M425 357Q862 385 1100 357"/>
+  <path class="flowMotion" d="M425 169Q862 208 1100 169"/>
+  <path class="flowMotion" d="M425 263Q862 300 1100 263"/>
+  <path class="flowMotion" d="M425 357Q862 385 1100 357"/>
+  <text x="438" y="153" font-size="16" font-weight="850" fill="#ad4039">L1</text>
+  <text x="438" y="246" font-size="16" font-weight="850" fill="#296a97">L2</text>
+  <text x="438" y="340" font-size="16" font-weight="850" fill="#927220">L3</text>
+ </g>
+ <g id="faultPositionGuide">
+  <path id="distGuide" d="M525 117V457" fill="none" stroke="#859eae" stroke-width="2" stroke-dasharray="6 7"/>
+  <rect id="distanceChipBox" x="474" y="122" width="111" height="28" rx="6" fill="#fff" stroke="#b4cbd7"/>
+  <text id="distanceChip" x="528" y="141" font-size="15" font-weight="850" text-anchor="middle" fill="#285875">x = 5 km</text>
+ </g>
+ <g id="faultOverlay" visibility="hidden">
+  <path id="faultLeg" stroke="#bd4844" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path id="faultArc" stroke="#e9b33e" stroke-width="9" stroke-linecap="round" fill="none" filter="url(#flashGlow)" class="fault-bolt"/>
+  <path id="faultArcInner" stroke="#fff8c4" stroke-width="3" stroke-linecap="round" fill="none" class="fault-bolt"/>
+  <rect id="faultBadgeBg" x="530" y="65" width="164" height="35" rx="6" fill="#fff0ee" stroke="#d49e9a"/>
+  <text id="faultBadgeText" x="612" y="88" font-size="15" font-weight="850" fill="#b73f36" text-anchor="middle">КЪСО СЪЕДИНЕНИЕ</text>
+ </g>
+ <g id="liveArrow"><path d="M435 416H530" stroke="#277c99" stroke-width="4" stroke-dasharray="4 9" fill="none"/><path d="M530 416L517 408V424Z" fill="#277c99"/></g>
+ <!-- CT secondary signal -> on-site protection; 50P/51P/79 are IN the substation -->
+ <path id="signalCt" d="M375 345V400H344" aria-label="Вторични сигнали от ТТ към цифровата защита"/>
+ <path id="signalTrip" d="M334 440H346V373H310V354" aria-label="Команда TRIP от защитата към QF"/>
+ <g class="svg-relay-device" id="protectionInSubstation" aria-label="Цифров релеен терминал 50P 51P и 79 вътре в подстанцията">
+   <rect class="case" x="44" y="394" width="296" height="85" rx="8"/>
+   <text class="cabtitle" x="58" y="413">ЦИФРОВА РЕЛЕЙНА ЗАЩИТА</text>
+   <rect class="screen" x="54" y="421" width="89" height="48" rx="4"/>
+   <rect class="screen" x="148" y="421" width="89" height="48" rx="4"/>
+   <rect class="screen" x="242" y="421" width="89" height="48" rx="4"/>
+   <text class="svg-fn" x="63" y="439">50P</text><circle class="svg-lamp" id="lamp50" cx="130" cy="434" r="7"/>
+   <text class="svg-state" id="state50" x="63" y="458">ГОТОВА</text>
+   <text class="svg-fn" x="157" y="439">51P</text><circle class="svg-lamp" id="lamp51" cx="224" cy="434" r="7"/>
+   <text class="svg-state" id="state51" x="157" y="458">ГОТОВА</text>
+   <text class="svg-fn" x="251" y="439">79</text><circle class="svg-lamp off" id="lamp79" cx="318" cy="434" r="7"/>
+   <text class="svg-state" id="state79" x="251" y="458">ИЗКЛ.</text>
+ </g>
+ <rect x="24" y="499" width="1068" height="37" rx="5" fill="#ffffffd8" stroke="#d9e5eb"/>
+ <text x="41" y="521" font-size="13" font-weight="750" fill="#506e7e">ТТ → реле в подстанцията → команда към QF</text>
+ <text id="svgRunLabel" x="1067" y="521" text-anchor="end" font-size="13.5" font-weight="850" fill="#1f7995">Нормална работа</text>
+ </svg>
+ </div>
+ <div class="scenebar"><div class="legend"><span>Фазни проводници 20 kV</span><span>Място на повреда</span><span>Времезакъснение 51P</span></div><div id="simClock" style="font-weight:850;color:#286586;font-variant-numeric:tabular-nums">t = 0,00 s</div></div>
+ <div class="panelpad">
+  <div class="sectitle">Избери повреда и наблюдавай действието на защитата</div>
+  <div class="choices" role="group" aria-label="Учебни сценарии">
+   <button class="scenario active" data-preset="near"><strong>1 · Близка повреда</strong><small>5 km · бърза 50P</small></button>
+   <button class="scenario" data-preset="far"><strong>2 · Далечна повреда</strong><small>45 km · 51P със закъснение</small></button>
+   <button class="scenario" data-preset="resistance"><strong>3 · Голяма Rп</strong><small>Слаб ток · без изключване</small></button>
+   <button class="scenario" data-preset="three"><strong>4 · Трифазна повреда</strong><small>5 km · бърза 50P</small></button>
+  </div>
+  <div class="distance-teach">
+   <label for="distance">Разстояние до повредата <output id="distanceVal">5 km</output></label>
+   <input id="distance" type="range" min="1" max="60" step="1" value="5" aria-label="Разстояние до късото съединение"/>
+   <span class="distance-note">По-далечната повреда обикновено има по-малък ток.</span>
+  </div>
+  <div class="bar-actions">
+    <button id="start" class="act primary">▶ Пусни анимацията</button>
+    <button id="pause" class="act">⏸ Пауза</button>
+    <button id="next" class="act">⏭ Следващ етап</button>
+    <button id="reset" class="act warn">↺ Нулирай</button>
+  </div>
+  <div class="steps" id="steps" aria-label="Последователност на изключването">
+   <div class="step"><strong>01</strong>Нормално</div><div class="step"><strong>02</strong>Късо съединение</div>
+   <div class="step"><strong>03</strong>50/51 · пуск</div><div class="step"><strong>04</strong>TRIP</div>
+   <div class="step"><strong>05</strong>QF изключва</div><div class="step"><strong>06</strong>АПВ 79*</div>
+   <div class="step"><strong>07</strong>Резултат</div>
+  </div>
+  <div id="explain" class="notice" role="status" aria-live="polite">При близка повреда 50P действа бързо, без преднамерено закъснение; при далечна може да действа 51P след настройвано време.</div>
+  <details class="extra-settings" id="extraSettings">
+   <summary>Допълнителни уставки, вид повреда и АПВ (79)</summary>
+   <div class="advanced-pad">
+    <p class="small">Тези настройки са учебни и не са предназначени за реално реле.</p>
+    <div class="settings">
+     <div class="ctl"><label for="faultR">Преходно съпротивление R<sub>п</sub> <output id="faultRVal">0 Ω</output></label><input id="faultR" type="range" min="0" max="100" step="5" value="0"></div>
+     <div class="ctl"><label for="i50">Токова отсечка 50P · I&gt;&gt; <output id="i50Val">1500 A</output></label><input id="i50" type="range" min="1000" max="4500" step="100" value="1500"></div>
+     <div class="ctl"><label for="i51">МТЗ 51P · I&gt; <output id="i51Val">300 A</output></label><input id="i51" type="range" min="150" max="900" step="25" value="300"></div>
+     <div class="ctl"><label for="delay51">Закъснение 51P (DT) <output id="delay51Val">0,7 s</output></label><input id="delay51" type="range" min="0.2" max="3" step="0.1" value="0.7"></div>
+     <div class="ctl"><label for="tms">Множител TMS (IEC SI) <output id="tmsVal">0,06</output></label><input id="tms" type="range" min="0.03" max="0.3" step="0.01" value="0.06"></div>
+     <div class="ctl" id="deadTimeCtl" hidden><label for="deadTime">Пауза на АПВ <output id="deadTimeVal">1,2 s</output></label><input id="deadTime" type="range" min="0.5" max="2.5" step="0.1" value="1.2"></div>
+    </div>
+    <div class="sectitle">Вид на повредата</div>
+    <div class="strip" role="group" aria-label="Вид повреда"><button class="on" data-kind="ll">Двуфазно L1–L2</button><button data-kind="three">Трифазно L1–L2–L3</button></div>
+    <div class="sectitle">Характеристика на 51P</div>
+    <div class="strip" role="group" aria-label="Времева характеристика"><button data-curve="dt" class="on">51P · определено време (DT)</button><button data-curve="si">51P · обратно зависима (SI)</button></div>
+    <div class="togglebar">
+     <label><input id="enable79" type="checkbox"> Разреши АПВ (79)</label>
+     <label><input id="temporary" type="checkbox" checked> Преходна повреда</label>
+     <label><input id="workBlock" type="checkbox"> Работа по линията — блокирано АПВ</label>
+     <label><input id="backfeed" type="checkbox"> ВЕИ/BESS — непроверено обратно напрежение</label>
+    </div>
+    <p class="small">* АПВ се изпълнява само при разрешен цикъл и изпълнени условия за безопасност.</p>
+   </div>
+  </details>
+ </div>
+</section>
+<aside class="block" aria-label="Наблюдения на защитата">
+ <div class="blockhead"><span>Какво се случва?</span><small>Ток · реле · QF</small></div>
+ <div class="aside">
+  <div class="status" id="status" role="status" aria-live="polite"><strong id="statusTitle">Нормална работа</strong><p id="statusText">QF е затворен. Токът е под уставките.</p></div>
+  <div class="qfrow"><b>Прекъсвач QF</b><span id="qfPill" class="qfpill">ЗАТВОРЕН</span></div>
+  <div class="kpis">
+   <div class="kpi"><small>Изчислен ток при к.с.</small><strong id="ikVal">2574 A</strong></div>
+   <div class="kpi"><small>Ток през ТТ в момента</small><strong id="measuredVal">125 A</strong></div>
+   <div class="kpi"><small>Защита, която действа</small><strong id="stageVal">50P</strong></div>
+   <div class="kpi"><small>От повреда до QF отворен</small><strong id="tripTimeVal">0,12 s</strong></div>
+  </div>
+  <div class="tech-summary">
+   <strong>50P · токова отсечка</strong>
+   <p>При голям ток изпраща TRIP без преднамерено времезакъснение.</p>
+   <strong>51P · максималнотокова защита</strong>
+   <p>При по-малък, но недопустим ток отчита време и след това изпраща TRIP.</p>
+  </div>
+  <div class="sectitle">Ток спрямо уставките</div>
+  <div class="meter" id="meter"><div class="fill" id="meterFill"></div><div class="mark" id="mark51"><span>I&gt;</span></div><div class="mark max" id="mark50"><span>I&gt;&gt;</span></div><div class="pointer" id="meterPointer"></div></div>
+  <p class="small" id="meterText">Висок ток → 50P.</p>
+  <details class="extra-settings">
+    <summary>Формула за изчисления ток</summary>
+    <div class="advanced-pad"><div class="formula" id="formulaBox">Iк ≈ Uн / |Zекв|</div></div>
+  </details>
+  <p class="small" style="margin-top:10px">Учебен модел. При работа по електропровода АПВ се блокира по установения оперативен ред.</p>
+ </div>
+</aside>
+</div>
+<details class="chart-details"><summary>Допълнителни графики: ток–разстояние и времедиаграма</summary><div class="chartgrid">
+ <section class="block chartcard"><div class="blockhead"><span>Ток на късо съединение спрямо разстоянието</span><small>20 kV · фазорен учебен модел</small></div><div class="pad"><svg id="distChart" viewBox="0 0 680 280" role="img" aria-label="Крива на тока спрямо разстоянието с уставки 50P и 51P"></svg><p class="small">По-далечната повреда има по-голям надлъжен импеданс. Разликата между праговете показва зоната, в която може да действа само 51P.</p></div></section>
+ <section class="block chartcard"><div class="blockhead"><span>Времедиаграма на тока и изключването</span><small>50P — без преднамерена пауза · 51P — със закъснение</small></div><div class="pad"><svg id="timeChart" viewBox="0 0 680 280" role="img" aria-label="Времедиаграма на фазния ток, TRIP и състоянието на прекъсвача QF"></svg><p class="small">Времето 50P включва примерна обработка и механично отваряне на QF. При разрешено АПВ диаграмата показва и повторното включване.</p></div></section>
+</div>
+</details>
+<div class="footer"><b>Методически бележки.</b> Параметри за примера: Z<sub>изт</sub> = (1,05 + j1,04) Ω, z<sub>л</sub> = (0,36 + j0,32) Ω/km, U<sub>н</sub> = 20 kV. При двуфазно к.с. приемаме Z<sub>1</sub>≈Z<sub>2</sub> и преходното съпротивление е включено във веригата между двете фази; при трифазно к.с. R<sub>п</sub> е условен фазен еквивалент. Не са отчетени точно всички токови трансформатори, насищане, подпори и други източници на мощност. Числата не са за реални уставки. <br>
+Източници: <a href="https://techdoc.relays.protection-control.abb/r/REF615-Product-Guide/5.0-FP1-IEC/en-US/Three-phase-non-directional-overcurrent-protection-PHxPTOC-main-settings" target="_blank" rel="noopener noreferrer">ABB REF615 — настройки на PHxPTOC</a> · <a href="https://techdoc.relays.protection-control.abb/r/REF615-Application-Manual/5.0-FP1-IEC/en-US/Supported-functions-in-REF615" target="_blank" rel="noopener noreferrer">ABB — функции PHLPTOC, PHIPTOC</a>. <br>© 2026 доцент д-р инж. Величко Атанасов · Учебна интерактивна анимация 2.10.1.</div>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const DATA={Un:20000,Zsr:1.05,Zsx:1.04,zr:.36,zx:.32,normalI:125,tFault:.12,tDetect:.045,t50Proc:.015,tBreaker:.075,tClose:.07,reset79:.7};
+let S={distance:5,Rf:0,kind:'ll',i50:1500,i51:300,delay51:.7,tms:.06,curve:'dt',enable79:false,temporary:true,workBlock:false,backfeed:false,deadTime:1.2,preset:'near'};
+let timeline=null, t=0, running=false,paused=false,finished=false,lastStamp=0,raf=null, speed=.33;
+const fmt=(n,d=0)=>Number(n).toLocaleString('bg-BG',{minimumFractionDigits:d,maximumFractionDigits:d});
+function byDist(d,Rf=S.Rf,kind=S.kind){const a=DATA.Zsr+DATA.zr*d,b=DATA.Zsx+DATA.zx*d;if(kind==='ll')return DATA.Un/Math.hypot(2*a+Rf,2*b);return DATA.Un/(Math.sqrt(3)*Math.hypot(a+Rf,b));}
+function t51At(I){if(I<S.i51)return Infinity;if(S.curve==='dt')return S.delay51;const m=I/S.i51;return .14*S.tms/(Math.pow(m,.02)-1);}
+function planning(){const I=byDist(S.distance), tripKind=I>=S.i50?'50P':(S.curve==='si'?I>S.i51*(1+1e-6):I>=S.i51)?'51P':null;
+ const fault=DATA.tFault, pickup=fault+DATA.tDetect, relayTrip=tripKind==='50P'?pickup+DATA.t50Proc:tripKind==='51P'?pickup+t51At(I):Infinity;
+ const opened=relayTrip+DATA.tBreaker; const autoAllowed=S.enable79&&!S.workBlock&&!S.backfeed;
+ const close=tripKind&&autoAllowed?opened+S.deadTime+DATA.tClose:Infinity;
+ const rePickup=close+DATA.tDetect, reTrip=tripKind==='50P'?rePickup+DATA.t50Proc:rePickup+t51At(I), reOpen=reTrip+DATA.tBreaker;
+ let end=!tripKind?2.45:!autoAllowed?opened+1.0:S.temporary?close+DATA.reset79+.3:reOpen+.8;
+ end=Math.max(2.1,end);
+ const markers=[0,fault,pickup];if(tripKind)markers.push(relayTrip,opened);if(autoAllowed&&tripKind)markers.push(close, S.temporary?close+.3:rePickup, S.temporary?close+DATA.reset79:reTrip);if(!S.temporary&&autoAllowed&&tripKind)markers.push(reOpen);
+ return{I,tripKind,fault,pickup,relayTrip,opened,autoAllowed,close,rePickup,reTrip,reOpen,end,markers:markers.filter(Number.isFinite).sort((a,b)=>a-b)};
+}
+function view(T,P){let phase='idle',qf=true,live=false,cur=DATA.normalI,stageIdx=0,action='';
+ if(!P||T<0)return{phase,qf,live,cur,stageIdx,action};
+ if(T<P.fault){phase='idle';}
+ else if(!P.tripKind){phase='unprotected';live=true;cur=P.I;stageIdx=2;}
+ else if(T<P.pickup){phase='fault';live=true;cur=P.I;stageIdx=1;}
+ else if(T<P.relayTrip){phase='pickup';live=true;cur=P.I;stageIdx=2;}
+ else if(T<P.opened){phase='trip';live=true;cur=P.I;stageIdx=3;}
+ else if(!P.autoAllowed){phase=S.enable79?(S.workBlock?'workBlocked':'backfeedBlocked'):'open';qf=false;cur=S.backfeed?0:0;stageIdx=4;}
+ else if(T<P.close){phase='dead';qf=false;cur=0;stageIdx=4;}
+ else if(S.temporary){phase=T<P.close+DATA.reset79?'restored':'success';qf=true;cur=DATA.normalI;stageIdx=T<P.close+DATA.reset79?5:6;}
+ else if(T<P.reTrip){phase='refault';qf=true;live=true;cur=P.I;stageIdx=5;}
+ else if(T<P.reOpen){phase='retrip';qf=true;live=true;cur=P.I;stageIdx=6;}
+ else {phase='lockout';qf=false;cur=0;stageIdx=6;}
+ return {phase,qf,live,cur,stageIdx,action};
+}
+const stageInfo={
+ idle:['Нормална работа','QF е затворен. Измерените фазни токове са под уставките.','ok'],
+ fault:['Възниква късо съединение','Фазният ток рязко нараства. Токовите трансформатори подават информация към цифровата защита.','error'],
+ pickup:['Пуск на защита','Токът е над уставката. За 51P се отмерва закъснението, а 50P няма преднамерено закъснение.','warn'],
+ trip:['Команда TRIP към QF','Релето подава команда за изключване. Прекъсвачът още има механично време за отваряне.','error'],
+ dead:['QF е отворен · пауза на АПВ','Защитата е отделила източника от извода. Следва разрешената пауза на автоматично повторно включване.','warn'],
+ open:['QF е отворен · АПВ е изключено','Защитата е изключила повредата. Не е разрешен автоматичен повторен опит.','warn'],
+ workBlocked:['АПВ блокирано — работа по линия','Безопасността изисква блокиране на автоматичното повторно включване по установения оперативен ред.','error'],
+ backfeedBlocked:['АПВ блокирано — възможно обратно напрежение','При ВЕИ/BESS изводът може да остане под напрежение. Нужни са подходящи блокировки и проверки преди включване.','error'],
+ restored:['АПВ включва · захранването е възстановено','Повредата е преходна и е изчезнала. QF се е затворил след паузата.','ok'],
+ success:['Успешно АПВ','След възстановяване на готовността автоматиката може да изпълни следващ независим цикъл според проекта.','ok'],
+ refault:['Повредата продължава след АПВ','Повторното включване е неуспешно. Отново протича токът на късо съединение.','error'],
+ retrip:['Повторна команда TRIP','Защитата отново изключва. След разрешения брой опити АПВ преминава в окончателна блокировка.','error'],
+ lockout:['Неуспешно АПВ · окончателно изключване','QF остава отворен. Изисква се експлоатационен анализ и действия по установения ред.','error'],
+ unprotected:['Токът не достига уставките','При този високoомен дефект моделът не формира пуск на 50P или 51P. QF остава затворен — проверката на чувствителността е задължителна.','warn']
+};
+function pole(cx){let cross='';for(let i=0;i<8;i++){const y=205+i*31, half=8+i*1.55,next=8+(i+1)*1.55;cross+=`<path d="M${-half} ${y}L${next} ${y+31}M${half} ${y}L${-next} ${y+31}" stroke="#627d89" stroke-width="2" fill="none"/><path d="M${-half} ${y}H${half}" stroke="#7f99a5" stroke-width="1.4"/>`;}
+ let arms='';for(let i=0;i<3;i++){let y=169+i*94;arms+=`<g><path d="M-6 ${y-16}H36L30 ${y-10}H-1Z" fill="url(#steel)" stroke="#557585" stroke-width="1.4"/><path d="M3 ${y+2}L33 ${y-11}" stroke="#71909f" stroke-width="2.2"/><path d="M28 ${y-10}V${y-1}" stroke="#6e8292" stroke-width="2.2"/>${[0,1,2,3].map(j=>`<path d="M${18-j*.4} ${y-5+j*4}Q28 ${y-9+j*4} 38 ${y-5+j*4}L33 ${y-2+j*4}Q28 ${y-1+j*4} 23 ${y-2+j*4}Z" fill="#9c725e" stroke="#694e47" stroke-width=".6"/>`).join('')}</g>`;}
+ return `<g transform="translate(${cx} 0)"><ellipse cx="0" cy="465" rx="34" ry="7" fill="#607e8a" opacity=".15"/><path d="M-23 459H23L30 468H-30Z" fill="#d5dedf" stroke="#90a5b1"/><path d="M-8 145L-21 460H21L8 145Z" fill="url(#steel)" stroke="#4a6878" stroke-width="2.5"/><path d="M8 145L13 144L27 458L21 460Z" fill="#86a1af" stroke="#526c7c" stroke-width="1.7"/><path d="M-8 145L-21 460M8 145L21 460M13 144L27 458" fill="none" stroke="#627e8c" stroke-width="3.1"/>${cross}${arms}<path d="M-9 146V138H9V146" fill="none" stroke="#567182" stroke-width="2"/></g>`;
+}
+function setGeom(){let d=S.distance;let x=425+675*d/60;let param=(x-425)/675;let sag= (base,drop)=>base+2*drop*param*(1-param);let ya=sag(169,39),yb=sag(263,37),yc=sag(357,28);
+ $('distGuide').setAttribute('d',`M${x} 117V458`);$('distanceChipBox').setAttribute('x',x-55);$('distanceChip').setAttribute('x',x);$('distanceChip').textContent=`x = ${d} km`;
+ $('faultLeg').setAttribute('d',S.kind==='ll'?`M${x} ${ya}L${x} ${yb}`:`M${x} ${ya}L${x} ${yc}`);
+ let ymid=(ya+yb)/2;let dArc=`M${x-4} ${ymid-18}L${x+11} ${ymid-6}L${x-8} ${ymid+9}L${x+5} ${ymid+22}`;
+ $('faultArc').setAttribute('d',dArc);$('faultArcInner').setAttribute('d',dArc);$('faultBadgeBg').setAttribute('x',Math.min(932,Math.max(426,x-80)));$('faultBadgeText').setAttribute('x',Math.min(1014,Math.max(508,x+2)));
+ $('faultBadgeText').textContent=S.kind==='ll'?'КЪСО L1–L2':'ТРИФАЗНО К.С.';
+}
+function updateControls(){for(const id of ['distance','faultR','i50','i51','delay51','tms','deadTime'])$(id).value=S[id==='faultR'?'Rf':id];
+ const outs={distanceVal:S.distance+' km',faultRVal:S.Rf+' Ω',i50Val:S.i50+' A',i51Val:S.i51+' A',delay51Val:fmt(S.delay51,1)+' s',tmsVal:fmt(S.tms,2),deadTimeVal:fmt(S.deadTime,1)+' s'};
+ for(const [id,val] of Object.entries(outs))$(id).textContent=val;
+ for(const id of ['enable79','temporary','workBlock','backfeed'])$(id).checked=S[id];$('deadTimeCtl').hidden=!S.enable79;
+ document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('active',b.dataset.preset===S.preset));
+ document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('on',b.dataset.kind===S.kind));
+ document.querySelectorAll('[data-curve]').forEach(b=>b.classList.toggle('on',b.dataset.curve===S.curve));
+ document.querySelector('[for="delay51"]').childNodes[0].textContent=S.curve==='dt'?'Закъснение 51P (DT) ':'Закъснение DT (неактивно) ';
+ $('delay51').disabled=S.curve!=='dt';$('tms').disabled=S.curve!=='si';
+}
+function updateMeter(P,V){const max=5000,relative=n=>Math.min(100,n/max*100);
+ $('mark50').style.left=relative(S.i50)+'%';$('mark51').style.left=relative(S.i51)+'%';$('meterFill').style.width=relative(V.cur)+'%';$('meterPointer').style.left=relative(V.cur)+'%';
+ $('meterText').textContent=`Ток в началото на повредата: ${fmt(P.I)} A · I>> = ${fmt(S.i50)} A · I> = ${fmt(S.i51)} A.`;
+}
+function relayState(id,label,cls){
+ const shortened=label.replace('TRIP · ЗАПИС','TRIP').replace('ОТЧИТА ВРЕМЕ','ТАЙМЕР').replace('БЛОКИРАНО','БЛОК').replace('ИЗКЛЮЧЕНА','ИЗКЛ.');
+ $('state'+id).textContent=shortened;
+ $('lamp'+id).setAttribute('class','svg-lamp '+(cls||''));
+}
+function render(){const P=timeline||planning(),V=timeline?view(t,P):view(-1,P);const phase=V.phase,info=stageInfo[phase];
+ const relayTrip=phase==='trip'||phase==='retrip';const pickup=V.live&&(t>=P.pickup);const pick50=pickup&&P.I>=S.i50;const pick51=pickup&&P.I>=S.i51;
+ const latched50=!!timeline&&P.tripKind==='50P'&&t>=P.relayTrip;
+ const latched51=!!timeline&&P.tripKind==='51P'&&t>=P.relayTrip;
+ relayState('50',latched50?(relayTrip?'TRIP':'TRIP · ЗАПИС'):pick50?'ПУСК':'ГОТОВА',latched50?'red':pick50?'amber':'');
+ relayState('51',latched51?(relayTrip?'TRIP':'TRIP · ЗАПИС'):pick51?(P.tripKind==='51P'?'ОТЧИТА ВРЕМЕ':'ПУСК'):'ГОТОВА',latched51?'red':pick51?'amber':'');
+ const no79=S.enable79?'ГОТОВА':'ИЗКЛЮЧЕНА';
+ const val79=['dead'].includes(phase)?'ПАУЗА':['workBlocked','backfeedBlocked','lockout'].includes(phase)?'БЛОКИРАНО':['restored','success'].includes(phase)?'УСПЕШНО':['refault','retrip'].includes(phase)?'ОПИТ':'ГОТОВА';
+ relayState('79',S.enable79?val79:no79,S.enable79?(val79==='БЛОКИРАНО'?'red':val79==='ПАУЗА'||val79==='ОПИТ'?'amber':''):'off');
+ $('ikVal').textContent=fmt(P.I)+' A';$('measuredVal').textContent=fmt(V.cur)+' A';$('stageVal').textContent=P.tripKind||'НЯМА';$('tripTimeVal').textContent=P.tripKind?fmt(P.opened-P.fault,3)+' s':'—';
+ $('statusTitle').textContent=info[0];$('statusText').textContent=info[1];$('status').className='status '+(info[2]==='error'?'error':info[2]==='warn'?'warn':'');
+ $('qfPill').textContent=V.qf?'ЗАТВОРЕН':'ОТВОРЕН';$('qfPill').className='qfpill '+(V.qf?'':'open');
+ $('signalTrip').style.opacity=(phase==='trip'||phase==='retrip')?'1':'0';
+ $('breakerBlade').setAttribute('d',V.qf?'M285 322H332':'M285 322L333 297');$('breakerBlade').setAttribute('stroke',V.qf?'#239b6d':'#c44c42');
+ $('qfLabelSvg').textContent=V.qf?'ЗАТВОРЕН':'ОТВОРЕН';$('qfLabelSvg').setAttribute('fill',V.qf?'#20855f':'#bd443b');
+ $('scene').setAttribute('class',(V.qf?'':'qf-open')+' '+(paused?'halt':''));$('faultOverlay').setAttribute('visibility',V.live?'visible':'hidden');$('liveArrow').style.display=V.qf?'inline':'none';
+ $('svgRunLabel').textContent=phase==='idle'?'Нормален товар':phase==='unprotected'?'Повреда · няма TRIP':V.live?'Iк = '+fmt(P.I)+' A':V.qf?'Захранването е възстановено':'QF е отворен';
+ $('svgRunLabel').setAttribute('fill',V.live?'#b64039':V.qf?'#207b65':'#985d37');$('simClock').textContent='t = '+fmt(t,2)+' s';
+ const steps=$('steps').children;for(let i=0;i<steps.length;i++){steps[i].className='step';if(timeline){if(i<V.stageIdx)steps[i].classList.add('done');if(i===V.stageIdx)steps[i].classList.add('active');if(['lockout','workBlocked','backfeedBlocked','unprotected'].includes(phase)&&i===V.stageIdx)steps[i].classList.add('failed');}}
+ updateMeter(P,V);updateFormula(P);drawDistanceChart(P);drawTimeChart(P,t);$('pause').textContent=paused?'▶ Продължи':'⏸ Пауза';
+}
+function updateFormula(P){let str='';let Zr=DATA.Zsr+DATA.zr*S.distance,Zx=DATA.Zsx+DATA.zx*S.distance;
+ if(S.kind==='ll')str=`<strong>Двуфазно к.с. L1–L2</strong><div>I<sub>к,2ф</sub> ≈ U<sub>н</sub> / |2(Z<sub>изт</sub> + Z<sub>л</sub>) + R<sub>п</sub>|</div>`;
+ else str=`<strong>Трифазно к.с.</strong><div>I<sub>к,3ф</sub> ≈ U<sub>н</sub> / (√3 · |Z<sub>изт</sub> + Z<sub>л</sub> + R<sub>п</sub>|)</div>`;
+ str+=`<div>Z<sub>изт</sub> + Z<sub>л</sub> = ${fmt(Zr,2)} + j${fmt(Zx,2)} Ω; &nbsp; x = ${S.distance} km.</div><div><b>I<sub>к</sub> ≈ ${fmt(P.I,1)} A</b> → ${P.tripKind||'няма пуск'}</div>`;
+ if(P.tripKind==='51P')str+=`<div>51P: ${S.curve==='dt'?'t₅₁ = '+fmt(S.delay51,2)+' s':'t₅₁ = 0,14·TMS / [(I/I>)^0,02 − 1] = '+fmt(t51At(P.I),2)+' s'}.</div>`;
+ str+=`<div class="small">Зададените Z и времената са учебни. Токът намалява при нарастване на x и Rп. Реалната защита изисква селективност, проверка на ТТ и точен мрежов модел.</div>`;
+ $('formulaBox').innerHTML=str;
+}
+function chartBase(title){return `<rect width="680" height="280" fill="#fff"/><g stroke="#e8eff3" stroke-width="1">${[0,1,2,3,4].map(i=>`<path d="M62 ${34+i*46}H657"/>`).join('')}</g><path d="M62 34V218H657" stroke="#809cae" stroke-width="2" fill="none"/><text x="22" y="23" font-size="12" font-weight="750" fill="#587183">A</text><text x="658" y="242" font-size="12" fill="#567280" text-anchor="end">${title}</text>`;}
+function drawDistanceChart(P){let max=4500,plot=(x,y)=>[62+(x/60)*595,218-(y/max)*184];let pts=[];for(let d=0;d<=60;d+=.5){let [px,py]=plot(d,Math.min(max,byDist(Math.max(.01,d))));pts.push(`${px.toFixed(1)},${py.toFixed(1)}`)}
+ const y50=plot(0,S.i50)[1],y51=plot(0,S.i51)[1],x=plot(S.distance,P.I)[0],y=plot(S.distance,P.I)[1];
+ let svg=chartBase('km')+`<line x1="62" y1="${y50}" x2="657" y2="${y50}" stroke="#c04c43" stroke-width="2" stroke-dasharray="7 6"/><line x1="62" y1="${y51}" x2="657" y2="${y51}" stroke="#ce9b3b" stroke-width="2" stroke-dasharray="7 6"/><polyline points="${pts.join(' ')}" fill="none" stroke="#246d9a" stroke-width="3.5"/><line x1="${x}" y1="34" x2="${x}" y2="218" stroke="#63879e" stroke-dasharray="4 6" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="7" fill="#bc4742" stroke="#fff" stroke-width="2.5"/>`;
+ svg+=`<text x="67" y="${Math.max(29,y50-6)}" font-size="12" font-weight="800" fill="#b94a42">50P · I&gt;&gt;</text><text x="67" y="${y51-7}" font-size="12" font-weight="800" fill="#ad8137">51P · I&gt;</text><text x="${Math.min(567,x+12)}" y="${Math.max(37,y-11)}" font-size="13" font-weight="850" fill="#944339">${fmt(P.I)} A</text>`;
+ [0,15,30,45,60].forEach(d=>svg+=`<text x="${plot(d,0)[0]}" y="237" text-anchor="middle" font-size="11" fill="#5b7485">${d}</text>`);[0,1000,2000,3000,4000].forEach(v=>svg+=`<text x="55" y="${plot(0,v)[1]+4}" text-anchor="end" font-size="11" fill="#6b7c88">${v}</text>`);
+ $('distChart').innerHTML=svg;
+}
+function drawTimeChart(P,T){let maxT=Math.max(P.end,1.2),maxI=Math.max(1500,S.i50,P.I*1.12),tx=t=>62+Math.min(1,t/maxT)*595,ty=i=>218-Math.min(i/maxI,1)*184;
+ const knots=[{t:0,i:DATA.normalI},{t:P.fault-0.0001,i:DATA.normalI},{t:P.fault,i:P.I}];
+ if(P.tripKind){knots.push({t:P.opened-.0001,i:P.I},{t:P.opened,i:0});if(P.autoAllowed){knots.push({t:P.close-.0001,i:0},{t:P.close,i:S.temporary?DATA.normalI:P.I});if(!S.temporary){knots.push({t:P.reOpen-.0001,i:P.I},{t:P.reOpen,i:0})}}}
+ knots.push({t:maxT,i:P.tripKind?(P.autoAllowed&&S.temporary?DATA.normalI:0):P.I});
+ const pts=knots.map(o=>`${tx(Math.max(0,o.t)).toFixed(1)},${ty(o.i).toFixed(1)}`).join(' ');
+ let svg=chartBase('s')+`<polyline points="${pts}" stroke="#2b7eac" stroke-width="3.4" fill="none"/>`;
+ if(P.tripKind){svg+=`<line x1="${tx(P.relayTrip)}" y1="34" x2="${tx(P.relayTrip)}" y2="218" stroke="#c94c41" stroke-dasharray="6 5"/><line x1="${tx(P.opened)}" y1="34" x2="${tx(P.opened)}" y2="218" stroke="#b98b3e" stroke-dasharray="6 5"/>`;
+ svg+=`<text x="${Math.max(80,tx(P.relayTrip)+5)}" y="38" font-size="12" fill="#ad453d" font-weight="800">TRIP</text>`;
+ if(P.autoAllowed)svg+=`<line x1="${tx(P.close)}" y1="34" x2="${tx(P.close)}" y2="218" stroke="#2b9469" stroke-dasharray="6 5"/><text x="${Math.min(601,tx(P.close)+4)}" y="54" font-size="12" fill="#2b9469" font-weight="800">79</text>`;}
+ svg+=`<line x1="${tx(T)}" y1="30" x2="${tx(T)}" y2="220" stroke="#586c7a" stroke-width="2" opacity=".65"/><circle cx="${tx(T)}" cy="${ty(view(T,P).cur)}" r="5" fill="#ce423d" stroke="#fff" stroke-width="2"/>`;
+ for(let j=0;j<=4;j++){let v=maxI*j/4;svg+=`<text x="55" y="${ty(v)+4}" font-size="11" text-anchor="end" fill="#607785">${fmt(v)}</text>`;let t0=maxT*j/4;svg+=`<text x="${tx(t0)}" y="236" font-size="11" text-anchor="middle" fill="#607785">${fmt(t0,1)}</text>`}
+ $('timeChart').innerHTML=svg;
+}
+function reset(){if(raf)cancelAnimationFrame(raf);raf=null;running=false;paused=false;finished=false;lastStamp=0;timeline=null;t=0;render();}
+function start(){if(raf)cancelAnimationFrame(raf);timeline=planning();running=true;paused=false;finished=false;lastStamp=0;t=0;render();raf=requestAnimationFrame(tick);}
+function tick(ms){if(!running||paused){raf=null;return;}if(!lastStamp)lastStamp=ms;const dt=Math.min(.09,(ms-lastStamp)/1000);lastStamp=ms;t+=dt*speed;if(t>=timeline.end){t=timeline.end;running=false;finished=true;raf=null;}render();if(running)raf=requestAnimationFrame(tick);}
+function pause(){if(!timeline||finished)return;paused=!paused;lastStamp=0;if(!paused){running=true;if(!raf)raf=requestAnimationFrame(tick);}render();}
+function nextStep(){if(!timeline){timeline=planning();running=false;paused=true;t=0;}else{running=false;paused=true;if(raf)cancelAnimationFrame(raf);raf=null;const next=timeline.markers.find(m=>m>t+.001);t=next===undefined?timeline.end:Math.min(timeline.end,next+.003)}render();}
+function change(id, val){S[id==='faultR'?'Rf':id]=val;S.preset='custom';reset();}
+function preset(name){S.preset=name;Object.assign(S,{near:{distance:5,Rf:0,kind:'ll'},far:{distance:45,Rf:0,kind:'ll'},resistance:{distance:45,Rf:80,kind:'ll'},three:{distance:5,Rf:0,kind:'three'}}[name]);reset();updateControls();setGeom();render();}
+for(const id of ['distance','faultR','i50','i51','delay51','tms','deadTime']){ $(id).addEventListener('input',e=>{change(id,parseFloat(e.target.value));updateControls();setGeom();render()});}
+for(const id of ['enable79','temporary','workBlock','backfeed'])$(id).addEventListener('change',e=>{change(id,e.target.checked);updateControls();render()});
+for(const b of document.querySelectorAll('[data-preset]'))b.addEventListener('click',()=>preset(b.dataset.preset));
+for(const b of document.querySelectorAll('[data-kind]'))b.addEventListener('click',()=>{change('kind',b.dataset.kind);updateControls();setGeom();render()});
+for(const b of document.querySelectorAll('[data-curve]'))b.addEventListener('click',()=>{change('curve',b.dataset.curve);updateControls();render()});
+$('start').addEventListener('click',start);$('pause').addEventListener('click',pause);$('reset').addEventListener('click',()=>{reset();updateControls()});$('next').addEventListener('click',nextStep);
+$('steelTowers').innerHTML=pole(645)+pole(988);
+updateControls();setGeom();render();
+})();
+</script>
+</body>
+</html>

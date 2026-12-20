@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="author" content="доцент д-р инж. Величко Атанасов"/>
+<meta name="description" content="Интерактивен инженерен учебен модел на автоматично повторно включване АПВ (ANSI 79) на въздушни изводи СН – дъга, изключване, възстановяване на въздуха, успешен и неуспешен цикъл, четири режима на неутралата."/>
+<title>Анимация 2.9 · АПВ, йонизация и пробив по изолатор на ВЛ СН</title>
+<style>
+:root {--navy:#132e45;--navy2:#1d4660;--blue:#1977a3;--cyan:#148dbb;--green:#148357;--amber:#bd7a14;--red:#c52e3b;--muted:#607080;--line:#d3dfe7;--pale:#f4f8fa;--ink:#1a303e;}
+*{box-sizing:border-box}html{scroll-behavior:smooth} body{margin:0;background:#eaf1f5;color:var(--ink);font:14px/1.49 "Segoe UI",system-ui,Arial,sans-serif;}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #ffbc49;outline-offset:3px}
+.topbar{background:linear-gradient(110deg,#133048,#235774);color:white;padding:18px max(18px,calc((100vw - 1540px)/2));border-bottom:4px solid #3aa1c7}.topbar .eyebrow{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;opacity:.84;font-weight:750}.topbar h1{font-size:clamp(22px,2.1vw,31px);margin:3px 0;letter-spacing:-.3px}.topbar p{margin:3px 0 0;color:#d9ecf4;font-size:13px}
+main{max-width:1570px;margin:auto;padding:14px 16px 30px}.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}.modebtn{border:1px solid #bdcdd8;border-radius:10px;padding:12px 12px 10px;text-align:left;background:#fff;min-height:77px;color:#254255}.modebtn b{display:block;font-size:14px}.modebtn small{display:block;font-size:11.5px;color:#657b89;margin-top:3px}.modebtn.active{border:2px solid #1582b0;background:#ebf8ff;padding:11px 11px 9px;box-shadow:0 2px 8px #197eaa1a}
+.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(330px,.86fr);gap:12px;align-items:stretch}.panel{background:#fff;border:1px solid #d5e0e7;border-radius:12px;box-shadow:0 2px 7px #36536b08;overflow:hidden}.panel-heading{padding:11px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;background:#f8fbfd}.panel-heading b{font-size:15px}.panel-heading small{font-size:12px;color:#617788}
+.scene{background:#e8f4fa;position:relative;flex:1;display:block}.layout>.panel:first-child{display:flex;flex-direction:column}.layout>.panel:first-child .scenebar{flex:none}.scene svg{display:block;width:100%;height:auto}.scenebar{padding:9px 13px;background:#f8fbfd;border-top:1px solid #d5e4ec;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px}.note-mini{color:#667c8b}
+.statusdot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#20a26c;vertical-align:-1px;margin-right:6px;box-shadow:0 0 0 3px #23ac7030}.statusdot.red{background:#d53446;box-shadow:0 0 0 4px #d5344622}.statusdot.amber{background:#e4a126;box-shadow:0 0 0 3px #e4a12628}.tag{border:1px solid #d1dce4;padding:3px 8px;border-radius:7px;background:#fff;color:#2c5367;font-size:12px;font-weight:650}
+.controlpad{padding:12px 14px}.controlpad h2{font-size:13px;color:#1a4a65;margin:1px 0 10px;text-transform:uppercase;letter-spacing:.5px}.ctlgroup{margin-bottom:13px;padding-bottom:12px;border-bottom:1px solid #e8eff3}.ctlgroup:last-child{border:0}.ctl-label{display:block;font-weight:730;margin-bottom:6px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.opt{padding:10px 6px;border:1px solid #c6d6e0;border-radius:8px;background:#fff;text-align:center;color:#284358;min-height:45px;font-weight:650}.opt.chosen{color:#095679;border-color:#1b85af;background:#e8f6fc;box-shadow:inset 0 0 0 1px #1981ad}.opt.sub{font-size:12px;min-height:40px}
+.range{width:100%;accent-color:#147da5;cursor:pointer}.rangehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;gap:10px}.rangehead b{font-size:13px}.rangehead output{font-weight:770;color:#0d658e;font-variant-numeric:tabular-nums}.rangeends{display:flex;justify-content:space-between;color:#80909d;font-size:10px;margin-top:-3px}.checkline{display:flex;align-items:flex-start;gap:9px;margin-top:9px;cursor:pointer}.checkline input{accent-color:#177ca6;width:18px;height:18px;margin:2px 0 0}.checkline span{line-height:1.35}.help{font-size:11.7px;color:#667783;margin:5px 0 0}
+.actionrow{display:flex;gap:7px;flex-wrap:wrap}.action{border-radius:8px;border:1px solid #b8cbd7;background:#f6fafc;color:#214a62;padding:10px 14px;font-weight:730;min-width:80px}.action.primary{background:#126b94;border-color:#126b94;color:white}.action.danger{border-color:#d4a0a4;color:#a52d39;background:#fff6f5}.action:disabled{opacity:.55;cursor:not-allowed}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.kpi{padding:12px 14px;background:white;border-radius:10px;border:1px solid #d3dfe7;min-height:80px}.kpi small{display:block;color:#6b7b87;font-size:11.5px;margin-bottom:4px}.kpi strong{display:block;font-size:17px;font-variant-numeric:tabular-nums}.kpi .green{color:#0a815b}.kpi .red{color:#ca3242}.kpi .amber{color:#a76a0e}
+.lower{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);gap:12px}.inner{padding:14px 16px}.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.step{border:1px solid #d9e3ea;border-radius:9px;background:#f8fafc;padding:9px 7px;text-align:center;min-height:83px;transition:background .15s}.stepnum{border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;width:23px;height:23px;background:#e2ebf1;color:#45616f;font-size:12px;font-weight:800}.step .stepname{font-size:11.5px;line-height:1.2;font-weight:650}.step.past{border-color:#b4d7e4;background:#eaf5fa}.step.past .stepnum{background:#79b8d2;color:white}.step.active{border-color:#137cad;background:#ddf0fa}.step.active .stepnum{background:#1380ac;color:white;box-shadow:0 0 0 4px #1688b92a}.step.failed{border-color:#e4adb2;background:#fff0f1}.step.failed .stepnum{background:#ce3b4b;color:white}
+.message{padding:12px 14px;margin-top:11px;border-radius:8px;border-left:4px solid #187caa;background:#ecf6fb;min-height:72px}.message b{display:block;margin-bottom:3px}.message.error{background:#fff0f1;border-left-color:#cd3244}.message.ok{background:#ecf9f1;border-left-color:#1a9666}.message.warn{background:#fff8e9;border-left-color:#db9718}
+.phys{display:grid;grid-template-columns:1fr 1fr;gap:10px}.phys .tile{padding:11px;border:1px solid #d8e4ed;border-radius:9px;background:#f9fbfd}.phys .tile b{display:block;color:#315064;margin-bottom:5px}.phys .tile div{font-size:12.5px}.small-cite{font-size:11px;color:#687d8b;margin-top:12px}.small-cite a{color:#166c95}
+footer{color:#617887;font-size:11.5px;line-height:1.4;padding-top:14px}
+
+/* АПВ 2.9: изолаторен пробив вместо механично люлеещ се мост */
+.wiring-banner{padding:9px 16px 3px;border-top:1px solid #d5e4ec;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.wiring-banner strong{font-size:13px;color:#23455a}.wiring-banner span{font-size:11.5px;color:#647987}
+.connection{display:block;width:100%;height:auto;background:#fff;max-height:210px;border-bottom:1px solid #d3e2ea}
+.connection text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+#bridgeCableOuter{stroke:#5a6672;stroke-width:11;fill:none;stroke-linecap:round}
+#bridgeCableCore{stroke:#be5143;stroke-width:7;fill:none;stroke-linecap:round}
+#bridgeCableStrand{stroke:#efb28b;stroke-width:1.8;fill:none;stroke-linecap:round;opacity:.8}
+#bridgeGap{stroke:#5a95b3;stroke-width:1.8;stroke-dasharray:3 5;opacity:.78}
+#bridgeEnd{fill:#df6c48;stroke:#654e46;stroke-width:2}
+#groundPoint{fill:#526f7e;stroke:#fff;stroke-width:1.5}
+#bridgeWind{opacity:.7}
+#bridgeWind path{stroke:#3583a0;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-dasharray:7 8}
+#bridgeWind path:nth-child(1){animation:breeze 2.4s linear infinite}
+#bridgeWind path:nth-child(2){animation:breeze 2.4s .6s linear infinite}
+#bridgeWind path:nth-child(3){animation:breeze 2.4s 1.2s linear infinite}
+#bridgeClamp{stroke:#7d7e82;stroke-width:4;fill:#d7e0e6}
+#bridgeEndGlow{fill:none;stroke:#ffb034;stroke-width:4;opacity:0}
+.svg-live #bridgeEndGlow{opacity:1;filter:url(#glowArc)}
+.svg-dead #bridgeWind{opacity:.4}
+#neutralDevicePath{stroke-linejoin:round}
+#miniHV,#miniStar,#miniDelta{stroke:#3e647d;stroke-width:2.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px){.connection{max-height:none}.wiring-banner{padding:8px 10px 4px}}
+
+/* SVG state overlay */
+#arcGroup{opacity:0;transition:opacity .15s;pointer-events:none}#gasCloud{opacity:0;transition:opacity .25s}#airFlow{opacity:0;transition:opacity .3s}#energizedCircuit{opacity:1;transition:opacity .16s}#poleJumper{opacity:1}#brokenInsulator{opacity:0;transition:opacity .2s}#tripLine{stroke:#1b95aa;stroke-dasharray:6 6;opacity:.8}
+.svg-live #arcGroup{opacity:1}.svg-cooling #gasCloud{opacity:.4}.svg-cooling #airFlow,.svg-dead #airFlow{opacity:1}.svg-live #gasCloud{opacity:1}.svg-insulator #brokenInsulator{opacity:1}.svg-dead #energizedCircuit{opacity:.17}.svg-dead #flowDots{opacity:0}.svg-dead #breakerJaw{transform:rotate(-31deg)}#breakerJaw{transition:transform .13s;transform-origin:343px 215px}.svg-dead #breakerBlades .phase-jaw{transform:rotate(-32deg)}#breakerBlades .phase-jaw{transition:transform .13s;transform-box:fill-box;transform-origin:left center}
+.svg-alarm #relayLight{fill:#e2a025;filter:url(#glowAmber)}.svg-trip #relayLight{fill:#df3549;filter:url(#glowRed)}.svg-normal #relayLight{fill:#16ab70}.svg-wait #arLight{fill:#edb02b;filter:url(#glowAmber)}.svg-success #arLight{fill:#26b36e}.svg-lockout #arLight{fill:#e03545;filter:url(#glowRed)}.svg-normal #arLight{fill:#268bad}
+#arcBolt{animation:flicker .12s infinite alternate;transform-origin:center}#ionParticles circle{animation:bubble 1s linear infinite}#ionParticles circle:nth-child(2){animation-delay:.26s}#ionParticles circle:nth-child(3){animation-delay:.49s}#ionParticles circle:nth-child(4){animation-delay:.74s}#airFlow path{animation:breeze 1.6s linear infinite}#airFlow path:nth-child(2){animation-delay:.4s}#airFlow path:nth-child(3){animation-delay:.8s}#flowDots circle{animation:moveFlow 3s linear infinite}#flowDots circle:nth-child(2){animation-delay:.6s}#flowDots circle:nth-child(3){animation-delay:1.2s}#flowDots circle:nth-child(4){animation-delay:1.8s}
+@keyframes flicker{0%{opacity:.65;filter:brightness(.9)}100%{opacity:1;filter:brightness(1.7)}}@keyframes bubble{0%{opacity:0;transform:translate(0,0)}30%{opacity:1}100%{opacity:0;transform:translate(33px,-58px)}}@keyframes breeze{from{stroke-dashoffset:70;opacity:0}40%{opacity:1}to{stroke-dashoffset:0;opacity:0}}@keyframes moveFlow{0%{transform:translateX(-50px);opacity:0}15%{opacity:1}90%{opacity:1}100%{transform:translateX(860px);opacity:0}}
+@media (max-width:1130px){.layout{grid-template-columns:1fr}.lower{grid-template-columns:1fr}.controlpad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.controlpad h2{grid-column:1/-1}.ctlgroup{margin-bottom:6px}.scenebar{align-items:flex-start}}
+@media(max-width:700px){main{padding:10px}.modes{grid-template-columns:repeat(2,1fr)}.controlpad{display:block}.kpis{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(3,1fr)}.phys{grid-template-columns:1fr}.topbar{padding:16px}}
+@media(prefers-reduced-motion:reduce){#arcBolt,#ionParticles circle,#airFlow path,#flowDots circle{animation:none}}
+
+/* Изглед за преходен пробив и йонизация: няма механичен проводников мост. */
+#poleJumper,#bridgeGap,#bridgeWind,#bridgeEndGlow{display:none!important}
+#insulatorFlashover{pointer-events:none}
+#fieldArcs{transition:opacity .28s}
+#surgeSymbol{transition:opacity .13s}
+#ionFocus,#noIonFocus{transition:opacity .25s}
+#ionFocus circle{animation:bubble .95s infinite alternate;transform-box:fill-box;transform-origin:center}
+#ionFocus circle:nth-child(2n){animation-delay:.26s}
+#flashoverDetail{pointer-events:none}
+@media (prefers-reduced-motion:reduce){#ionFocus circle{animation:none}}
+
+/* Влажност: видим учебен праг, без автоматично превключване на режима на защитата. */
+.humidstatus{margin-top:8px;padding:8px 10px;border-radius:7px;border:1px solid #bdd8e6;background:#f2f8fc;color:#28566b;font-size:12px;line-height:1.45;font-weight:650}
+.humidstatus.wet{border-color:#e4be84;background:#fff8e9;color:#875b25}
+.humidstatus.active{border-color:#e4a6a6;background:#fff2f0;color:#9e363b}
+#moistureDrops{opacity:0;transition:opacity .3s;pointer-events:none}
+#moistureDrops .droplet{fill:#4ba4d0;stroke:#e5faff;stroke-width:1.1}
+#humidity:focus-visible{outline:3px solid #257ba3;outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="eyebrow">Експлоатация на разпределителните мрежи · Учебна анимация 2.9</div>
+<h1>Автоматично повторно включване (АПВ · ANSI 79)</h1>
+<p>Електропровод средно напрежение · изключване от защита · възстановяване на въздушната изолация · повторно включване</p></header>
+<main>
+<div class="modes" role="group" aria-label="Режим на неутралата">
+<button class="modebtn active" data-mode="r"><b>Активно съпротивление</b><small>20 kV · неутрала през Rₙ</small></button>
+<button class="modebtn" data-mode="l"><b>Петерсенова бобина</b><small>20 kV · компенсирана неутрала</small></button>
+<button class="modebtn" data-mode="iso"><b>Изолирана неутрала</b><small>20 kV · без неутрален елемент</small></button>
+<button class="modebtn" data-mode="zig"><b>Изкуствен звезден център</b><small>10 kV · ИЗЦ + Rₙ</small></button>
+</div>
+<section class="layout">
+<div class="panel">
+<div class="panel-heading"><b>Инженерна схема на извод СН и преходен въздушен пробив</b><small id="sceneMode">110/20 kV · въздушен извод</small></div>
+<div class="scene">
+<svg id="scheme" class="svg-normal" viewBox="0 0 1340 690" role="img" aria-label="Подстанция, трифазен електропровод с прекъсвач QF, релета 50N 51N 67N и АПВ 79, преходен пробив по изолатор L1 към заземена траверса и дъга">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7f6fc"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="cloudgrad" x1="0" x2="1"><stop stop-color="#c6d0d5" stop-opacity=".75"/><stop offset="1" stop-color="#8d9ba4" stop-opacity=".28"/></linearGradient>
+<filter id="glowRed" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glowAmber" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glowArc" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="field" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M0 18 L18 0" stroke="#d6e6ef" opacity=".55" stroke-width=".6"/></pattern>
+
+<linearGradient id="steelBright" x1="0" y1="0" x2="1" y2=".8"><stop offset="0" stop-color="#f9fcff"/><stop offset=".5" stop-color="#b5c5ce"/><stop offset="1" stop-color="#6c8597"/></linearGradient>
+<linearGradient id="latticeFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4edf1"/><stop offset=".40" stop-color="#a9bfcb"/><stop offset="1" stop-color="#8fa6b6"/></linearGradient>
+<linearGradient id="latticeSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3c5ce"/><stop offset="1" stop-color="#647d90"/></linearGradient>
+<filter id="hardwareShadow" x="-45%" y="-50%" width="200%" height="220%"><feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#1a4755" flood-opacity=".23"/></filter>
+</defs>
+<rect x="0" y="0" width="1340" height="690" fill="url(#sky)"/>
+<path d="M0 486 Q240 468 430 491 T860 482 T1340 490 V690 H0Z" fill="#d5e5d6"/>
+<path d="M0 521 Q360 498 690 522 T1340 513" fill="none" stroke="#8fac90" stroke-width="1.5" opacity=".65"/>
+<rect x="28" y="84" width="438" height="426" rx="8" fill="url(#field)" stroke="#7c9aad" stroke-dasharray="8 7" stroke-width="2"/>
+<rect x="42" y="63" width="386" height="34" rx="5" fill="#1d4660"/><text x="235" y="86" fill="white" text-anchor="middle" font-size="19" font-weight="700">ПОДСТАНЦИЯ · РУ СН</text>
+<!-- Силов трансформатор: HV звезда, вторична звезда или триъгълник според режима -->
+<g id="mainPowerTransformer">
+<rect x="55" y="159" width="109" height="166" rx="8" fill="#f8fcff" stroke="#9db5c4" stroke-width="2"/>
+<text x="109" y="179" font-size="13" font-weight="800" text-anchor="middle" fill="#274e68">СИЛОВ ТР.</text>
+<circle cx="109" cy="218" r="33" fill="#ffffff" stroke="#355b73" stroke-width="3"/>
+<g id="miniHV"><path d="M109 218 V195 M109 218 L88 232 M109 218 L130 232"/><circle cx="109" cy="218" r="3" fill="#426f89"/></g>
+<text x="109" y="201" font-size="12" font-weight="700" text-anchor="middle" fill="#44667d">YN · 110</text>
+<circle cx="109" cy="286" r="34" fill="#fff" stroke="#355b73" stroke-width="3"/>
+<g id="miniStar"><path d="M109 291 V273 M109 291 L89 303 M109 291 L129 303"/><circle cx="109" cy="291" r="3" fill="#426f89"/></g>
+<g id="miniDelta" style="display:none"><path d="M109 271 L90 305 H128 Z"/><circle cx="109" cy="271" r="2.5" fill="#426f89"/></g>
+<text x="109" y="266" font-size="11.5" text-anchor="middle" fill="#43667e" id="svgVol">20</text>
+<text x="154" y="309" font-size="13" font-weight="850" text-anchor="end" fill="#294d64" id="mainWinding">YN</text>
+</g>
+<path d="M143 275 H190 V195 M190 195 V365" fill="none" stroke="#37566b" stroke-width="4"/>
+<text x="194" y="162" fill="#2e586d" font-size="14" font-weight="700">Шини СН</text>
+<g font-size="13" font-weight="700"><text x="231" y="182" fill="#ac4d43">L1</text><text x="231" y="238" fill="#917a35">L2</text><text x="231" y="294" fill="#2c6e95">L3</text></g>
+<!-- Phase conductors inside substation -->
+<path d="M190 215 H308 M190 271 H308 M190 327 H308" stroke="#34546a" stroke-width="4" fill="none"/>
+<!-- Switch isolated gap, movable blades -->
+<g id="breakerBlades" stroke="#2b485b" stroke-width="4" fill="none"><path d="M308 215 H324"/><path class="phase-jaw" d="M324 215 L352 215"/><circle cx="354" cy="215" r="4" fill="#28485d"/>
+<path d="M308 271 H324"/><path class="phase-jaw" d="M324 271 L352 271"/><circle cx="354" cy="271" r="4" fill="#28485d"/>
+<path d="M308 327 H324"/><path class="phase-jaw" d="M324 327 L352 327"/><circle cx="354" cy="327" r="4" fill="#28485d"/></g>
+<rect x="295" y="173" width="80" height="184" fill="none" stroke="#90a6b1" rx="6" stroke-dasharray="5 5"/>
+<text x="335" y="164" text-anchor="middle" font-size="18" fill="#23495e" font-weight="800">QF</text>
+<text id="qfSvgLabel" x="336" y="378" text-anchor="middle" font-size="15" fill="#18835b" font-weight="800">ВКЛ.</text>
+<!-- CT -->
+<g stroke="#2c667a" stroke-width="4" fill="#ffffff"><circle cx="397" cy="215" r="15"/><circle cx="397" cy="271" r="15"/><circle cx="397" cy="327" r="15"/></g><text x="398" y="372" font-size="14" text-anchor="middle" fill="#22627d" font-weight="700">ТТ</text>
+<!-- overhead conductors; QF open turns them off visually -->
+<g id="energizedCircuit" fill="none" stroke-width="5" stroke-linecap="round">
+<path d="M354 215 H1320" stroke="#d94c3e"/>
+<path d="M354 271 H1320" stroke="#d1a42b"/>
+<path d="M354 327 H1320" stroke="#347eaf"/>
+<g id="flowDots" fill="#fff" stroke="#ca5044" stroke-width="1.4"><circle cx="475" cy="215" r="5"/><circle cx="475" cy="271" r="5" stroke="#bda239"/><circle cx="475" cy="327" r="5" stroke="#317eaf"/><circle cx="675" cy="215" r="5"/></g>
+</g>
+<!-- Реалистични железорешетъчни стълбове, близки до предходната анимация -->
+<g id="phasePylons" aria-hidden="true">
+  <g id="leftPole" transform="translate(751 0)">
+    <ellipse cx="0" cy="482" rx="34" ry="7" fill="#6b8f94" opacity=".17"/>
+    <path d="M-25 478H25L31 487H-31Z" fill="#d7dfdf" stroke="#7a949c" stroke-width="1.2"/>
+    <path d="M-8 190L-21 478H21L8 190Z" fill="url(#latticeFill)" stroke="#476878" stroke-width="2" filter="url(#hardwareShadow)"/>
+    <path d="M8 190L13 189L27 473L21 478Z" fill="url(#latticeSide)" stroke="#4f6c7d" stroke-width="1.6"/>
+    <path d="M-8 190L-21 478M8 190L21 478M13 189L27 473" stroke="#567687" stroke-width="3.2" fill="none"/>
+    <path d="M-6 192L-18 476" stroke="#f7fcff" stroke-width="1.2" opacity=".68" fill="none"/>
+    <g stroke="#627d89" stroke-width="1.8" fill="none">
+      <path d="M-8 208L10 235M8 208L-10 235"/><path d="M-10 235H10" stroke="#76919c"/>
+      <path d="M-10 235L11 262M10 235L-11 262"/><path d="M-11 262H11" stroke="#76919c"/>
+      <path d="M-11 262L12 289M11 262L-12 289"/><path d="M-12 289H12" stroke="#76919c"/>
+      <path d="M-12 289L13 316M12 289L-13 316"/><path d="M-13 316H13" stroke="#76919c"/>
+      <path d="M-13 316L14 343M13 316L-14 343"/><path d="M-14 343H14" stroke="#76919c"/>
+      <path d="M-14 343L15 370M14 343L-15 370"/><path d="M-15 370H15" stroke="#76919c"/>
+      <path d="M-15 370L16 397M15 370L-16 397"/><path d="M-16 397H16" stroke="#76919c"/>
+      <path d="M-16 397L17 424M16 397L-17 424"/><path d="M-17 424H17" stroke="#76919c"/>
+      <path d="M-17 424L18 451M17 424L-18 451"/><path d="M-18 451H18" stroke="#76919c"/>
+    </g>
+    <g transform="translate(0 0)">
+      <g><path d="M-4 201H35L30 207H4Z" fill="url(#steelBright)" stroke="#607e8d" stroke-width="1.3"/><path d="M6 218L31 206M-4 201L6 218" stroke="#627f8d" stroke-width="2" fill="none"/><path d="M28 204V218" stroke="#6b7781" stroke-width="2"/><path d="M18 206Q28 203 38 206L35 209Q28 211 21 209Z M18 211Q28 208 38 211L35 214Q28 216 21 214Z M19 216Q28 213 37 216L34 219Q28 221 22 219Z" fill="#a16e51" stroke="#724d40" stroke-width=".6"/><circle cx="28" cy="219" r="3.1" fill="#435c67" stroke="#e8f4f4" stroke-width=".8"/></g>
+      <g><path d="M-4 257H35L30 263H4Z" fill="url(#steelBright)" stroke="#607e8d" stroke-width="1.3"/><path d="M6 274L31 262M-4 257L6 274" stroke="#627f8d" stroke-width="2" fill="none"/><path d="M28 260V274" stroke="#6b7781" stroke-width="2"/><path d="M18 262Q28 259 38 262L35 265Q28 267 21 265Z M18 267Q28 264 38 267L35 270Q28 272 21 270Z M19 272Q28 269 37 272L34 275Q28 277 22 275Z" fill="#a16e51" stroke="#724d40" stroke-width=".6"/><circle cx="28" cy="275" r="3.1" fill="#435c67" stroke="#e8f4f4" stroke-width=".8"/></g>
+      <g><path d="M-4 313H35L30 319H4Z" fill="url(#steelBright)" stroke="#607e8d" stroke-width="1.3"/><path d="M6 330L31 318M-4 313L6 330" stroke="#627f8d" stroke-width="2" fill="none"/><path d="M28 316V330" stroke="#6b7781" stroke-width="2"/><path d="M18 318Q28 315 38 318L35 321Q28 323 21 321Z M18 323Q28 320 38 323L35 326Q28 328 21 326Z M19 328Q28 325 37 328L34 331Q28 333 22 331Z" fill="#a16e51" stroke="#724d40" stroke-width=".6"/><circle cx="28" cy="331" r="3.1" fill="#435c67" stroke="#e8f4f4" stroke-width=".8"/></g>
+    </g>
+    <path d="M-9 191V183H9V191" stroke="#597384" stroke-width="2" fill="none"/><circle cx="0" cy="183" r="3" fill="#8ba1ac"/>
+  </g>
+
+  <g id="rightPole" transform="translate(1131 0)">
+    <ellipse cx="0" cy="482" rx="34" ry="7" fill="#6b8f94" opacity=".17"/>
+    <path d="M-25 478H25L31 487H-31Z" fill="#d7dfdf" stroke="#7a949c" stroke-width="1.2"/>
+    <path d="M-8 188L-21 478H21L8 188Z" fill="url(#latticeFill)" stroke="#476878" stroke-width="2" filter="url(#hardwareShadow)"/>
+    <path d="M8 188L13 187L27 473L21 478Z" fill="url(#latticeSide)" stroke="#4f6c7d" stroke-width="1.6"/>
+    <path d="M-8 188L-21 478M8 188L21 478M13 187L27 473" stroke="#567687" stroke-width="3.2" fill="none"/>
+    <path d="M-6 190L-18 476" stroke="#f7fcff" stroke-width="1.2" opacity=".68" fill="none"/>
+    <g stroke="#627d89" stroke-width="1.8" fill="none">
+      <path d="M-8 206L10 233M8 206L-10 233"/><path d="M-10 233H10" stroke="#76919c"/>
+      <path d="M-10 233L11 260M10 233L-11 260"/><path d="M-11 260H11" stroke="#76919c"/>
+      <path d="M-11 260L12 287M11 260L-12 287"/><path d="M-12 287H12" stroke="#76919c"/>
+      <path d="M-12 287L13 314M12 287L-13 314"/><path d="M-13 314H13" stroke="#76919c"/>
+      <path d="M-13 314L14 341M13 314L-14 341"/><path d="M-14 341H14" stroke="#76919c"/>
+      <path d="M-14 341L15 368M14 341L-15 368"/><path d="M-15 368H15" stroke="#76919c"/>
+      <path d="M-15 368L16 395M15 368L-16 395"/><path d="M-16 395H16" stroke="#76919c"/>
+      <path d="M-16 395L17 422M16 395L-17 422"/><path d="M-17 422H17" stroke="#76919c"/>
+      <path d="M-17 422L18 449M17 422L-18 449"/><path d="M-18 449H18" stroke="#76919c"/>
+    </g>
+    <g><path d="M-4 201H35L30 207H4Z" fill="url(#steelBright)" stroke="#607e8d" stroke-width="1.3"/><path d="M6 218L31 206M-4 201L6 218" stroke="#627f8d" stroke-width="2" fill="none"/><path d="M28 204V218" stroke="#6b7781" stroke-width="2"/>
+       <g id="insulatorFlashover" aria-label="Изолатор L1 и въздушен пробив към заземена траверса">
+         <path d="M18 206Q28 202 38 206L35 209Q28 212 21 209Z M18 212Q28 208 38 212L35 215Q28 218 21 215Z M19 218Q28 214 37 218L34 221Q28 224 22 221Z M19 224Q28 220 37 224L34 227Q28 230 22 227Z" fill="#efe7dc" stroke="#7b5c4a" stroke-width=".8"/>
+         <circle cx="28" cy="228" r="3.4" fill="#435c67" stroke="#e8f4f4" stroke-width=".8"/>
+         <ellipse cx="28" cy="218" rx="20" ry="15" fill="none" stroke="#6aaad0" stroke-width="2" opacity=".9"/>
+         <path d="M28 228V248" fill="none" stroke="#739aa5" stroke-width="3.2"/>
+       </g></g>
+    <g><path d="M-4 257H35L30 263H4Z" fill="url(#steelBright)" stroke="#607e8d" stroke-width="1.3"/><path d="M6 274L31 262M-4 257L6 274" stroke="#627f8d" stroke-width="2" fill="none"/><path d="M28 260V274" stroke="#6b7781" stroke-width="2"/><path d="M18 262Q28 259 38 262L35 265Q28 267 21 265Z M18 267Q28 264 38 267L35 270Q28 272 21 270Z M19 272Q28 269 37 272L34 275Q28 277 22 275Z" fill="#a16e51" stroke="#724d40" stroke-width=".6"/><circle cx="28" cy="275" r="3.1" fill="#435c67" stroke="#e8f4f4" stroke-width=".8"/></g>
+    <g><path d="M-4 313H35L30 319H4Z" fill="url(#steelBright)" stroke="#607e8d" stroke-width="1.3"/><path d="M6 330L31 318M-4 313L6 330" stroke="#627f8d" stroke-width="2" fill="none"/><path d="M28 316V330" stroke="#6b7781" stroke-width="2"/><path d="M18 318Q28 315 38 318L35 321Q28 323 21 321Z M18 323Q28 320 38 323L35 326Q28 328 21 326Z M19 328Q28 325 37 328L34 331Q28 333 22 331Z" fill="#a16e51" stroke="#724d40" stroke-width=".6"/><circle cx="28" cy="331" r="3.1" fill="#435c67" stroke="#e8f4f4" stroke-width=".8"/></g>
+    <path d="M-9 189V181H9V189" stroke="#597384" stroke-width="2" fill="none"/><circle cx="0" cy="181" r="3" fill="#8ba1ac"/>
+  </g>
+</g>
+
+<!-- Заземена траверса на първия и втория стълб за по-ясна връзка към пробива -->
+<g id="moistureDrops" aria-label="Влага по изолатора при увеличаване на влажността">
+  <path class="droplet" d="M1122 228Q1117 238 1122 241Q1128 238 1122 228Z"/>
+  <path class="droplet" d="M1141 220Q1136 230 1141 233Q1147 230 1141 220Z"/>
+  <path class="droplet" d="M1114 241Q1109 250 1114 253Q1120 249 1114 241Z"/>
+  <circle class="droplet" cx="1147" cy="244" r="3"/>
+  <circle class="droplet" cx="1129" cy="251" r="2.5"/>
+</g>
+<g id="groundedTraverse" fill="none" stroke="#627d8b" stroke-linecap="round">
+  <path d="M1131 248 H1098 V268" stroke-width="7"/>
+  <path d="M1102 263 H1131 M1108 248 V480" stroke-width="3.5" opacity=".84"/>
+  <path d="M1108 480 V505 M1092 505 H1124 M1098 513 H1118 M1103 520 H1113" stroke-width="3"/>
+</g>
+
+<g id="fieldArcs" opacity="0" stroke="#54a6d8" stroke-width="1.8" stroke-dasharray="3 5" fill="none">
+ <path d="M1120 215 Q1091 218 1094 251"/>
+ <path d="M1132 212 Q1075 232 1098 268"/>
+ <path d="M1141 220 Q1103 237 1110 262"/>
+</g>
+<!-- Условни IEC-символи: активен резистор, индуктивност, изолирана неутрала или ИЗЦ -->
+<g id="miniNeutralGroup" fill="none" stroke="#55778b" stroke-width="2.7" stroke-linejoin="round">
+<path id="neutralFeed" d="M109 318 V395 H135"/>
+<path id="neutralDevicePath" d="M135 395 H150 M150 381 H211 V409 H150 Z M211 395 H230"/>
+<path id="neutralEarthTail" d="M230 395 V425 M213 425 H247 M219 433 H241 M225 441 H235"/>
+</g>
+<text id="neutralName" x="183" y="369" font-size="15" text-anchor="middle" font-weight="800" fill="#2e5b72">Rₙ · 40 Ω</text>
+<!-- При 110/10 kV силовият тр. е YNd, звезден център се създава отделно -->
+<g id="zigSeparateGraphic" style="display:none">
+<path d="M191 327 V350 H186 V362" fill="none" stroke="#45758b" stroke-width="2.5" stroke-dasharray="5 4"/>
+<rect x="144" y="363" width="89" height="61" rx="7" fill="white" stroke="#5d8195" stroke-width="2.5"/>
+<text x="189" y="388" font-size="19" text-anchor="middle" font-weight="800" fill="#315d76">ИЗЦ</text>
+<text x="189" y="411" font-size="13" text-anchor="middle" font-weight="700" fill="#426a7a">YN/Δ</text>
+<path d="M190 424 V432" stroke="#537789" stroke-width="2.5"/>
+<rect x="179" y="432" width="22" height="15" fill="#fff" stroke="#537789" stroke-width="2.5"/>
+<path d="M190 447 V459 M178 459 H202 M182 466 H198" stroke="#537789" stroke-width="2.5"/>
+<text x="219" y="448" font-size="12.5" font-weight="750" fill="#3e6b7c">Rₙ</text>
+</g>
+<g id="surgeSymbol" opacity="0" pointer-events="none">
+  <path d="M1037 144 L1022 170 L1038 166 L1026 194" fill="none" stroke="#f8bb38" stroke-width="7" stroke-linejoin="round" filter="url(#glowAmber)"/>
+  <path d="M1037 144 L1022 170 L1038 166 L1026 194" fill="none" stroke="#fff6c1" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M1043 198 Q1085 205 1124 213" fill="none" stroke="#f1b85e" stroke-width="2.4" stroke-dasharray="3 7"/>
+</g>
+<!-- Увеличен физичен детайл за студентите: електроди, газова междина, зарядоносители -->
+<g id="flashoverDetail" aria-label="Увеличено представяне на йонизацията и дейонизацията">
+  <rect x="816" y="344" width="290" height="132" rx="13" fill="#ffffff" fill-opacity=".96" stroke="#b2cfdd" stroke-width="2"/>
+  <rect x="827" y="353" width="268" height="23" rx="6" fill="#e9f4f9"/>
+  <text x="961" y="369" font-size="14" text-anchor="middle" font-weight="800" fill="#205b79">УВЕЛИЧЕН ДЕТАЙЛ · ВЪЗДУШНА МЕЖДИНА</text>
+  <path d="M839 404 H883" stroke="#c84f40" stroke-width="8" stroke-linecap="round"/>
+  <rect x="883" y="392" width="9" height="24" rx="2" fill="#db6656"/>
+  <path d="M1082 404 H1098" stroke="#5b798b" stroke-width="9" stroke-linecap="round"/>
+  <rect x="1072" y="392" width="10" height="24" rx="2" fill="#6b8c9d"/>
+  <text x="840" y="389" font-size="12" font-weight="730" fill="#ad4038">L1</text>
+  <text x="1048" y="389" font-size="11.5" font-weight="730" fill="#426a7f">ЗЕМЯ</text>
+  <g id="ionFocus" opacity="0">
+    <path d="M900 405 L929 394 L936 408 L958 399 L974 409 L993 396 L1007 408 L1036 401 L1069 404" stroke="#ffb034" stroke-width="11" fill="none" opacity=".35" filter="url(#glowArc)"/>
+    <path d="M900 405 L929 394 L936 408 L958 399 L974 409 L993 396 L1007 408 L1036 401 L1069 404" stroke="#fffbdf" stroke-width="2.5" fill="none"/>
+    <g fill="#f59d3c"><circle cx="921" cy="411" r="4"/><circle cx="948" cy="390" r="4"/><circle cx="1000" cy="412" r="3"/><circle cx="1044" cy="392" r="4"/></g>
+    <g fill="#2d9bd3"><circle cx="913" cy="393" r="3"/><circle cx="970" cy="421" r="3.5"/><circle cx="1021" cy="418" r="3"/><circle cx="1061" cy="391" r="3"/></g>
+  </g>
+  <g id="noIonFocus" opacity="1">
+    <path d="M902 405H1072" stroke="#bed9e4" stroke-width="2" stroke-dasharray="4 8"/>
+    <circle cx="927" cy="406" r="2.5" fill="#b5cedb"/><circle cx="984" cy="400" r="2.5" fill="#b5cedb"/><circle cx="1043" cy="408" r="2.5" fill="#b5cedb"/>
+  </g>
+  <text id="ionStageText" x="960" y="451" text-anchor="middle" font-size="13.5" font-weight="780" fill="#356e88">НЕЙОНИЗИРАН ВЪЗДУХ</text>
+  <text x="960" y="466" text-anchor="middle" font-size="10.8" fill="#6b8795">Схематично, не е мащабна визуализация</text>
+</g>
+<!-- damaged insulator path for permanent example -->
+<g id="brokenInsulator"><circle cx="1131" cy="205" r="19" fill="#fff5f3" stroke="#c04452" stroke-width="2.5"/><path d="M1129 188 l-8 15 11 3 -8 12" stroke="#bb354a" stroke-width="4" fill="none"/><path d="M1141 194 l7 -7 M1114 213 l-9 10" stroke="#bf5962" stroke-width="2"/></g>
+<!-- arc, ionization & air replenishment -->
+<g id="gasCloud"><ellipse cx="1065" cy="275" rx="81" ry="56" fill="url(#cloudgrad)"/><ellipse cx="1114" cy="238" rx="50" ry="31" fill="#c7d7e1" opacity=".65"/><ellipse cx="1012" cy="247" rx="41" ry="29" fill="#afbdc7" opacity=".37"/></g>
+<g id="arcGroup"><path id="arcHalo" d="M1048 266 L1065 251 L1056 271 L1064 260" stroke="#ffaf35" stroke-width="17" fill="none" stroke-linejoin="round" opacity=".65" filter="url(#glowArc)"/><path id="arcBolt" d="M1048 266 L1065 251 L1056 271 L1064 260" stroke="#fff8bd" stroke-width="5" stroke-linejoin="round" fill="none" filter="url(#glowArc)"/>
+<g id="ionParticles" fill="#fbeec4"><circle cx="1049" cy="280" r="3"/><circle cx="1066" cy="286" r="4"/><circle cx="1071" cy="271" r="3"/><circle cx="1083" cy="303" r="2"/></g></g>
+<g id="airFlow" stroke="#1587ac" fill="none" stroke-linecap="round" stroke-dasharray="10 11" stroke-width="4"><path d="M923 250 Q983 225 1040 235 T1190 208"/><path d="M934 288 Q1007 258 1050 279 T1220 260"/><path d="M920 328 Q1011 305 1055 325 T1210 316"/></g>
+<!-- relay and APV boxes -->
+<path d="M396 341 V443 H140 V477" id="tripLine" fill="none" stroke-width="2.8"/>
+<path d="M244 525 H279 V441 H342 V361" fill="none" stroke="#488cac" stroke-width="2.4" stroke-dasharray="6 6"/>
+<rect x="65" y="476" width="183" height="82" rx="10" fill="#fefefe" stroke="#749aac" stroke-width="3"/>
+<text x="157" y="499" text-anchor="middle" fill="#234b63" font-size="15" font-weight="800">ЗЕМНА ЗАЩИТА</text>
+<circle id="relayLight" cx="93" cy="526" r="10" fill="#16ab70"/><text id="relaySvg" x="117" y="531" fill="#2e5768" font-weight="800" font-size="14">50N / 51N</text>
+<rect x="266" y="476" width="168" height="82" rx="10" fill="#ffffff" stroke="#75a2b9" stroke-width="3"/>
+<text x="350" y="499" fill="#234b63" text-anchor="middle" font-size="15" font-weight="800">АПВ · 79</text>
+<circle id="arLight" cx="288" cy="527" r="10" fill="#268bad"/><text id="arSvg" x="311" y="531" fill="#2e5768" font-weight="800" font-size="13">ГОТОВО</text>
+<text x="1050" y="149" font-size="16" font-weight="800" fill="#4e6370" text-anchor="middle" id="faultTitleSvg">ПРЕХОДЕН ПРОБИВ ПО ИЗОЛАТОР</text>
+<text x="1050" y="174" font-size="13" fill="#536e7b" text-anchor="middle" id="faultDetailSvg">атмосферно пренапрежение · йонизация</text>
+<path d="M1065 183 V227" stroke="#7e9aaa" stroke-width="2" stroke-dasharray="4 5"/>
+<text id="airLabel" x="1030" y="589" font-size="18" fill="#2486a4" text-anchor="middle" font-weight="770">ВЪЗДУХЪТ Е ИЗОЛАТОР</text>
+<text id="sceneStatus" x="1030" y="613" font-size="12.5" fill="#526b79" text-anchor="middle">изчакай стартиране на симулацията</text>
+<rect x="477" y="49" width="371" height="54" rx="7" fill="#ffffff" fill-opacity=".9" stroke="#b5cfdc"/><text x="494" y="71" font-size="14" fill="#496b7f">Извод СН · три фази · повреда L1–земя</text><text x="494" y="90" font-size="13" font-weight="750" fill="#236788" id="lineInfo">Въздушен извод 20 kV</text>
+</svg>
+<div class="wiring-banner"><strong>СВЪРЗВАНЕ НА ТРАНСФОРМАТОРА И НЕУТРАЛАТА</strong><span>Изборът на режим сменя реалните символи и токовия път</span></div>
+<svg id="connectionSvg" class="connection" viewBox="0 0 1340 262" role="img" aria-label="Принципна схема на свързване на силовия трансформатор, неутралата и заземителното устройство според режима">
+<rect x="0" y="0" width="1340" height="262" fill="#ffffff"/>
+<path d="M32 256 H1308" stroke="#d5e5ee" stroke-width="2"/>
+<g id="connection-r" class="connection-mode" style="display:inline"><text x="36" y="37" font-size="20" fill="#1c506b" font-weight="800">НЕУТРАЛА ПРЕЗ АКТИВНО СЪПРОТИВЛЕНИЕ</text><text x="55" y="78" font-size="15" fill="#355a70" font-weight="650">110 kV · L1 L2 L3</text><path d="M54 93 H223" stroke="#cb5145" stroke-width="4"/>
+<path d="M54 122 H223" stroke="#c6a139" stroke-width="4"/>
+<path d="M54 151 H223" stroke="#3180b3" stroke-width="4"/><rect x="225" y="61" width="284" height="151" rx="10" fill="#f3f8fc" stroke="#7795a7" stroke-width="2.5"/><text x="368" y="52" font-size="16" fill="#355a70" font-weight="650" text-anchor="middle">Силов трансформатор YNyn0 (пример)</text><circle cx="301" cy="122" r="42" fill="#fff" stroke="#3e6c85" stroke-width="3"/><path d="M301 122 v-25 M301 122 l-23 17 M301 122 l23 17" fill="none" stroke="#2d5a74" stroke-width="3.5" stroke-linecap="round"/><circle cx="301" cy="122" r="4" fill="#2d5a74"/><circle cx="432" cy="122" r="42" fill="#fff" stroke="#3e6c85" stroke-width="3"/><path d="M432 122 v-25 M432 122 l-23 17 M432 122 l23 17" fill="none" stroke="#2d5a74" stroke-width="3.5" stroke-linecap="round"/><circle cx="432" cy="122" r="4" fill="#2d5a74"/><text x="301" y="192" font-size="14" fill="#355a70" font-weight="650" text-anchor="middle">YN · HV</text><text x="432" y="192" font-size="14" fill="#355a70" font-weight="650" text-anchor="middle">yn · СН</text><path d="M508 93 H808" stroke="#cb5145" stroke-width="4"/>
+<path d="M508 122 H808" stroke="#c6a139" stroke-width="4"/>
+<path d="M508 151 H808" stroke="#3180b3" stroke-width="4"/><text x="704" y="78" font-size="15" fill="#355a70" font-weight="650">20 kV · L1 L2 L3</text><path d="M432 123 V217 H523" stroke="#456f86" stroke-width="3.5" fill="none"/><text x="470" y="218" font-size="15" fill="#245978" font-weight="650" text-anchor="middle">N</text><path d="M523 217 H553 M637 217 H728" stroke="#456f86" stroke-width="3.5" fill="none"/><rect x="553" y="199" width="84" height="36" rx="1" fill="white" stroke="#31546e" stroke-width="3"/><text x="595" y="194" font-size="16" fill="#355a70" font-weight="650" text-anchor="middle">Rₙ = 40 Ω</text><path d="M728 217 v12 M707 229 h42 M714 236 h28 M721 243 h14" stroke="#537b8c" stroke-width="3" fill="none"/><text x="869" y="125" font-size="17" fill="#355a70" font-weight="650">Токовете на земно съединение</text><text x="869" y="150" font-size="16" fill="#355a70" font-weight="650">се ограничават от Rₙ и импедансите</text><text x="869" y="175" font-size="16" fill="#355a70" font-weight="650">на аварийния контур.</text></g><g id="connection-l" class="connection-mode" style="display:none"><text x="36" y="37" font-size="20" fill="#1c506b" font-weight="800">КОМПЕНСИРАНА НЕУТРАЛА — ПЕТЕРСЕНОВА БОБИНА</text><text x="55" y="78" font-size="15" fill="#355a70" font-weight="650">110 kV · L1 L2 L3</text><path d="M54 93 H223" stroke="#cb5145" stroke-width="4"/>
+<path d="M54 122 H223" stroke="#c6a139" stroke-width="4"/>
+<path d="M54 151 H223" stroke="#3180b3" stroke-width="4"/><rect x="225" y="61" width="284" height="151" rx="10" fill="#f3f8fc" stroke="#7795a7" stroke-width="2.5"/><text x="368" y="52" font-size="16" fill="#355a70" font-weight="650" text-anchor="middle">Силов трансформатор YNyn0 (пример)</text><circle cx="301" cy="122" r="42" fill="#fff" stroke="#3e6c85" stroke-width="3"/><path d="M301 122 v-25 M301 122 l-23 17 M301 122 l23 17" fill="none" stroke="#2d5a74" stroke-width="3.5" stroke-linecap="round"/><circle cx="301" cy="122" r="4" fill="#2d5a74"/><circle cx="432" cy="122" r="42" fill="#fff" stroke="#3e6c85" stroke-width="3"/><path d="M432 122 v-25 M432 122 l-23 17 M432 122 l23 17" fill="none" stroke="#2d5a74" stroke-width="3.5" stroke-linecap="round"/><circle cx="432" cy="122" r="4" fill="#2d5a74"/><text x="301" y="192" font-size="14" fill="#355a70" font-weight="650" text-anchor="middle">YN · HV</text><text x="432" y="192" font-size="14" fill="#355a70" font-weight="650" text-anchor="middle">yn · СН</text><path d="M508 93 H808" stroke="#cb5145" stroke-width="4"/>
+<path d="M508 122 H808" stroke="#c6a139" stroke-width="4"/>
+<path d="M508 151 H808" stroke="#3180b3" stroke-width="4"/><text x="704" y="78" font-size="15" fill="#355a70" font-weight="650">20 kV · L1 L2 L3</text><path d="M432 123 V217 H523" stroke="#456f86" stroke-width="3.5" fill="none"/><text x="470" y="218" font-size="15" fill="#245978" font-weight="650" text-anchor="middle">N</text><path d="M523 217 H545 M689 217 H742" stroke="#456f86" stroke-width="3.5" fill="none"/><path d="M545 217 C545 192 578 192 578 217 C578 192 611 192 611 217 C611 192 644 192 644 217 C644 192 677 192 677 217 H689" stroke="#31546e" stroke-width="3.5" fill="none"/><text x="619" y="188" font-size="16" fill="#355a70" font-weight="650" text-anchor="middle">Lₙ · Петерсенова бобина</text><path d="M742 217 v12 M721 229 h42 M728 236 h28 M735 243 h14" stroke="#537b8c" stroke-width="3" fill="none"/><text x="869" y="125" font-size="17" fill="#355a70" font-weight="650">Индуктивният ток компенсира</text><text x="869" y="150" font-size="16" fill="#355a70" font-weight="650">капацитивния ток при земна повреда.</text><text x="869" y="175" font-size="16" fill="#355a70" font-weight="650">Възможно е самозагасване на дъгата.</text></g><g id="connection-iso" class="connection-mode" style="display:none"><text x="36" y="37" font-size="20" fill="#1c506b" font-weight="800">ИЗОЛИРАНА НЕУТРАЛА — БЕЗ ЗАЗЕМЯВАЩ ЕЛЕМЕНТ</text><text x="55" y="78" font-size="15" fill="#355a70" font-weight="650">110 kV · L1 L2 L3</text><path d="M54 93 H223" stroke="#cb5145" stroke-width="4"/>
+<path d="M54 122 H223" stroke="#c6a139" stroke-width="4"/>
+<path d="M54 151 H223" stroke="#3180b3" stroke-width="4"/><rect x="225" y="61" width="284" height="151" rx="10" fill="#f3f8fc" stroke="#7795a7" stroke-width="2.5"/><text x="368" y="52" font-size="16" fill="#355a70" font-weight="650" text-anchor="middle">Силов трансформатор YNyn0 (пример)</text><circle cx="301" cy="122" r="42" fill="#fff" stroke="#3e6c85" stroke-width="3"/><path d="M301 122 v-25 M301 122 l-23 17 M301 122 l23 17" fill="none" stroke="#2d5a74" stroke-width="3.5" stroke-linecap="round"/><circle cx="301" cy="122" r="4" fill="#2d5a74"/><circle cx="432" cy="122" r="42" fill="#fff" stroke="#3e6c85" stroke-width="3"/><path d="M432 122 v-25 M432 122 l-23 17 M432 122 l23 17" fill="none" stroke="#2d5a74" stroke-width="3.5" stroke-linecap="round"/><circle cx="432" cy="122" r="4" fill="#2d5a74"/><text x="301" y="192" font-size="14" fill="#355a70" font-weight="650" text-anchor="middle">YN · HV</text><text x="432" y="192" font-size="14" fill="#355a70" font-weight="650" text-anchor="middle">yn · СН</text><path d="M508 93 H808" stroke="#cb5145" stroke-width="4"/>
+<path d="M508 122 H808" stroke="#c6a139" stroke-width="4"/>
+<path d="M508 151 H808" stroke="#3180b3" stroke-width="4"/><text x="704" y="78" font-size="15" fill="#355a70" font-weight="650">20 kV · L1 L2 L3</text><path d="M432 123 V217 H523" stroke="#456f86" stroke-width="3.5" fill="none"/><text x="470" y="218" font-size="15" fill="#245978" font-weight="650" text-anchor="middle">N</text><path d="M523 217 H557" stroke="#456f86" stroke-width="3.5" fill="none"/><circle cx="557" cy="217" r="7" fill="white" stroke="#31546e" stroke-width="3"/><text x="585" y="208" font-size="16" fill="#355a70" font-weight="650">N · няма умишлена връзка</text><text x="585" y="233" font-size="16" fill="#355a70" font-weight="650">със земята</text><text x="869" y="125" font-size="17" fill="#355a70" font-weight="650">При земно съединение токът е</text><text x="869" y="150" font-size="16" fill="#355a70" font-weight="650">главно през фазните капацитети.</text><text x="869" y="175" font-size="16" fill="#355a70" font-weight="650">Не е нулев при реална мрежа.</text></g><g id="connection-zig" class="connection-mode" style="display:none"><text x="36" y="37" font-size="20" fill="#1c506b" font-weight="800">СИЛОВ ТРАНСФОРМАТОР 110/10 kV · Δ + ОТДЕЛЕН ИЗКУСТВЕН ЗВЕЗДЕН ЦЕНТЪР</text><text x="42" y="80" font-size="15" fill="#355a70" font-weight="650">110 kV</text><path d="M42 93 H192" stroke="#cb5145" stroke-width="4"/>
+<path d="M42 122 H192" stroke="#c6a139" stroke-width="4"/>
+<path d="M42 151 H192" stroke="#3180b3" stroke-width="4"/><rect x="195" y="58" width="251" height="153" rx="10" fill="#f3f8fc" stroke="#7795a7" stroke-width="2.5"/><circle cx="269" cy="122" r="40" fill="#fff" stroke="#3e6c85" stroke-width="3"/><path d="M269 122 v-25 M269 122 l-23 17 M269 122 l23 17" fill="none" stroke="#2d5a74" stroke-width="3.5" stroke-linecap="round"/><circle cx="269" cy="122" r="4" fill="#2d5a74"/><circle cx="379" cy="122" r="40" fill="#fff" stroke="#3e6c85" stroke-width="3"/><path d="M379 95 L353 143 H405 Z" fill="none" stroke="#2d5a74" stroke-width="4" stroke-linejoin="round"/><text x="322" y="52" font-size="16" fill="#355a70" font-weight="650" text-anchor="middle">Силов тр. YNd11 (пример)</text><text x="269" y="189" font-size="14" fill="#355a70" font-weight="650" text-anchor="middle">YN</text><text x="379" y="189" font-size="14" fill="#355a70" font-weight="650" text-anchor="middle">Δ</text><path d="M447 93 H790" stroke="#cb5145" stroke-width="4"/>
+<path d="M447 122 H790" stroke="#c6a139" stroke-width="4"/>
+<path d="M447 151 H790" stroke="#3180b3" stroke-width="4"/><text x="670" y="80" font-size="15" fill="#355a70" font-weight="650">10 kV · шини L1/L2/L3</text><path d="M790 93 H812 M790 122 H812 M790 151 H812" stroke="#4a798f" stroke-width="3" fill="none"/><rect x="812" y="58" width="180" height="155" rx="10" fill="#fff" stroke="#3d819c" stroke-width="2.5"/><text x="903" y="52" font-size="16" fill="#355a70" font-weight="650" text-anchor="middle">ИЗЦ · заземителен трансформатор</text><circle cx="864" cy="124" r="35" fill="#f5fafc" stroke="#356b84" stroke-width="2.5"/><path d="M864 124 v-20.75 M864 124 l-19.09 14.11 M864 124 l19.09 14.11" fill="none" stroke="#2d5a74" stroke-width="3.5" stroke-linecap="round"/><circle cx="864" cy="124" r="4" fill="#2d5a74"/><circle cx="949" cy="124" r="30" fill="#f5fafc" stroke="#356b84" stroke-width="2.5"/><path d="M949 97 L923 145 H975 Z" fill="none" stroke="#2d5a74" stroke-width="4" stroke-linejoin="round"/><text x="864" y="190" font-size="14" fill="#355a70" font-weight="650" text-anchor="middle">YN</text><text x="949" y="190" font-size="14" fill="#355a70" font-weight="650" text-anchor="middle">Δ</text><path d="M864 124 V222 H1010" stroke="#416a83" stroke-width="3.5" fill="none"/><rect x="1010" y="203" width="84" height="37" fill="#fff" stroke="#31546e" stroke-width="3"/><text x="1052" y="198" font-size="16" fill="#355a70" font-weight="650" text-anchor="middle">Rₙ = 40 Ω</text><path d="M1094 222 H1162" stroke="#416a83" stroke-width="3.5" fill="none"/><path d="M1162 222 v12 M1141 234 h42 M1148 241 h28 M1155 248 h14" stroke="#537b8c" stroke-width="3" fill="none"/><text x="1180" y="147" font-size="15" fill="#355a70" font-weight="650">Пример: ИЗЦ YN/Δ</text><text x="1180" y="169" font-size="14" fill="#355a70" font-weight="650">(други схеми са</text><text x="1180" y="189" font-size="14" fill="#355a70" font-weight="650">възможни)</text></g></svg>
+</div>
+<div class="scenebar"><span id="scenarioText"><span class="statusdot"></span>Захранен извод · нормална работа</span><span id="workingLabel" class="tag">Схема: учебна, не в мащаб</span></div>
+</div>
+<aside class="panel">
+<div class="panel-heading"><b>Настройки и сценарии</b><small>Избери и натисни „Стартирай“</small></div>
+<div class="controlpad">
+<h2>Повреда и причина</h2>
+<div class="ctlgroup"><span class="ctl-label">Причина за пробив</span><div class="options"><button id="causeJumper" class="opt chosen">Преходен пробив<br><small>по изолатор</small></button><button id="causeInsulator" class="opt">Повреден изолатор</button></div><p class="help">Краткотрайно атмосферно пренапрежение или трайно нарушена изолация на L1 към заземената конструкция.</p></div>
+<div class="ctlgroup"><span class="ctl-label">Характер на повредата</span><div class="options"><button id="scenarioTransient" class="opt chosen">Преходна<br/><small>може да се възстанови</small></button><button id="scenarioPermanent" class="opt">Трайна<br/><small>остава след включване</small></button></div></div>
+<div class="ctlgroup"><div class="rangehead"><b>Относителна влажност · ръчно управление</b><output id="humidOut">50%</output></div>
+<input id="humidity" class="range" type="range" min="30" max="100" step="5" value="50" aria-describedby="humidState humidityNote"/>
+<div class="rangeends"><span>30%</span><span>Праг в учебния сценарий: 80%</span><span>100%</span></div>
+<div id="humidState" class="humidstatus" role="status" aria-live="polite">Повиши влажността до 80% — йонизацията и цикълът ще започнат автоматично.</div>
+<p class="help" id="humidityNote">Учебно допускане: при налично напрежение, повишена напрегнатост и увлажнена повърхност приемаме пробив при 80%. <b>Това не е реален физически или нормативен праг:</b> самата влажност не гарантира електрическа дъга. АПВ започва само след защитно изключване и ако не е блокирано.</p></div>
+<h2>Автоматика 79</h2>
+<div class="ctlgroup"><div class="rangehead"><b>Закъснение на защитата</b><output id="protectOut">0,18 s</output></div><input id="protectTime" class="range" type="range" min="0.08" max="0.6" step="0.02" value="0.18"/><div class="rangeends"><span>0,08 s</span><span>0,60 s</span></div>
+<div class="rangehead" style="margin-top:11px"><b>Пауза преди повторно включване</b><output id="deadOut">1,20 s</output></div><input id="deadTime" class="range" type="range" min="0.30" max="3" step="0.10" value="1.20"/><div class="rangeends"><span>0,30 s</span><span>3,00 s</span></div>
+<div class="rangehead" style="margin-top:11px"><b>Време за възстановяване на готовността</b><output id="reclaimOut">3,0 s</output></div><input id="reclaimTime" class="range" type="range" min="1" max="8" step="0.5" value="3"/><div class="rangeends"><span>1,0 s</span><span>8,0 s</span></div>
+<label class="checkline" id="trippingOption"><input type="checkbox" id="enableTrip"/><span>Разреши изключване при земна повреда в компенсиран/изолиран режим</span></label>
+<label class="checkline"><input type="checkbox" id="blockAPV"/><span><b>Блокирай АПВ</b> (работа по електропровода)</span></label>
+</div>
+<div class="ctlgroup"><div class="actionrow"><button id="start" class="action primary">▶ Стартирай</button><button id="pause" class="action">Пауза</button><button id="reset" class="action danger">↺ Нулирай</button></div><p class="help">Един опит за повторно включване. <b>Движението на плъзгача до 80% стартира автоматично</b>; „Стартирай“ остава за ръчно пускане. В компенсиран/изолиран режим АПВ изисква разрешено защитно изключване.</p></div>
+</div>
+</aside>
+</section>
+<section class="kpis" aria-label="Текущи състояния">
+<div class="kpi"><small>Прекъсвач QF</small><strong id="qfKpi" class="green">ВКЛЮЧЕН</strong></div>
+<div class="kpi"><small>Защита на извода</small><strong id="relayKpi" class="green">ГОТОВА</strong></div>
+<div class="kpi"><small>Автоматика АПВ 79</small><strong id="apvKpi">ГОТОВА</strong></div>
+<div class="kpi"><small>Изминало време (модел)</small><strong id="timeKpi">0,00 s</strong></div>
+</section>
+<section class="lower">
+<div class="panel"><div class="panel-heading"><b>Последователност на действие</b><small>Събитията се оцветяват последователно</small></div><div class="inner">
+<div id="steps" class="steps">
+<div class="step active"><span class="stepnum">1</span><div class="stepname">Йонизация и дъга</div></div>
+<div class="step"><span class="stepnum">2</span><div class="stepname">Релейна защита</div></div>
+<div class="step"><span class="stepnum">3</span><div class="stepname">QF изключва</div></div>
+<div class="step"><span class="stepnum">4</span><div class="stepname">Пауза · разсейване</div></div>
+<div class="step"><span class="stepnum">5</span><div class="stepname">АПВ включва</div></div>
+<div class="step"><span class="stepnum">6</span><div class="stepname">Успех / блокировка</div></div>
+</div>
+<div id="message" class="message" aria-live="polite"><b>Готовност за демонстрация</b>Избери режим на неутралата и сценарий. Стартирай, за да видиш последователността.</div>
+</div></div>
+<div class="panel"><div class="panel-heading"><b>Инженерен коментар</b><small>Какво действително прави АПВ</small></div><div class="inner"><div class="phys">
+<div class="tile"><b>Изключване по защита</b><div>Земна защита 50N/51N/67N или фазна 50/51 подава команда към QF. АПВ 79 не открива самостоятелно късото съединение.</div></div>
+<div class="tile"><b>Безнапреженова пауза</b><div>Дъгата изгасва при прекъсване на тока. Йонизираните газове се охлаждат и разсейват; въздухът възстановява изолационната си якост.</div></div>
+<div class="tile"><b>Компенсирана неутрала</b><div>Петерсеновата бобина може да подпомогне самозагасване на преходна земна дъга без изключване. Тогава АПВ не е необходимо.</div></div>
+<div class="tile"><b>Трайна повреда</b><div>Ако причината остава, след АПВ защитата изключва отново. След изчерпване на опитите линията остава изключена.</div></div>
+</div><div class="small-cite">Източник за функциите и последователностите: <a href="https://techdoc.relays.protection-control.abb/r/REF615-Product-Guide/5.0-FP1-IEC/en-US/Application" target="_blank" rel="noopener">ABB REF615 · приложение и АПВ</a>. Учебният модел използва примерни времена, а не реални уставки.</div></div></div>
+</section>
+<footer>© 2026 доцент д-р инж. Величко Атанасов · Интерактивен учебен модел за режимите на неутралата и АПВ. Не се използва за оперативно превключване, настройване на защити или организация на безопасна работа. За всяка работа по електропровод се изпълняват установените процедури за изключване, блокиране, проверка и заземяване.</footer>
+</main>
+<script>
+(() => {'use strict';
+const $=id=>document.getElementById(id);
+const modes = {r:{name:'Резистор Rₙ · 40 Ω',volt:20,relay:'50N / 51N',note:'При избраното земно съединение защитата изключва, след което АПВ може да възстанови извода.'},l:{name:'Петерсенова бобина Lₙ',volt:20,relay:'67N',note:'При временна дъга компенсираната неутрала може да позволи самозагасване без изключване.'},iso:{name:'Изолирана неутрала',volt:20,relay:'59N / 67N',note:'В изолирана мрежа защитата може само да сигнализира. АПВ действа само ако е имало разрешено защитно изключване.'},zig:{name:'ИЗЦ + резистор 40 Ω',volt:10,relay:'50N / 51N',note:'ИЗЦ осигурява неутрална точка за резистивно заземяване на мрежата 10 kV.'}};
+let state = {mode:'r',cause:'jumper',kind:'transient',humidity:50,protect:0.18,dead:1.20,reclaim:3,tripOptional:false,block:false,running:false,paused:false,t:0,finish:false,manualHumidity:false};
+let lastStamp=0, frameHandle=null, lastStage='';
+const fmt=(x,n=2)=>Number(x).toLocaleString('bg-BG',{minimumFractionDigits:n,maximumFractionDigits:n});
+function isNormallyTripped(){return state.mode==='r'||state.mode==='zig'}
+function willTrip(){return isNormallyTripped()||state.tripOptional}
+function clearingDelay(){return 0.22+0.0065*state.humidity;} // illustrative ionization relaxation, not dielectric engineering formula
+function getTimeline(){
+ const tArc=state.manualHumidity?3.20:1.72; // видим период на йонизация след ръчно достигнат праг
+ const tTrip=tArc+(state.manualHumidity?.72:.16)+state.protect, tClose=tTrip+state.dead, tReTrip=tClose+.13+state.protect;
+ const success=state.kind==='transient' && state.dead>=clearingDelay();
+ const selfClear=tArc+(state.mode==='l'?.3:.65)+.003*state.humidity;
+ return {tArc,tTrip,tClose,tReTrip,success,selfClear,endSuccessful:tClose+Math.max(1,state.reclaim),endFailed:tReTrip+.35};}
+function getStage(t){
+ if(!state.running)return 'ready';const timeline=getTimeline();
+ if(t<1.35)return 'approach';
+ if(t<timeline.tArc)return 'ionize';
+ if(!willTrip()) {
+  if(state.kind==='permanent')return 'alarm_hold';
+  return t<timeline.selfClear?'arc_undercurrent':t<timeline.selfClear+.5?'self_clearing':'self_cleared';
+ }
+ if(t<timeline.tTrip)return 'arc';
+ if(t<timeline.tClose)return 'dead';
+ if(state.block)return 'blocked';
+ if(t<timeline.tClose+.16)return 'reclose';
+ if(timeline.success)return t<timeline.endSuccessful?'reclaimed':'success';
+ return t<timeline.tReTrip?'arc_again':'lockout';
+}
+function getStageDesc(stage){
+ if(state.manualHumidity&&stage==='ionize')return ['ЙОНИЗАЦИЯ · увлажнен изолатор','При учебния праг 80% и приетата повишена напрегнатост започва йонизация на въздушната междина. Изолаторът е мокър, но самата влажност не е достатъчна причина за пробив.','warn'];
+ if(state.manualHumidity&&stage==='arc')return ['ЕЛЕКТРИЧЕСКА ДЪГА · защита','След образуването на проводящ канал токът на земно съединение задейства разрешената защита. Следва отваряне на прекъсвача QF.','error'];
+ const map={ready:['Готовност за демонстрация','Избери режим и сценарий. Натисни „Стартирай“, за да наблюдаваш цикъла.','normal'],approach:['Атмосферно пренапрежение · напрегнатост на полето','Преходен импулс повишава напрегнатостта около изолатора. Все още не е възникнала електрическа дъга.','normal'],ionize:['Повишена напрегнатост · пробив на въздушната междина','При достатъчно висока напрегнатост въздухът се йонизира и се оформя разряден канал към заземената конструкция.','warn'],arc:['Защитата е задействана · команда за изключване','Земното съединение е установено. След примерното закъснение защитата подава команда към прекъсвача QF.','error'],dead:['QF е отворен · безнапреженова пауза','Токът е прекъснат, дъгата угасва. Йонизираните газове се разсейват, движението на въздуха подпомага възстановяването на изолацията.','warn'],reclose:['АПВ 79 подава команда „Включи“','След изтичане на паузата и проверка на разрешаващите условия прекъсвачът се затваря повторно.','warn'],reclaimed:['Електрозахранването е възстановено','Повредата е изчезнала и повторното включване е успешно. Започва времето за възстановяване на готовността на АПВ.','ok'],success:['АПВ е успешно','След времето за възстановяване на готовността автоматиката може да бъде отново готова за следващ независим цикъл.','ok'],arc_again:['Повредата продължава след включването','При повторното подаване на напрежение дъгата се появява отново; защитата ще изключи за втори път.','error'],lockout:['Неуспешно АПВ · окончателно изключване','Повредата е трайна или въздухът не е възстановил достатъчно изолационната си якост. QF остава изключен, АПВ е блокирано за този цикъл.','error'],blocked:['АПВ е блокирано · QF остава изключен','При работа по извода автоматично повторно включване не се допуска. В учебния модел изводът остава изключен.','error'],alarm_hold:['Сигнализация за трайна земна повреда','В този режим не е разрешено автоматично изключване по земна защита. Следователно АПВ не се стартира; необходима е реакция според експлоатационните правила.','error'],arc_undercurrent:['Сигнализация · няма защитно изключване','Остатъчният ток може да е малък. При Петерсенова бобина компенсацията подпомага загасването на преходната дъга; при изолирана неутрала няма такова гарантирано компенсиране.','warn'],self_clearing:['Самозагасване / отпадане на преходния дефект','Краткотрайният разряд е угаснал. QF не е изключвал и АПВ не се е задействало.','ok'],self_cleared:['Изводът остава включен · АПВ не е необходимо','Временната повреда е преминала без команда за изключване. Режимът остава под наблюдение.','ok']};if(state.cause==='insulator'&&stage==='approach')return ['Нарушена изолация · опасна междина','Повреден изолатор отслабва изолацията между L1 и заземената траверса. При повишена напрегнатост може да възникне пробив.','warn'];
+ if(state.cause==='insulator'&&stage==='ionize')return ['Развитие на разряд по повредения изолатор','Образува се проводящ канал към заземената конструкция. При трайна повреда повторното включване няма да отстрани причината.','warn'];
+ return map[stage]||map.ready;}
+function stepNo(stage){return {ready:-1,approach:0,ionize:0,arc:1,arc_undercurrent:1,alarm_hold:1,dead:3,reclose:4,reclaimed:5,success:5,arc_again:5,lockout:5,blocked:4,self_clearing:3,self_cleared:5}[stage]??0}
+function updateControls(){document.querySelectorAll('[data-mode]').forEach(x=>{x.classList.toggle('active',x.dataset.mode===state.mode);x.setAttribute('aria-pressed',String(x.dataset.mode===state.mode));});
+[['causeJumper',state.cause==='jumper'],['causeInsulator',state.cause==='insulator'],['scenarioTransient',state.kind==='transient'],['scenarioPermanent',state.kind==='permanent']].forEach(([id,yes])=>{$(id).classList.toggle('chosen',yes);$(id).setAttribute('aria-pressed',String(yes));});
+$('trippingOption').style.display=isNormallyTripped()?'none':'flex';$('enableTrip').checked=state.tripOptional;$('blockAPV').checked=state.block;
+$('humidOut').textContent=state.humidity+'%';$('humidity').value=String(state.humidity);$('protectOut').textContent=fmt(state.protect)+' s';$('deadOut').textContent=fmt(state.dead)+' s';$('reclaimOut').textContent=fmt(state.reclaim,1)+' s';
+$('sceneMode').textContent='110/'+modes[state.mode].volt+' kV · '+modes[state.mode].name;$('svgVol').textContent=modes[state.mode].volt;$('neutralName').textContent=modes[state.mode].name;$('lineInfo').textContent='Въздушен извод '+modes[state.mode].volt+' kV · 50 Hz';$('relaySvg').textContent=modes[state.mode].relay;
+const neutralPaths={
+ r:'M135 395 H150 M150 381 H211 V409 H150 Z M211 395 H230',
+ l:'M135 395 H148 C148 373 167 373 167 395 C167 373 186 373 186 395 C186 373 205 373 205 395 H230',
+ iso:'M135 395 H160'};
+$('miniNeutralGroup').style.display=state.mode==='zig'?'none':'';
+$('neutralFeed').setAttribute('d',state.mode==='iso'?'M109 318 V395 H135': 'M109 318 V395 H135');
+$('neutralDevicePath').setAttribute('d',neutralPaths[state.mode]||neutralPaths.r);
+$('neutralEarthTail').style.display=state.mode==='iso'?'none':'';
+$('neutralName').textContent=state.mode==='r'?'Rₙ · 40 Ω':state.mode==='l'?'Lₙ · бобина':state.mode==='iso'?'N · изолирана':'';
+$('neutralName').style.display=state.mode==='zig'?'none':'';
+$('zigSeparateGraphic').style.display=state.mode==='zig'?'inline':'none';
+$('miniStar').style.display=state.mode==='zig'?'none':'';$('miniDelta').style.display=state.mode==='zig'?'inline':'none';
+$('mainWinding').textContent=state.mode==='zig'?'Δ':'yn';
+document.querySelectorAll('.connection-mode').forEach(g=>g.style.display=g.id==='connection-'+state.mode?'inline':'none');
+$('faultTitleSvg').textContent=state.cause==='jumper'?'ПРОБИВ ПО ИЗОЛАТОР':'ПОВРЕДЕН ИЗОЛАТОР';
+$('faultDetailSvg').textContent=state.cause==='jumper'?'атмосферно пренапрежение към заземена траверса':'нарушена изолация на проводника към траверсата';
+// Движещият се мост е премахнат; двете причини използват реалистичен изолаторен въздушен пробив.
+$('brokenInsulator').style.opacity=state.cause==='insulator'?'1':'0';
+}
+function updateFaultVisuals(stage,tm){
+ $('moistureDrops').style.opacity=String(Math.max(0,Math.min(1,(state.humidity-50)/30)));
+
+ // Анимационна визуализация: напрегнатост -> йонизация -> дъга -> дейонизация.
+ // Не представя електродинамичен разчет на импулсния пробив.
+ const ionizing=['ionize','arc','arc_undercurrent','alarm_hold','arc_again'].includes(stage);
+ const cooling=stage==='dead'||stage==='self_clearing';
+ const activeSurge=state.cause==='jumper'&&['approach','ionize','arc','arc_undercurrent','arc_again'].includes(stage);
+ $('fieldArcs').style.opacity=state.cause==='jumper'&&(stage==='approach'||ionizing)?(ionizing?'.95':'.52'):(stage==='ready'&&state.humidity>=65?String(Math.min(.35,(state.humidity-60)/80)):'0');
+ $('surgeSymbol').style.opacity=activeSurge?(ionizing?'1':'.35'):'0';
+ $('ionFocus').style.opacity=ionizing?'1':cooling?'.28':'0';
+ $('noIonFocus').style.opacity=ionizing?'0':cooling?'.5':'1';
+ $('ionStageText').textContent=ionizing?'ЙОНИЗАЦИЯ · РАЗРЯДЕН КАНАЛ':cooling?'ДЕЙОНИЗАЦИЯ · ВЪЗСТАНОВЯВАНЕ':(stage==='ready'&&state.humidity>=65?'УВЛАЖНЯВАНЕ · ПОВИШЕН РИСК':'ВЪЗДУХЪТ Е ИЗОЛАТОР');
+ $('ionStageText').setAttribute('fill',ionizing?'#bc3e39':cooling?'#a16a1d':'#356e88');
+ const q=Math.sin(state.t*27)*2;
+ const arc=state.cause==='jumper'
+   ? `M1131 215 L${(1116+q).toFixed(1)} 227 L${(1123-q).toFixed(1)} 232 L1108 249`
+   : `M1131 215 L${(1118+q).toFixed(1)} 229 L${(1126-q).toFixed(1)} 237 L1108 249`;
+ $('arcHalo').setAttribute('d',arc);$('arcBolt').setAttribute('d',arc);
+ $('gasCloud').setAttribute('transform','translate(58 -42)');
+ $('ionParticles').setAttribute('transform','translate(62 -49)');
+}
+function show(){
+ const humidityStatus=$('humidState');
+ const humidityTriggered=state.manualHumidity&&state.running;
+ const needsTrip=(!willTrip()?' За АПВ разреши изключване по защита в този режим.':'');
+ humidityStatus.className='humidstatus'+(humidityTriggered?' active':state.humidity>=65?' wet':'');
+ humidityStatus.textContent=humidityTriggered
+  ?'Йонизацията е стартирана от плъзгача при 80% влажност. Следят се дъгата, защитата, QF и АПВ.'+needsTrip
+  :state.humidity<80
+  ?(state.humidity>=65?'Влажността е '+state.humidity+'%. Виждат се признаци на овлажняване; повиши до 80%, за да стартира учебният пробив.':'Повиши влажността от '+state.humidity+'% до 80%, за да започне автоматично учебната йонизация.')
+  :'Влажността е '+state.humidity+'%. За нов цикъл премести плъзгача под 80% и отново над прага или натисни „Стартирай“. '+needsTrip;
+ updateControls(); const stage=getStage(state.t); if(stage!==lastStage){lastStage=stage;}; const desc=getStageDesc(stage),tm=getTimeline();
+const breakerClosed= !['dead','lockout','blocked'].includes(stage);
+// Reclosing into a permanent fault: the breaker is closed until the second protective trip.
+const danger = ['ionize','arc','arc_undercurrent','alarm_hold','arc_again'].includes(stage);
+const cooling = ['dead','self_clearing'].includes(stage);
+const ionized = danger || (stage==='reclose'&&!tm.success);
+updateFaultVisuals(stage,tm);const svg=$('scheme');svg.setAttribute('class',(danger?'svg-live ':'')+(cooling?'svg-cooling ':'')+(breakerClosed?'':'svg-dead ')+(stage==='dead'?'svg-wait ':'')+(stage==='lockout'||stage==='blocked'?'svg-lockout ':'')+(['success','reclaimed','self_cleared'].includes(stage)?'svg-success ':'')+(danger?'svg-trip ':'')+(['alarm_hold','arc_undercurrent'].includes(stage)?'svg-alarm ':'')+(state.kind==='permanent'?'svg-permanent ':'')+(state.cause==='insulator'?'svg-insulator ':'')+(stage==='ready'||stage==='approach'?'svg-normal':''));
+// In momentary reclose show a flash if the fault persists.
+$('arcGroup').style.opacity= ionized ? 1:0;$('gasCloud').style.opacity= danger ? Math.min(1,.30+.006*state.humidity) : cooling ? Math.max(.03, 1-(state.t-tm.tTrip)/Math.max(.35,state.dead))*.45 : 0;
+$('airFlow').style.opacity=cooling?1:0;
+$('qfSvgLabel').textContent=breakerClosed?'ВКЛ.':'ИЗКЛ.';$('qfSvgLabel').setAttribute('fill',breakerClosed?'#167e58':'#c83748');
+$('relayLight').setAttribute('fill',danger?'#df3549':['dead','lockout','blocked'].includes(stage)?'#df3549':['alarm_hold','arc_undercurrent'].includes(stage)?'#e0a02a':'#16ab70');
+$('arLight').setAttribute('fill',stage==='lockout'||stage==='blocked'?'#d63045':stage==='dead'||stage==='reclose'?'#ebaf27':['success','reclaimed','self_cleared'].includes(stage)?'#1fa46b':'#268bad');
+$('arSvg').textContent=stage==='dead'?'ЧАКАНЕ':stage==='reclose'?'ВКЛЮЧВА':stage==='lockout'||stage==='blocked'?'БЛОК.':stage==='success'||stage==='reclaimed'?'УСПЕХ':'ГОТОВО';
+$('airLabel').textContent= danger?'ЙОНИЗАЦИЯ · ЕЛЕКТРИЧЕСКА ДЪГА':cooling?'РАЗСЕЙВАНЕ · СВЕЖ ВЪЗДУХ':['success','reclaimed','self_cleared'].includes(stage)?'ИЗОЛАЦИЯТА Е ВЪЗСТАНОВЕНА':stage==='lockout'?'ТРАЙНА ПОВРЕДА · БЛОКИРАНЕ':'ВЪЗДУХЪТ Е ИЗОЛАТОР';
+$('airLabel').setAttribute('fill',danger?'#bd3343':stage==='lockout'?'#b8273a':'#2284a4');
+$('sceneStatus').textContent=desc[0];
+$('scenarioText').innerHTML='<span class="statusdot '+(desc[2]==='error'?'red':desc[2]==='warn'?'amber':'')+'"></span>'+desc[0];
+$('workingLabel').textContent= stage==='dead'&&!state.block?'АПВ след: '+fmt(Math.max(0,tm.tClose-state.t))+' s':state.block?'АПВ блокирано (безопасност)':state.mode==='l'?'Компенсация с бобина':state.mode==='iso'?'Изолирана неутрала':'Учебен сценарий: един опит';
+$('qfKpi').textContent=breakerClosed?'ВКЛЮЧЕН':'ИЗКЛЮЧЕН';$('qfKpi').className=breakerClosed?'green':'red';
+$('relayKpi').textContent=danger?'TRIP / ПУСК':['dead','lockout','blocked'].includes(stage)?'ИЗКЛЮЧИЛА':['alarm_hold','arc_undercurrent'].includes(stage)?'СИГНАЛ':'ГОТОВА';$('relayKpi').className=danger?'red':['alarm_hold','arc_undercurrent'].includes(stage)?'amber':'green';
+$('apvKpi').textContent=stage==='dead'?'ПАУЗА':stage==='reclose'?'ВКЛЮЧВА':stage==='blocked'||stage==='lockout'?'БЛОКИРАНО':stage==='success'||stage==='reclaimed'?'УСПЕШНО':['alarm_hold','arc_undercurrent','self_clearing','self_cleared'].includes(stage)?'НЕ Е НУЖНО':'ГОТОВО';$('apvKpi').className=stage==='lockout'||stage==='blocked'?'red':stage==='dead'||stage==='reclose'?'amber':'green';
+$('timeKpi').textContent=fmt(state.t)+' s';
+const steps=[...document.querySelectorAll('.step')],n=stepNo(stage);steps.forEach((s,i)=>{s.classList.toggle('active',i===n);s.classList.toggle('past',i<n);s.classList.toggle('failed',i===5&&['lockout','blocked','alarm_hold'].includes(stage));});
+const msg=$('message');msg.className='message '+(desc[2]==='error'?'error':desc[2]==='warn'?'warn':desc[2]==='ok'?'ok':'');msg.innerHTML='<b>'+desc[0]+'</b>'+desc[1];
+const end = !willTrip()?(state.kind==='transient'?tm.selfClear+1.05:tm.tArc+1.6):(state.block?tm.tClose+.5:tm.success?tm.endSuccessful+.4:tm.endFailed);
+if(state.running && state.t>=end){state.t=end;state.paused=true;state.finish=true;}
+$('pause').textContent=state.finish?'✓ Завършено':state.paused&&state.running?'▶ Продължи':'Ⅱ Пауза';$('pause').disabled=!state.running||state.finish;
+}
+function reset(){state.running=false;state.paused=false;state.finish=false;state.manualHumidity=false;state.t=0;lastStamp=0;lastStage='';if(frameHandle)cancelAnimationFrame(frameHandle);frameHandle=null;show()}
+function start(fromHumidity=false){if(frameHandle)cancelAnimationFrame(frameHandle);state.manualHumidity=fromHumidity;state.running=true;state.paused=false;state.finish=false;state.t=fromHumidity?1.35:0;lastStage='';lastStamp=0;show();frameHandle=requestAnimationFrame(tick)}
+function tick(now){if(!state.running){frameHandle=null;return}if(!lastStamp)lastStamp=now;let dt=Math.min(.09,(now-lastStamp)/1000);lastStamp=now;if(!state.paused)state.t+=dt*1.4;show();if(state.running&&!state.paused)frameHandle=requestAnimationFrame(tick);else frameHandle=null;}
+function updateOption(key,val){state[key]=val;reset();}
+document.querySelectorAll('.modebtn').forEach(b=>b.addEventListener('click',()=>updateOption('mode',b.dataset.mode)));
+$('causeJumper').addEventListener('click',()=>{state.cause='jumper';state.kind='transient';reset()});$('causeInsulator').addEventListener('click',()=>{state.cause='insulator';state.kind='permanent';reset()});
+$('scenarioTransient').addEventListener('click',()=>updateOption('kind','transient'));$('scenarioPermanent').addEventListener('click',()=>updateOption('kind','permanent'));
+// Ръчната влажност и настройките на защитата са различни механизми.
+// Влажността НЕ нулира стартирал АПВ: първото пресичане отдолу нагоре на учебния праг 80% го задейства.
+$('humidity').addEventListener('input',e=>{
+ const oldHumidity=state.humidity;
+ state.humidity=Number(e.target.value);
+ if(oldHumidity<80&&state.humidity>=80&&(!state.running||state.finish))start(true);
+ else show();
+});
+[['protectTime','protect'],['deadTime','dead'],['reclaimTime','reclaim']].forEach(([id,key])=>$(id).addEventListener('input',e=>{state[key]=Number(e.target.value);reset()}));
+$('enableTrip').addEventListener('change',e=>{state.tripOptional=e.target.checked;reset()});$('blockAPV').addEventListener('change',e=>{state.block=e.target.checked;if(!state.running)reset();else show()});
+$('start').addEventListener('click',()=>start(false));$('reset').addEventListener('click',reset);$('pause').addEventListener('click',()=>{if(!state.running)return;state.paused=!state.paused;lastStamp=0;show();if(!state.paused&&frameHandle===null)frameHandle=requestAnimationFrame(tick)});
+show();})();
+</script>
+</body>
+</html>

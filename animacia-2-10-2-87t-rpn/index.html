@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="доцент д-р инж. Величко Атанасов">
+<meta name="description" content="Интерактивен инженерен учебен модел: трансформаторна диференциална защита 87T и регулиране на напрежението чрез РПН (OLTC), 110/20 kV.">
+<title>Анимация 2.10.2 · Диференциална защита 87T и РПН</title>
+<style>
+:root{--ink:#163247;--muted:#607889;--blue:#176c9a;--navy:#14384e;--cyan:#e8f6fc;--line:#d5e3eb;--surface:#fff;--bg:#edf3f7;--green:#148165;--red:#bd423d;--amber:#b77826;--pale:#f6fafc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.53 "Segoe UI",Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #edac39;outline-offset:2px}
+header{background:#16394e;color:white;border-bottom:3px solid #3291b2}header .inside{max-width:1450px;margin:auto;padding:17px 19px}h1{font-size:clamp(20px,2.1vw,30px);margin:0 0 4px;line-height:1.2}header p{font-size:13px;color:#d9ecf4;margin:0}main{max-width:1450px;margin:auto;padding:14px 14px 24px}.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}.tab{border:1px solid #b9d1de;background:white;border-radius:10px;padding:13px;text-align:left;color:#274b60}.tab strong{font-size:16px;display:block}.tab span{display:block;color:#60788a;font-size:12px;margin-top:2px}.tab.selected{border:2px solid #257f9f;background:#e8f5fb;padding:12px;box-shadow:0 2px 9px #0e547b18}.tab.selected strong{color:#145c7b}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:11px;box-shadow:0 3px 14px #113e5210;overflow:hidden}.boxtitle{padding:10px 14px;border-bottom:1px solid #dce8ee;background:linear-gradient(180deg,#fafdff,#f0f7fa);font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}.boxtitle span{font-size:11.5px;font-weight:600;color:#688294}.twocol{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(312px,.72fr);gap:12px;align-items:start}.scene{padding:8px 8px 0;background:linear-gradient(180deg,#fbfeff,#f4f9fb)}svg{display:block;width:100%;height:auto}.right{padding:13px 15px}.right h2{margin:2px 0 8px;font-size:19px}.sub{color:var(--muted);font-size:12px;margin:0 0 10px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{border:1px solid #d6e5ec;background:#f8fbfd;padding:9px;border-radius:8px;min-width:0}.metric small{display:block;font-size:11px;color:#5a7282}.metric b{display:block;font-size:clamp(18px,2.2vw,24px);line-height:1.25;color:#175e80;margin-top:3px;font-variant-numeric:tabular-nums}.metric b.red{color:var(--red)}.metric b.green{color:var(--green)}.metric b.amber{color:#9e6d23}
+.message{margin:10px 0 0;background:#eff8fc;border-left:4px solid #237f9f;padding:9px 11px;border-radius:5px;font-size:12.5px;line-height:1.5}.message.good{border-color:var(--green);background:#effaf5}.message.bad{border-color:var(--red);background:#fff3f1}.message.warn{border-color:var(--amber);background:#fff8ee}.controls{padding:12px 14px}.controlsTitle{color:#275c73;font-weight:800;font-size:13px;margin:0 0 7px}.scenarios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.scenario{background:#fff;border:1px solid #b9ced9;border-radius:7px;color:#29536a;padding:9px 7px;text-align:left;min-height:53px;font-weight:750;font-size:12.5px}.scenario.active{background:#e3f3fb;color:#12587e;border-color:#2283a9;box-shadow:inset 0 0 0 1px #2283a9}.scenario:hover,.btn:hover{filter:brightness(.978)}.bar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px}.btn{background:#fff;color:#245670;border:1px solid #b6d0dc;padding:9px 13px;border-radius:7px;font-size:12.5px;font-weight:800}.btn.primary{background:#167da5;border-color:#167da5;color:#fff}.btn.alert{background:#fff3f1;border-color:#dfb3b0;color:#9b3935}.btn:disabled{opacity:.55;cursor:not-allowed}.note{font-size:11px;color:#69828d}.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:10px 0}.timeStep{background:#f8fafc;border:1px solid #dce7ed;border-radius:8px;padding:8px 7px;min-height:73px;text-align:center}.timeStep .num{display:block;font-size:10px;font-weight:850;color:#4e7e94}.timeStep b{font-size:12px;display:block;margin:4px 0}.timeStep.active{background:#e8f5fb;border-color:#2790b3}.timeStep.done{border-color:#9fcfca;background:#f3fbf9}.timeStep.alert{background:#fff2ef;border-color:#d99491}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.pad{padding:14px}.sectionH{font-size:16px;font-weight:800;margin:0 0 8px}.simple{color:#476171;font-size:13px;margin:6px 0}.smallmono{font-variant-numeric:tabular-nums;font-weight:750;color:#205d7b}.hint{background:#f4f8fa;border:1px solid #dfebf0;border-radius:7px;padding:9px 10px;font-size:12px;margin:9px 0}.fine{font-size:11px;color:#677c87}.settings{margin-top:12px}.settings>summary{cursor:pointer;list-style-position:inside;padding:12px 15px;background:#f5fafc;font-size:13px;font-weight:800;color:#24556d}.settings .inner{padding:12px 15px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.control label{font-size:12px;font-weight:750;display:flex;justify-content:space-between;gap:8px}.control output{color:#156a8b;font-weight:800;white-space:nowrap}.control input[type=range]{width:100%;accent-color:#287eaa}.checkline{font-size:12px;display:flex;align-items:center;gap:9px;margin:8px 0}.checkline input{accent-color:#217fa5;width:17px;height:17px}.segmented{display:flex;gap:6px;flex-wrap:wrap}.segmented button{background:#fff;border:1px solid #c4dbe6;color:#29647d;border-radius:6px;padding:6px 9px;font-size:12px;font-weight:700}.segmented button.sel{background:#dff0f8;border-color:#267da1}.datas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.mini{background:#f5f9fa;border:1px solid #dce8ec;padding:8px;border-radius:7px;font-size:11px;color:#577484}.mini b{font-size:16px;color:#155d7d;display:block}.citation{font-size:11px;line-height:1.6;color:#658090}.citation a{color:#145f89}.footer{text-align:center;color:#607685;font-size:11.5px;margin:15px 0 0}.hidden{display:none!important}.voltageKey{display:flex;gap:13px;flex-wrap:wrap;justify-content:center;margin:0 0 8px;font-size:11px;color:#516c7a}.dot{display:inline-block;width:11px;height:4px;vertical-align:middle;border-radius:3px;margin-right:5px}.labelPill{background:#e5f4fa;border-radius:4px;padding:2px 6px;font-size:11px;color:#155c7b;font-weight:800}
+@media(max-width:1050px){.twocol,.bottom{grid-template-columns:1fr}.right{padding:12px}.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:720px){main{padding:9px}.tabs{gap:6px}.tab strong{font-size:13px}.tab span{font-size:10px}.scenarios{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr}.timeline{gap:3px}.timeStep{padding:7px 3px;min-height:76px}.timeStep b{font-size:10px}.timeStep .num{font-size:9px}.pad{padding:11px}header .inside{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* SVG styling */
+.bgsky{fill:#f4fbfe}.steel{stroke:#47677a;fill:#dce8ed}.wire{stroke:#345668;fill:none;stroke-width:4;stroke-linecap:round}.flow{stroke-dasharray:6 13;animation:travel 2.1s linear infinite}.flowGreen{stroke:#218c81}.flowRed{stroke:#c44640}.flowBlue{stroke:#2a8eb3}.tripSignal{stroke:#c44640;stroke-dasharray:7 9;stroke-width:3.3;fill:none}.wave{fill:none;stroke:#156d96;stroke-width:3}.faultFlash{stroke:#ffb232;stroke-width:8;fill:none;stroke-linejoin:round;filter:drop-shadow(0 0 6px #f7a922)}@keyframes travel{to{stroke-dashoffset:-95}}
+</style>
+</head>
+<body>
+<header><div class="inside"><h1>Анимация 2.10.2 · Диференциална защита 87T и РПН</h1><p>Учебен модел на подстанция 110/20 kV · два независими екрана · цифрова защита · регулиране под товар</p></div></header>
+<main>
+<div class="tabs" role="tablist" aria-label="Избери учебна анимация">
+ <button id="tab87" class="tab selected" role="tab" aria-selected="true"><strong>01 · Диференциална защита 87T</strong><span>Вътрешна повреда · ТТ · спирачна характеристика · TRIP</span></button>
+ <button id="tabTap" class="tab" role="tab" aria-selected="false"><strong>02 · РПН / регулатор на напрежение</strong><span>Стъпки · нечувствителна зона · дълъг извод · ФЕЦ</span></button>
+</div>
+<section id="panel87" role="tabpanel">
+ <div class="twocol">
+  <div class="box">
+   <div class="boxtitle">Трансформатор 110/20 kV · защитавана зона между ТТ <span>YNyn0 · условен пример</span></div>
+   <div class="scene">
+    <svg id="s87" viewBox="0 0 1080 540" role="img" aria-label="Защитавана зона между токовите трансформатори, реле 87T, два прекъсвача и силов трансформатор">
+     <defs><linearGradient id="sky87" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9fdff"/><stop offset="1" stop-color="#edf7fa"/></linearGradient><filter id="shade87" x="-30%" y="-35%" width="170%" height="180%"><feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#1f5365" flood-opacity=".2"/></filter></defs>
+     <rect width="1080" height="540" rx="8" fill="url(#sky87)"/>
+     <rect x="22" y="28" width="1036" height="474" rx="10" fill="none" stroke="#9db9ca" stroke-width="2" stroke-dasharray="12 8"/>
+     <text x="43" y="56" fill="#315973" font-size="17" font-weight="800">ПОДСТАНЦИЯ 110/20 kV · СИЛОВ ТРАНСФОРМАТОР T1</text>
+     <rect x="296" y="112" width="424" height="286" rx="10" fill="#eaf6fa" fill-opacity=".75" stroke="#2c82a5" stroke-width="2.5" stroke-dasharray="10 7"/>
+     <text x="507" y="141" text-anchor="middle" font-size="16" font-weight="800" fill="#196489">ЗАЩИТАВАНА ЗОНА 87T</text>
+     <path class="wire" d="M37 241H100M142 241H287M303 241H428M602 241H717M733 241H833M879 241H1025"/>
+     <text x="63" y="216" font-size="14" fill="#497082" font-weight="750">110 kV</text><text x="953" y="216" font-size="14" fill="#497082" font-weight="750">20 kV</text>
+     <!-- HV CB -->
+     <g id="cbHV"><rect x="100" y="218" width="42" height="46" rx="5" fill="#fff" stroke="#4a7184" stroke-width="2.5"/><path id="hvBlade" d="M109 241H134" stroke="#178068" stroke-width="4.5" stroke-linecap="round"/><circle cx="109" cy="241" r="3" fill="#2a617a"/><circle cx="134" cy="241" r="3" fill="#2a617a"/></g>
+     <text x="121" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#3a6680">QF 110</text>
+     <g><ellipse cx="295" cy="241" rx="14" ry="28" fill="#fff" stroke="#2177a1" stroke-width="4"/><text x="295" y="288" text-anchor="middle" font-size="13" font-weight="800" fill="#17688b">ТТ 110</text></g>
+     <g><ellipse cx="725" cy="241" rx="14" ry="28" fill="#fff" stroke="#2177a1" stroke-width="4"/><text x="725" y="288" text-anchor="middle" font-size="13" font-weight="800" fill="#17688b">ТТ 20</text></g>
+     <!-- transformer --><g filter="url(#shade87)"><circle cx="487" cy="236" r="58" fill="#fff" stroke="#3b6073" stroke-width="4"/><circle cx="550" cy="236" r="58" fill="#fff" stroke="#3b6073" stroke-width="4"/></g>
+     <path d="M488 226V198M488 226L468 239M488 226L506 239M551 226V198M551 226L531 239M551 226L569 239" stroke="#2d556a" stroke-width="3.5" fill="none"/><circle cx="488" cy="226" r="3" fill="#2d556a"/><circle cx="551" cy="226" r="3" fill="#2d556a"/>
+     <text x="519" y="323" text-anchor="middle" font-weight="850" font-size="16" fill="#254f65">T1 · 40 MVA</text><text x="519" y="341" text-anchor="middle" font-size="13" fill="#557489">YNyn0 · звезда–звезда</text>
+     <rect id="faultIn" x="496" y="151" width="50" height="27" rx="6" fill="#fff0eb" stroke="#d89484" style="display:none"/><text id="fInsideText" x="521" y="169" text-anchor="middle" font-size="11" fill="#af4239" font-weight="800" style="display:none">ВЪТРЕ</text><path id="faultBoltInside" class="faultFlash" d="M519 178L506 194L523 199L509 216" style="display:none"/>
+     <path id="faultBoltExternal" class="faultFlash" d="M961 227L948 246L965 248L952 270" style="display:none"/><text id="faultOutsideLabel" x="959" y="302" text-anchor="middle" font-size="12" font-weight="800" fill="#ad463b" style="display:none">ВЪНШНА ПОВРЕДА</text>
+     <g id="inrushIcon" style="display:none"><path d="M500 155Q512 145 522 155T546 155" fill="none" stroke="#c18528" stroke-width="4"/><text x="524" y="142" text-anchor="middle" font-size="13" font-weight="850" fill="#a16a1d">ПУСКОВ ТОК</text></g>
+     <!-- MV CB -->
+     <g><rect x="834" y="218" width="45" height="46" rx="5" fill="#fff" stroke="#4a7184" stroke-width="2.5"/><path id="lvBlade" d="M841 241H872" stroke="#178068" stroke-width="4.5" stroke-linecap="round"/><circle cx="841" cy="241" r="3" fill="#2a617a"/><circle cx="872" cy="241" r="3" fill="#2a617a"/></g>
+     <text x="856" y="289" text-anchor="middle" font-size="13" font-weight="800" fill="#3a6680">QF 20</text>
+     <g id="currentFlowHV" class="flow flowGreen" fill="none" stroke-width="4"><path d="M314 218H410"/></g><g id="currentFlowLV" class="flow flowBlue" fill="none" stroke-width="4"><path d="M617 218H707"/></g>
+     <text id="hvIlabel" x="338" y="204" font-size="12" font-weight="750" fill="#217a83">I₁* →</text><text id="lvIlabel" x="611" y="204" font-size="12" font-weight="750" fill="#21769a">← I₂*</text>
+     <!-- relay -->
+     <path d="M295 270V415H423M725 270V415H611" stroke="#347ca3" stroke-width="2.7" stroke-dasharray="6 7" fill="none"/>
+     <rect id="relay87" x="423" y="381" width="188" height="107" rx="9" fill="#fff" stroke="#6e9eb3" stroke-width="2.6"/>
+     <rect x="438" y="392" width="157" height="45" rx="6" fill="#1c4558"/><text x="516" y="412" text-anchor="middle" font-size="21" font-weight="850" fill="#f0fcff">87T</text><text id="relay87Text" x="516" y="429" text-anchor="middle" font-size="12" font-weight="750" fill="#bce5ef">ГОТОВА</text>
+     <circle id="relay87Light" cx="463" cy="464" r="8" fill="#21b17f"/><text x="482" y="468" font-size="12" font-weight="750" fill="#476a7d">Реле</text>
+     <path id="tripHv" d="M423 444H180V299H120V265" stroke="#c94440" stroke-dasharray="6 7" stroke-width="3" fill="none" style="display:none"/>
+     <path id="tripLv" d="M611 444H888V308H854V265" stroke="#c94440" stroke-dasharray="6 7" stroke-width="3" fill="none" style="display:none"/>
+     <text x="35" y="520" font-size="11.5" fill="#5b7f91">Сравняват се приведени фазори с посоки към зоната; измерените първични токове от двете страни не са равни по амплитуда.</text>
+    </svg>
+   </div>
+   <div class="controls">
+    <p class="controlsTitle">Избери състояние</p>
+    <div class="scenarios" id="diffChoices">
+      <button class="scenario active" data-diff="normal">Нормален товар</button>
+      <button class="scenario" data-diff="external">Външно късо</button>
+      <button class="scenario" data-diff="internal">Вътрешна повреда</button>
+      <button class="scenario" data-diff="inrush">Намагнитващ пуск</button>
+    </div>
+    <div class="bar"><button class="btn primary" id="diffRun">▶ Покажи процеса</button><button class="btn" id="diffStep">Следващ етап</button><button class="btn alert" id="diffReset">↺ Нулирай</button><span class="note">Ускорена учебна последователност</span></div>
+    <div class="timeline" id="diffSteps"></div>
+   </div>
+  </div>
+  <aside class="box"><div class="boxtitle">Оперативна информация <span>87T · една приведена фаза</span></div><div class="right">
+    <h2 id="dTitle">Нормална работа</h2><p class="sub" id="dSummary">Токовете през ТТ са приведени към обща база.</p>
+    <div class="metrics">
+      <div class="metric"><small>Приведен ток I₁*</small><b id="di1">0,94 pu</b></div><div class="metric"><small>Приведен ток I₂*</small><b id="di2">−0,92 pu</b></div>
+      <div class="metric"><small>Диференциален I<sub>diff</sub></small><b id="didiff">0,02 pu</b></div><div class="metric"><small>Спирачен I<sub>rest</sub></small><b id="direst">0,93 pu</b></div>
+      <div class="metric"><small>Условие за сработване</small><b id="dThreshold">0,43 pu</b></div><div class="metric"><small>Състояние</small><b class="green" id="dStatus">ГОТОВА</b></div>
+    </div>
+    <div id="dMessage" class="message good">Нормалният товар не предизвиква изключване.</div>
+    <div class="hint"><b>Фазорна постановка</b><div>I<sub>diff</sub> = |I₁* + I₂*|</div><div>I<sub>rest</sub> = (|I₁*| + |I₂*|) / 2</div><div>I<sub>diff</sub> &gt; I<sub>min</sub> + k · I<sub>rest</sub> → пуск на 87T (учебно еднонаклонно стъпало)</div></div>
+    <p class="fine">Векторната група, коефициентите на ТТ и РПН се компенсират цифрово; числата са условни. Реалната защита използва трифазни величини, повече стъпала и допълнителни блокировки.</p>
+  </div></aside>
+ </div>
+ <div class="bottom">
+   <section class="box"><div class="boxtitle">Спирачна характеристика · пример за 87T</div><div class="pad">
+     <svg id="diffChart" viewBox="0 0 650 280" role="img" aria-label="Графика на диференциален ток спрямо спирачен ток и точка на избрания режим">
+       <rect x="55" y="24" width="548" height="210" fill="#f9fcff" stroke="#dce7ee"/><g id="diffGrid"></g>
+       <path id="biasLine" d="" stroke="#267da3" stroke-width="3" fill="none"/><circle id="diffPoint" cx="110" cy="194" r="9" stroke="white" stroke-width="3" fill="#16816b"/>
+       <text x="320" y="265" text-anchor="middle" font-size="12" fill="#59788b">Irest · pu</text><text x="23" y="130" font-size="12" text-anchor="middle" fill="#59788b" transform="rotate(-90 23 130)">Idiff · pu</text>
+       <text x="82" y="40" font-size="12" fill="#287598" font-weight="750">Над линията: зона на пуск</text>
+     </svg>
+     <p class="simple" id="dChartText">При нормален товар диференциалният ток остава под прага.</p>
+   </div></section>
+   <section class="box"><div class="boxtitle">Какво трябва да запомним?</div><div class="pad">
+     <p class="simple"><b>Нормален товар:</b> приведените токове се балансират.</p>
+     <p class="simple"><b>Външно късо:</b> големи преминаващи токове, но 87T остава устойчива.</p>
+     <p class="simple"><b>Вътрешна повреда:</b> I<sub>diff</sub> над прага → TRIP на прекъсвачите от всички захранващи страни.</p>
+     <p class="simple"><b>Намагнитващ пуск:</b> в демонстрирания случай втората хармонична ограничава неправилното действие на спирачното стъпало; високото нестабилизирано стъпало може да има различна логика.</p>
+     <p class="hint"><b>Важно:</b> изключването от 87T обикновено блокира автоматично повторно включване (АПВ 79). Не се допуска автоматично повторно подаване на напрежение към трансформатор с неизяснена вътрешна повреда.</p>
+   </div></section>
+ </div>
+ <details class="box settings"><summary>Настройки и допълнителна проверка на 87T · разгъни</summary><div class="inner">
+   <div class="formgrid">
+     <div class="control"><label for="dMin">Минимална уставка Imin <output id="dMinOut">0,20 pu</output></label><input id="dMin" type="range" min="0.10" max="0.80" step="0.05" value="0.20"></div>
+     <div class="control"><label for="dSlope">Наклон k <output id="dSlopeOut">25%</output></label><input id="dSlope" type="range" min="10" max="65" step="5" value="25"></div>
+     <div class="control"><label for="ctError">Грешка на ТТ при външна повреда <output id="ctErrorOut">4%</output></label><input id="ctError" type="range" min="0" max="25" step="1" value="4"></div>
+     <div class="control"><label for="harm2">Праг 2-ра хармонична за блокировка <output id="harm2Out">15%</output></label><input id="harm2" type="range" min="10" max="40" step="1" value="15"></div>
+   </div>
+   <div class="checkline"><input id="inrushBlock" type="checkbox" checked><label for="inrushBlock">Разреши условна блокировка на спирачното стъпало при намагнитващ пуск</label></div>
+   <p class="fine">Формулите са учебни и използват една фаза след компенсация. За действителни уставки се използва ръководството на конкретното реле, измервателната схема, характеристиките на ТТ и трансформатора.</p>
+ </div></details>
+</section>
+
+<section id="panelTap" role="tabpanel" class="hidden">
+ <div class="twocol">
+  <div class="box"><div class="boxtitle">РПН · автоматично регулиране на напрежението <span>110/20 kV · учебен регулатор</span></div>
+   <div class="scene"><svg id="tapSVG" viewBox="0 0 1080 540" role="img" aria-label="Силов трансформатор с РПН, регулатор на напрежение, шини 20 kV и дълъг извод с фотоволтаична централа">
+     <defs><linearGradient id="tapBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafdff"/><stop offset="1" stop-color="#eef8fa"/></linearGradient></defs>
+     <rect width="1080" height="540" rx="8" fill="url(#tapBg)"/><rect x="22" y="34" width="510" height="445" rx="9" fill="#f3fafc" stroke="#93b1c2" stroke-width="2" stroke-dasharray="10 8"/>
+     <text x="40" y="62" fill="#315b70" font-size="17" font-weight="850">ПОДСТАНЦИЯ 110/20 kV</text><text x="610" y="61" fill="#315b70" font-size="17" font-weight="850">РАЗПРЕДЕЛИТЕЛЕН ИЗВОД 20 kV</text>
+     <path d="M67 251H185M365 251H516M517 251H1028" fill="none" stroke="#43697e" stroke-width="5" stroke-linecap="round"/>
+     <text x="76" y="230" fill="#49748a" font-size="14">110 kV</text>
+     <g><circle cx="260" cy="251" r="73" fill="white" stroke="#507489" stroke-width="4"/><circle cx="316" cy="251" r="73" fill="white" stroke="#507489" stroke-width="4"/>
+      <path d="M262 239V210M262 239L241 251M262 239L283 251M314 239V210M314 239L293 251M314 239L335 251" stroke="#2e586d" stroke-width="4" fill="none"/>
+      <path id="tapMark" d="M236 192L247 211M252 190L266 216" fill="none" stroke="#c18a32" stroke-width="4"/>
+      <path d="M238 195L257 179M257 179L249 179M257 179L256 187" fill="none" stroke="#c18a32" stroke-width="2.5"/>
+      <text x="288" y="350" text-anchor="middle" fill="#265c77" font-size="16" font-weight="800">T1 · РПН</text>
+     </g>
+     <rect x="114" y="370" width="330" height="79" rx="9" fill="white" stroke="#b6cfdc" stroke-width="2"/>
+     <text x="132" y="393" fill="#285b77" font-size="13.5" font-weight="850">АВТОМАТИЧЕН РЕГУЛАТОР</text><text id="tapTextInside" x="132" y="419" font-size="18" font-weight="850" fill="#1c779b">Стъпка: 0</text>
+     <text id="tapInsideMessage" x="132" y="437" font-size="11.5" fill="#69828d">Измерва U на шините</text>
+     <path d="M444 410H483V271" stroke="#3091b1" stroke-width="2.5" stroke-dasharray="6 7" fill="none"/>
+     <rect x="493" y="234" width="78" height="38" rx="4" fill="#e2f1f8" stroke="#8fbbd1" stroke-width="2"/>
+     <text x="532" y="258" text-anchor="middle" font-size="15" font-weight="850" fill="#16658a">ШИНИ</text>
+     <text id="busLabel" x="581" y="227" font-size="16" font-weight="850" fill="#195f84">20,00 kV</text>
+     <g stroke="#6a8795" stroke-width="3.4" fill="none">
+       <path d="M685 230L678 396M705 230L712 396M685 230H705M681 280H709M680 335H711M679 392H715"/>
+       <path d="M683 280L707 335M707 280L681 335M681 336L712 392M711 335L679 392" stroke-width="2.2"/>
+       <path d="M871 230L864 396M891 230L898 396M871 230H891M868 280H895M866 335H897M865 392H899"/>
+       <path d="M870 280L895 335M894 280L866 335M867 336L898 392M897 335L865 392" stroke-width="2.2"/>
+     </g>
+     <path d="M517 251Q773 271 1028 251" fill="none" stroke="#32749b" stroke-width="4.8"/>
+     <path id="tapFlow" d="M600 256Q781 271 988 255" fill="none" stroke="#148e88" stroke-width="3.5" stroke-dasharray="4 14"/>
+     <g><rect x="916" y="350" width="115" height="68" rx="7" fill="#fff" stroke="#91bdc3" stroke-width="2.3"/>
+       <path d="M927 394L945 365L963 394Z M964 394L981 365L1000 394Z" fill="#d5eeb9" stroke="#6baf75" stroke-width="1.7"/>
+       <path d="M933 397H1007" stroke="#4e9371" stroke-width="2"/>
+       <text x="973" y="413" text-anchor="middle" fill="#276f4f" font-size="12" font-weight="850">ФЕЦ</text>
+     </g>
+     <rect x="777" y="109" width="264" height="80" rx="7" fill="#fff" stroke="#b4d2df" stroke-width="2"/>
+     <text x="795" y="133" fill="#607e8f" font-size="13" font-weight="750">НАПРЕЖЕНИЕ В КРАЯ</text>
+     <text id="endLabel" x="795" y="170" fill="#1b6b8d" font-size="29" font-weight="900">19,40 kV</text>
+     <text id="flowLabel" x="690" y="300" text-anchor="middle" font-size="13" fill="#267b89" font-weight="750">P към потребителите →</text>
+     <text x="45" y="519" fill="#627b89" font-size="11.5">Посока „повиши U“ означава +1 учебна стъпка към напрежението на шините; физическото означение на стъпалата зависи от конструкцията.</text>
+   </svg></div>
+   <div class="controls">
+     <p class="controlsTitle">Сценарии за регулиране</p>
+     <div class="scenarios" id="tapChoices"><button class="scenario active" data-tapcase="normal">Нормален режим</button><button class="scenario" data-tapcase="low">Понижено U на шините</button><button class="scenario" data-tapcase="load">Дълъг натоварен извод</button><button class="scenario" data-tapcase="pv">Голяма ФЕЦ в края</button></div>
+     <div class="bar"><button id="tapRun" class="btn primary">▶ Автоматично регулиране</button><button id="tapOnce" class="btn">Една стъпка</button><button id="tapStop" class="btn">Пауза</button><button id="tapReset" class="btn alert">↺ Нулирай</button></div>
+     <div class="hint" id="tapProcess">Регулаторът следи напрежението на шините и действа само ако отклонението е извън нечувствителната зона достатъчно дълго.</div>
+   </div>
+  </div>
+  <aside class="box"><div class="boxtitle">Регулиране на напрежението <span>РПН · учебен AVR</span></div><div class="right">
+    <h2 id="tapTitle">Нормална работа</h2><p class="sub">Регулирането се извършва под товар, без да се прекъсва електрозахранването при нормално действие на РПН.</p>
+    <div class="metrics">
+      <div class="metric"><small>U на шините 20 kV</small><b id="tapBus">20,00 kV</b></div><div class="metric"><small>U в края на извода</small><b id="tapEnd">19,40 kV</b></div>
+      <div class="metric"><small>Избрана учебна стъпка</small><b id="tapNum">0</b></div><div class="metric"><small>Отклонение от заданието</small><b id="tapError">0,00 kV</b></div>
+      <div class="metric"><small>Поток на активна мощност</small><b id="tapNetP">2,0 MW</b></div><div class="metric"><small>Операции на РПН</small><b id="tapOps">0</b></div>
+    </div>
+    <div class="message good" id="tapMessage">Напрежението на шините е в зададената нечувствителна зона.</div>
+    <div class="hint">U<sub>край</sub> ≈ U<sub>шини</sub> − (R·P + X·Q)/U<sub>шини</sub><div class="fine">Тук P = P<sub>товар</sub> − P<sub>ФЕЦ</sub> и Q е условен трифазен поток. При P &lt; 0 може да има повишение на напрежението в края на извода.</div></div>
+  </div></aside>
+ </div>
+ <div class="bottom"><section class="box"><div class="boxtitle">Профил на напрежението по извода</div><div class="pad"><svg id="voltChart" viewBox="0 0 650 280" role="img" aria-label="Профил на напрежението по електропровод с товар или фотоволтаично производство"><rect x="59" y="20" width="535" height="214" fill="#fafdff" stroke="#dce8ef"/><g id="voltGrid"></g><rect id="voltBand" x="59" y="75" width="535" height="107" fill="#eff9f3" fill-opacity=".75"/><path id="voltCurve" d="" stroke="#177da2" stroke-width="4" fill="none"/><circle id="vPoint" r="7" fill="#b94c43" stroke="white" stroke-width="2.5"/><text x="320" y="264" text-anchor="middle" font-size="12" fill="#5f7c8b">Дължина на извода, km</text><text x="26" y="120" transform="rotate(-90 26 120)" text-anchor="middle" font-size="12" fill="#5f7c8b">U, kV</text></svg><p class="fine">Зелената лента 19–21 kV е само учебен ориентир ±5% около 20 kV, а не автоматично нормативен критерий за всеки обект.</p></div></section>
+  <section class="box"><div class="boxtitle">Основни инженерни изводи</div><div class="pad"><p class="simple"><b>Регулатор:</b> сравнява U<sub>шини</sub> със заданието, изчаква и подава една стъпка при необходимост.</p><p class="simple"><b>Нечувствителна зона:</b> предотвратява чести превключвания при малки колебания.</p><p class="simple"><b>Дълъг извод:</b> напрежението може да се понижава съществено по трасето независимо от регулирането на шините.</p><p class="simple"><b>Високо ФЕЦ производство:</b> обратният поток може да повиши U в края, докато U на шините остава в зададените граници.</p><p class="hint"><b>Приложимост:</b> при паралелни трансформатори е нужно съгласувано регулиране; при неизяснена повреда и изключен трансформатор не се допуска произволна команда за РПН.</p></div></section></div>
+ <details class="box settings"><summary>Настройки на РПН и параметри на извода · разгъни</summary><div class="inner"><div class="formgrid">
+   <div class="control"><label for="tSource">Отклонение на захранващото U <output id="tSourceOut">0%</output></label><input id="tSource" type="range" min="-8" max="8" step="0.5" value="0"></div>
+   <div class="control"><label for="tLoad">Товар в края <output id="tLoadOut">3,0 MW</output></label><input id="tLoad" type="range" min="0" max="8" step="0.5" value="3"></div>
+   <div class="control"><label for="tPV">ФЕЦ в края <output id="tPVOut">0,0 MW</output></label><input id="tPV" type="range" min="0" max="10" step="0.5" value="0"></div>
+   <div class="control"><label for="tLen">Дължина на извода <output id="tLenOut">20 km</output></label><input id="tLen" type="range" min="5" max="60" step="5" value="20"></div>
+   <div class="control"><label for="tSet">Задание Uset <output id="tSetOut">20,00 kV</output></label><input id="tSet" type="range" min="19.5" max="21" step="0.25" value="20"></div>
+   <div class="control"><label for="tDead">Пълна нечувствителна зона <output id="tDeadOut">0,40 kV</output></label><input id="tDead" type="range" min="0.20" max="1.00" step="0.10" value="0.40"></div>
+   <div class="control"><label for="tDelay">Времезакъснение <output id="tDelayOut">2,0 s</output></label><input id="tDelay" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+   <div class="control"><label>Ръчно зададена учебна позиция РПН</label><div class="segmented"><button id="tapMinus" type="button">−1</button><button id="tapPlus" type="button">+1</button><button id="tapCenter" type="button">Нулева</button></div></div>
+ </div><label class="checkline"><input type="checkbox" id="tapBlocked"> Блокирай автоматичното регулиране (учебна блокировка)</label>
+ <p class="fine">Въвеждаме примерна ефективна стъпка ±1,25% по напрежение на шините, без да свързваме знака на учебната стъпка с физическата номерация на отклоненията на реален РПН. R=0,17 Ω/km; X=0,13 Ω/km; Q=0,6 MVAr са условни.</p></div></details>
+</section>
+<div class="box" style="margin-top:12px"><div class="pad citation"><b>Технически източници и ограничения:</b> <a href="https://techdoc.relays.protection-control.abb/r/RET615-Product-Guide/5.0-FP1-IEC/en-US/Protection-functions?tocId=112iog~DAznSx_ol48Mi_Q" target="_blank" rel="noopener">ABB RET615 – 87T, inrush restraint</a> · <a href="https://new.abb.com/medium-voltage/distribution-automation/numerical-relays/transformer-protection-and-control/transformer-protection-and-control-ret615-iec" target="_blank" rel="noopener">ABB – трансформаторна защита</a> · <a href="https://www.mdpi.com/1996-1073/14/17/5375" target="_blank" rel="noopener">Ефекти на ВЕИ върху напрежението</a>. Анимацията е илюстративна: не задава реални уставки, характеристики на ТТ, схема за паралелни трансформатори или безопасен режим за превключвания.</div></div>
+<div class="footer">© 2026 доцент д-р инж. Величко Атанасов · Интерактивна учебна анимация 2.10.2 · Само за обучение</div>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const bg=Intl.NumberFormat('bg-BG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt=(n,d=2)=>Number(n).toLocaleString('bg-BG',{minimumFractionDigits:d,maximumFractionDigits:d});
+let tab='87';let timer=null, tapTimer=null;
+const D={scenario:'normal',step:0,running:false,imin:.20,k:.25,ctError:4,h2threshold:15,blockInrush:true, tripped:false};
+const dScenarios={
+ normal:{title:'Нормален товар',summary:'Двата приведени тока имат противоположни посоки; диференциалният ток е малък.',a:.94,b:-.92,harm2:2,desc:'Токовете се балансират. Няма действие на защитата.'},
+ external:{title:'Външно късо съединение',summary:'Голям преминаващ ток извън защитаваната зона. 87T трябва да остане устойчива.',a:4.20,b:null,harm2:3,desc:'Големите токове през ТТ не са признак за вътрешна повреда.'},
+ internal:{title:'Вътрешна повреда',summary:'Токове от двете страни се насочват към вътрешната повреда. 87T изключва.',a:3.10,b:.90,harm2:2,desc:'Нарушен баланс в защитаваната зона → действие на 87T.'},
+ inrush:{title:'Намагнитващ пусков ток',summary:'При включване на ненатоварен трансформатор се появява голям пусков ток и втора хармонична.',a:3.60,b:-.08,harm2:30,desc:'Хармоничният анализ може да блокира спирачното стъпало при пуск.'}
+};
+function calcD(){const q=dScenarios[D.scenario];const a=q.a,b=q.b===null?-q.a*(1-D.ctError/100):q.b;const diff=Math.abs(a+b),rest=(Math.abs(a)+Math.abs(b))/2;const threshold=D.imin+D.k*rest;const biased=diff>threshold;const hblock=D.scenario==='inrush'&&D.blockInrush&&q.harm2>=D.h2threshold;const op=biased&&!hblock;return {...q,a,b,diff,rest,threshold,op,hblock};}
+const stageNames=['Готовност','Повреда / пуск','Измерване','Решение на 87T','QF / резултат'];
+function renderDiff(){const q=calcD();const active=D.step;document.querySelectorAll('#diffChoices button').forEach(b=>{b.classList.toggle('active',b.dataset.diff===D.scenario);b.setAttribute('aria-pressed',String(b.dataset.diff===D.scenario))});
+ $('dTitle').textContent=q.title;$('dSummary').textContent=q.summary;
+ $('di1').textContent=fmt(q.a,2)+' pu';$('di2').textContent=(q.b>=0?'+':'')+fmt(q.b,2)+' pu';$('didiff').textContent=fmt(q.diff,2)+' pu';$('direst').textContent=fmt(q.rest,2)+' pu';$('dThreshold').textContent=fmt(q.threshold,2)+' pu';
+ const relayState=D.step===0?'ГОТОВА':D.step===1?'НАБЛЮДАВА':D.step===2?'ИЗМЕРВА':q.op?(D.step===3?'TRIP 87T':'ИЗКЛЮЧЕНО'):(q.hblock?'БЛОК. 2H':'НЯМА TRIP');
+ const status=$('dStatus');status.textContent=relayState;status.className=q.op&&D.step>=3?'red':q.hblock&&D.step>=3?'amber':'green';
+ const msg=$('dMessage');msg.className='message '+(q.op&&D.step>=3?'bad':q.hblock&&D.step>=3?'warn':'good');
+ msg.textContent=D.step===0?'Избери сценарий и натисни „Покажи процеса“ или „Следващ етап“.':D.step===1?'Възниква избраното състояние; ТТ измерват фазните токове.':D.step===2?'Релето привежда фазорите и изчислява Idiff и Irest.':q.op?(D.step===3?'87T подава TRIP към QF 110 kV и QF 20 kV; АПВ 79 е блокирано.':'Двата прекъсвача са отворени; трансформаторът е отделен от източниците.'):q.hblock?'Има диференциален ток, но втората хармонична блокира учебното спирачно стъпало — QF остават включени.':'87T не подава TRIP: точката е под характеристиката.';
+ $('diffSteps').innerHTML=stageNames.map((name,i)=>`<div class="timeStep ${i<active?'done':''} ${i===active?'active':''} ${i===active&&q.op&&active>=3?'alert':''}"><span class="num">ЕТАП ${i+1}</span><b>${name}</b></div>`).join('');
+ const trip=q.op&&D.step>=3,open=trip&&D.step>=4;D.tripped=open;
+ $('hvBlade').setAttribute('d',open?'M109 241L130 226':'M109 241H134');$('lvBlade').setAttribute('d',open?'M841 241L869 227':'M841 241H872');
+ $('hvBlade').setAttribute('stroke',open?'#bd423d':'#178068');$('lvBlade').setAttribute('stroke',open?'#bd423d':'#178068');
+ $('relay87Light').setAttribute('fill',trip?'#bd423d':q.hblock&&D.step>=3?'#d69829':'#21b17f');$('relay87Text').textContent=relayState;
+ $('tripHv').style.display=trip?'inline':'none';$('tripLv').style.display=trip?'inline':'none';
+ $('faultIn').style.display=D.step>=1&&D.scenario==='internal'?'inline':'none';$('fInsideText').style.display=D.step>=1&&D.scenario==='internal'?'inline':'none';$('faultBoltInside').style.display=D.step>=1&&D.scenario==='internal'&&!open?'inline':'none';
+ $('faultBoltExternal').style.display=D.step>=1&&D.scenario==='external'?'inline':'none';$('faultOutsideLabel').style.display=D.step>=1&&D.scenario==='external'?'inline':'none';$('inrushIcon').style.display=D.step>=1&&D.scenario==='inrush'?'inline':'none';
+ $('currentFlowHV').style.display=open?'none':'inline';$('currentFlowLV').style.display=open?'none':'inline';
+ $('hvIlabel').textContent='I₁* = '+fmt(q.a,2)+' pu →';$('lvIlabel').textContent='I₂* = '+fmt(q.b,2)+' pu';
+ const dp=$('diffPoint');const x=55+Math.min(q.rest/5.8,1)*548;const y=234-Math.min(q.diff/9,1)*210;dp.setAttribute('cx',x);dp.setAttribute('cy',y);dp.setAttribute('fill',q.op?'#c14b45':q.hblock?'#d7a13a':'#1c9472');
+ const thX=55+548,thY=234-Math.min((D.imin+D.k*5.8)/9,1)*210;const lowY=234-D.imin/9*210;$('biasLine').setAttribute('d',`M55 ${lowY} L${thX} ${thY}`);
+ $('dChartText').textContent=`Idiff = ${fmt(q.diff)} pu, праг = ${fmt(q.threshold)} pu. `+(q.op?'Работна точка над характеристиката → пуск на 87T.':q.hblock?'Фазорната точка е над прага, но втората хармонична блокира демонстрираното спирачно стъпало.':'Работна точка под прага → без TRIP.');
+ $('dMinOut').textContent=fmt(D.imin,2)+' pu';$('dSlopeOut').textContent=Math.round(D.k*100)+'%';$('ctErrorOut').textContent=D.ctError+'%';$('harm2Out').textContent=D.h2threshold+'%';$('inrushBlock').checked=D.blockInrush;
+}
+function diffAdvance(){if(D.step<4){D.step++;renderDiff()}else stopDiff()}
+function stopDiff(){if(timer!==null){clearInterval(timer);timer=null}D.running=false;$('diffRun').textContent='▶ Покажи процеса'}
+function resetDiff(){stopDiff();D.step=0;renderDiff()}
+function runDiff(){resetDiff();D.running=true;$('diffRun').textContent='⏸ Пауза';timer=setInterval(()=>{if(D.step<4)diffAdvance();else stopDiff()},950)}
+function setupDiffChart(){const grid=$('diffGrid');let s='';for(let i=0;i<=5;i++){const x=55+i/5*548;s+=`<path d="M${x} 24V234" stroke="#e1eaf0" stroke-width="1"/><text x="${x}" y="248" text-anchor="middle" font-size="11" fill="#6b8593">${(i/5*5.8).toFixed(1)}</text>`}for(let i=0;i<=3;i++){const y=234-i/3*210;s+=`<path d="M55 ${y}H603" stroke="#e1eaf0" stroke-width="1"/><text x="45" y="${y+4}" font-size="11" text-anchor="end" fill="#6b8593">${(i*3).toFixed(0)}</text>`}grid.innerHTML=s}
+
+const T={scen:'normal',running:false,source:0,load:3,pv:0,len:20,set:20,dead:.40,delay:2,tap:0,ops:0,blocked:false,acc:0};
+const tCases={normal:{name:'Нормална работа',source:0,load:3,pv:0,len:20},low:{name:'Понижено напрежение на шините',source:-5,load:3,pv:0,len:25},load:{name:'Дълъг натоварен извод',source:-3,load:6,pv:0,len:55},pv:{name:'ФЕЦ в края на извода',source:0,load:1.5,pv:9,len:50}};
+const p=()=>T.load-T.pv;
+function tapBus(){return 20*(1+T.source/100)+.25*T.tap}
+function tapEnd(){const u=tapBus(),R=.17*T.len,X=.13*T.len, q=.6;return u-(R*p()+X*q)/u}
+function tapErr(){return T.set-tapBus()}
+function tapNeeds(){return Math.abs(tapErr())>T.dead/2+1e-8}
+function tapStep(auto=false){if(T.blocked||!tapNeeds())return false;const next=T.tap+(tapErr()>0?1:-1);if(next>8||next< -8)return false;T.tap=next;T.ops++;T.acc=0;renderTap(auto?'РПН изпълни автоматична стъпка по U на шините.':'Изпълнена е една учебна стъпка на РПН.');return true}
+function stopTap(){if(tapTimer!==null){clearInterval(tapTimer);tapTimer=null}T.running=false;$('tapRun').textContent='▶ Автоматично регулиране'}
+function tapReset(){stopTap();const c=tCases[T.scen];Object.assign(T,{...c,tap:0,ops:0,acc:0,blocked:false});$('tapBlocked').checked=false;renderTap()}
+function tapRun(){stopTap();T.running=true;$('tapRun').textContent='⏸ Автоматично (работи)';tapTimer=setInterval(()=>{if(T.blocked||!tapNeeds()){T.acc=0;renderTap();return}T.acc+=.25;if(T.acc>=T.delay)tapStep(true);renderTap()},250)}
+function drawVoltage(){const grid=$('voltGrid');let s='';const lo=16,hi=25;for(let v=16;v<=25;v+=1){const y=234-(v-lo)/(hi-lo)*214;s+=`<path d="M59 ${y}H594" stroke="#e4edf1" stroke-width="1"/><text x="49" y="${y+4}" font-size="11" text-anchor="end" fill="#64808d">${v}</text>`}for(let k=0;k<=4;k++){const x=59+k/4*535;s+=`<path d="M${x} 20V234" stroke="#edf2f5" stroke-width="1"/><text x="${x}" y="248" font-size="11" text-anchor="middle" fill="#64808d">${fmt(k/4*T.len,0)}</text>`}grid.innerHTML=s;const bandTop=234-(21-lo)/(hi-lo)*214,bandBottom=234-(19-lo)/(hi-lo)*214;$('voltBand').setAttribute('y',bandTop);$('voltBand').setAttribute('height',bandBottom-bandTop);
+ let d='';const u0=tapBus(),ue=tapEnd();for(let i=0;i<=50;i++){const f=i/50;const u=u0+(ue-u0)*f;const x=59+f*535,y=234-(u-lo)/(hi-lo)*214;d+=`${i===0?'M':'L'}${x.toFixed(2)} ${y.toFixed(2)} `}$('voltCurve').setAttribute('d',d);$('vPoint').setAttribute('cx',594);$('vPoint').setAttribute('cy',234-(ue-lo)/(hi-lo)*214);$('vPoint').setAttribute('fill',ue<19||ue>21?'#c14a42':'#16836c')}
+function renderTap(info){document.querySelectorAll('[data-tapcase]').forEach(b=>{b.classList.toggle('active',b.dataset.tapcase===T.scen);b.setAttribute('aria-pressed',String(b.dataset.tapcase===T.scen))});
+ const u=tapBus(),ue=tapEnd(),err=tapErr(),net=p();$('tapTitle').textContent=tCases[T.scen].name;
+ $('tapBus').textContent=fmt(u)+' kV';$('tapEnd').textContent=fmt(ue)+' kV';$('tapNum').textContent=(T.tap>0?'+':'')+T.tap;$('tapError').textContent=(err>0?'+':'')+fmt(err)+' kV';$('tapNetP').textContent=(net>0?'+':'')+fmt(net,1)+' MW';$('tapOps').textContent=T.ops;
+ $('tapBus').className=u<T.set-T.dead/2||u>T.set+T.dead/2?'amber':'green';$('tapEnd').className=ue<19||ue>21?'red':'green';
+ $('busLabel').textContent=fmt(u)+' kV';$('endLabel').textContent=fmt(ue)+' kV';$('endLabel').setAttribute('fill',ue<19||ue>21?'#b64c43':'#1b6b8d');$('tapTextInside').textContent='Учебна стъпка: '+(T.tap>0?'+':'')+T.tap;
+ $('tapInsideMessage').textContent=T.blocked?'Регулаторът е блокиран':tapNeeds()?'U извън зоната — следи закъснението':'U на шините в зоната';$('flowLabel').textContent=net<0?'← Обратен поток от ФЕЦ':'Поток към потребителите →';$('tapFlow').setAttribute('stroke',net<0?'#d59b32':'#168d84');$('tapFlow').style.animation=T.running?'travel 1.8s linear infinite':'none';
+ $('tSourceOut').textContent=fmt(T.source,1)+'%';$('tLoadOut').textContent=fmt(T.load,1)+' MW';$('tPVOut').textContent=fmt(T.pv,1)+' MW';$('tLenOut').textContent=T.len+' km';$('tSetOut').textContent=fmt(T.set)+' kV';$('tDeadOut').textContent=fmt(T.dead)+' kV';$('tDelayOut').textContent=fmt(T.delay,1)+' s';$('tapBlocked').checked=T.blocked;
+ ['tSource','tLoad','tPV','tLen','tSet','tDead','tDelay'].forEach(id=>{$(id).value={tSource:T.source,tLoad:T.load,tPV:T.pv,tLen:T.len,tSet:T.set,tDead:T.dead,tDelay:T.delay}[id]});
+ const msg=$('tapMessage');msg.className='message '+(T.blocked?'warn':tapNeeds()?'warn':'good');
+ msg.textContent=T.blocked?'Регулаторът е блокиран: не се изпълняват автоматични стъпки.':tapNeeds()?'Напрежението на шините е извън нечувствителната зона. '+(T.running?'Остава '+fmt(Math.max(0,T.delay-T.acc),1)+' s до една стъпка.':'Включи автоматичния режим или изпълни една стъпка.'):'Напрежението на шините е в нечувствителната зона; няма необходимост от нова стъпка.';
+ $('tapProcess').textContent=info||(net<0?'Обратен поток: ФЕЦ произвежда повече от товара; напрежението в края на извода може да се повиши.':T.scen==='load'?'РПН регулира основно напрежението на шините. По дългия извод остава допълнителен пад на напрежение.':'Регулаторът следи измереното U на шините и изчаква зададеното време при отклонение.');drawVoltage();
+}
+function chooseTab(name){tab=name;$('panel87').classList.toggle('hidden',name!=='87');$('panelTap').classList.toggle('hidden',name!=='tap');$('tab87').classList.toggle('selected',name==='87');$('tabTap').classList.toggle('selected',name==='tap');$('tab87').setAttribute('aria-selected',String(name==='87'));$('tabTap').setAttribute('aria-selected',String(name==='tap'));stopDiff();stopTap()}
+$('tab87').onclick=()=>chooseTab('87');$('tabTap').onclick=()=>chooseTab('tap');
+document.querySelectorAll('[data-diff]').forEach(b=>b.onclick=()=>{D.scenario=b.dataset.diff;resetDiff()});
+$('diffRun').onclick=()=>{if(D.running)stopDiff();else runDiff()};$('diffStep').onclick=()=>{stopDiff();diffAdvance()};$('diffReset').onclick=resetDiff;
+for(const [id,key,convert] of [['dMin','imin',v=>+v],['dSlope','k',v=>+v/100],['ctError','ctError',v=>+v],['harm2','h2threshold',v=>+v]]){$(id).oninput=e=>{D[key]=convert(e.target.value);resetDiff()}}$('inrushBlock').onchange=e=>{D.blockInrush=e.target.checked;resetDiff()};
+document.querySelectorAll('[data-tapcase]').forEach(b=>b.onclick=()=>{T.scen=b.dataset.tapcase;tapReset()});
+$('tapRun').onclick=()=>{if(T.running)stopTap();else tapRun()};$('tapOnce').onclick=()=>{stopTap();const done=tapStep(false);if(!done)renderTap(T.blocked?'Автоматиката е блокирана.':'Напрежението е в зоната или е достигнат краят на диапазона.')};$('tapStop').onclick=()=>{stopTap();renderTap('Пауза: автоматичното регулиране е спряно.')};$('tapReset').onclick=tapReset;
+for(const [id,key] of [['tSource','source'],['tLoad','load'],['tPV','pv'],['tLen','len'],['tSet','set'],['tDead','dead'],['tDelay','delay']]){$(id).oninput=e=>{T[key]=+e.target.value;T.acc=0;renderTap()}}$('tapBlocked').onchange=e=>{T.blocked=e.target.checked;T.acc=0;renderTap()};
+$('tapPlus').onclick=()=>{stopTap();const next=Math.min(8,T.tap+1);if(next!==T.tap){T.tap=next;T.ops++}renderTap('Ръчна учебна команда +1: U на шините се повишава с около 0,25 kV.')};$('tapMinus').onclick=()=>{stopTap();const next=Math.max(-8,T.tap-1);if(next!==T.tap){T.tap=next;T.ops++}renderTap('Ръчна учебна команда −1: U на шините се понижава с около 0,25 kV.')};$('tapCenter').onclick=()=>{stopTap();T.tap=0;T.acc=0;renderTap('Избрана е нулева учебна стъпка.')};
+setupDiffChart();renderDiff();renderTap();
+})();
+</script>
+</body></html>

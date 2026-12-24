@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="доцент д-р инж. Величко Атанасов">
+<meta name="description" content="Интерактивен учебен модел: лъчист извод, резервно захранване, отворен пръстен със свободна точка и затворена мрежа 20 kV.">
+<title>Анимация 3.2 – Схеми на захранване и резервиране</title>
+<style>
+:root{--ink:#15394f;--blue:#217c9d;--teal:#138366;--nav:#173d54;--a:#078867;--b:#2375aa;--red:#cf4943;--orange:#ba7b22;--muted:#617d8c;--pale:#eef5f8;--border:#d3e2ea}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:14px/1.46 'Segoe UI',Arial,sans-serif;background:linear-gradient(180deg,#eaf2f7,#f3f7fa)}button,input,summary{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e8ad41;outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}
+header{background:#173d54;color:#fff;border-bottom:3px solid #2491ae}header .inside{max-width:1510px;margin:auto;padding:17px 18px 15px}h1{font-size:clamp(20px,2.1vw,29px);line-height:1.2;margin:0}header p{font-size:12.5px;color:#d4e7ef;margin:5px 0 0}
+main{max-width:1510px;margin:auto;padding:13px 15px 26px}.card{background:#fff;border:1px solid var(--border);border-radius:11px;box-shadow:0 3px 14px #103e5410;overflow:hidden}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.tab{background:#fff;color:#2a5369;border:1px solid #cadfe9;border-radius:10px;padding:13px 9px;font-weight:850;font-size:13px;line-height:1.3}.tab strong{display:block;color:#126a8a;font-size:11px;margin-bottom:3px}.tab[aria-selected="true"]{background:#e2f5fb;border-color:#207da1;box-shadow:inset 0 0 0 1px #207da1;color:#154f6a}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(325px,.63fr);gap:12px}.card-head{padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(#fbfeff,#eef7fa);border-bottom:1px solid #e0eaf0;font-weight:850;font-size:13px}.card-head small{font-size:11px;font-weight:650;color:#708895}.diagram-scroll{padding:10px;overflow-x:auto;background:radial-gradient(ellipse at 40% 15%,#fff 0%,#f3faff 80%)}#diagram{display:block;width:100%;height:auto;min-width:685px;max-height:510px}.mobile-hint{display:none;text-align:center;padding:2px 6px 6px;font-size:11px;color:#52778b}.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;font-size:11px;color:#627d8b;padding:6px 6px 12px}.legend span{display:inline-flex;align-items:center;gap:5px}.dot{display:inline-block;width:11px;height:11px;border-radius:100%}.dot.a{background:#178763}.dot.b{background:#2c7cae}.dot.off{background:#a2b3c0}.dot.fault{background:#cf4841}.dot.no{background:#fff;border:3px solid #287ba8}
+.explain{padding:15px 16px}.eyebrow{font-size:11px;font-weight:850;letter-spacing:.065em;color:#207697;margin-bottom:6px}.explain h2{margin:0 0 8px;font-size:21px;line-height:1.23}.explain p{margin:0;color:#516c7d;font-size:13.5px;line-height:1.55}.status{border:1px solid #d6e5ec;border-left:5px solid #2187a6;background:#f1f8fb;border-radius:8px;padding:11px 12px;margin:12px 0;min-height:84px;font-size:13px}.status strong{display:block;margin-bottom:4px}.status.danger{border-left-color:#d04c45;background:#fff3f1}.status.warn{border-left-color:#d29a32;background:#fff9ed}.status.good{border-left-color:#189477;background:#eef9f4}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:11px 0}.metric{border:1px solid #dce8ee;border-radius:8px;padding:10px 10px 8px;background:#f9fcff}.metric span{display:block;font-size:10.8px;color:#687f8c;line-height:1.3}.metric strong{display:block;font-size:clamp(17px,2vw,22px);margin-top:4px;color:#1b718f;white-space:nowrap;font-variant-numeric:tabular-nums}.metric strong.red{color:#c74b44}.metric strong.orange{color:#a76b20}.metric strong.green{color:#178767}.one-line{font-size:11.5px;color:#5a7789;line-height:1.52;border-top:1px solid #e3edf2;padding-top:10px}
+.controls{margin-top:12px;padding:13px 15px 15px}.label{font-weight:850;font-size:12.5px;color:#266882;margin:0 0 9px}.scenario-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.scenario{background:#fff;border:1px solid #c9dde8;border-radius:8px;color:#2e5669;min-height:65px;font-size:12px;font-weight:800;line-height:1.3;padding:9px 9px}.scenario.active{background:#e9f7fc;color:#176684;border-color:#2689b1;box-shadow:inset 0 0 0 1px #2689b1}.scenario:hover:not(:disabled),.btn:hover:not(:disabled){filter:brightness(.978)}.action-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.btn{border:1px solid #bed4df;border-radius:7px;background:white;color:#255c76;font-weight:800;padding:10px 15px;font-size:12.5px;white-space:nowrap}.btn.primary{border-color:#1682a5;background:#1a84a5;color:#fff}.btn.subtle{background:#e8f4fa}.btn.reset{border-color:#e4c2b9;color:#9e4f43;background:#fff8f5}.progress{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:12px;font-weight:800;color:#547588}.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}.step{display:flex;align-items:center;gap:5px;padding:6px 8px;background:#f5f9fb;border:1px solid #e1eaef;border-radius:7px;font-size:10.5px;color:#617d8c}.step .num{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#dfebf1;font-weight:900}.step.current{border-color:#278aaf;background:#ebf8ff;color:#115e81;font-weight:800}.step.current .num{background:#2588ab;color:white}.step.done .num{background:#20926f;color:white}
+.bottom{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;margin-top:12px}.pad{padding:13px 15px}.pad h3{margin:0 0 7px;font-size:15px}.pad p{font-size:12.4px;color:#506e7c;margin:7px 0}.comparison{width:100%;border-collapse:collapse;font-size:11.8px}.comparison td,.comparison th{padding:7px;border-bottom:1px solid #e1ebf0;text-align:left}.comparison th{font-size:10.5px;color:#657f8d}.comparison td:first-child{font-weight:800;color:#285d77}.signal{padding:10px;background:#f3f9fc;border:1px solid #d9eaf2;border-radius:7px;color:#3c6579;font-size:12px;margin-top:10px}.warning{color:#8e5e28!important}.advanced{margin-top:12px}.advanced>summary{cursor:pointer;padding:12px 16px;background:#f5fafc;font-size:13px;font-weight:850;color:#266078}.advanced .inside{padding:12px 16px}.setting-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.setting label{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:12px}.setting output{font-weight:850;color:#217ba0}.setting input[type=range]{width:100%;accent-color:#2786a8}.checkline{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;cursor:pointer;margin-top:9px}.checkline input{accent-color:#2786a8;margin-top:3px}.fine{font-size:11px;color:#6b8190;margin-top:11px}.footer{text-align:center;font-size:11.5px;color:#627c89;padding:13px 5px 0}
+/* The schematic is a single-line diagram. */
+.svg-text{font-family:'Segoe UI',Arial,sans-serif;fill:#214d63}.svg-tag{font-size:14px;font-weight:850}.svg-small{font-size:11.5px;font-weight:700;fill:#5f7c8e}.svg-title{font-size:18px;font-weight:900}.svg-slab{font-size:11.5px;font-weight:700}.svg-p{font-size:10.6px}.wire{stroke:#a8bbc6;stroke-width:6;stroke-linecap:round;fill:none}.wire-live{stroke-width:8;stroke-linecap:round;fill:none;transition:opacity .2s}.wire-flow{stroke:white;stroke-width:2.1;stroke-dasharray:3 15;fill:none;animation:powerdash 1.4s linear infinite;opacity:.8}.wire-flow.reverse{animation-direction:reverse}.wire-fault{stroke:#dc544b;stroke-width:6;stroke-dasharray:12 9;fill:none}.switch{transition:fill .2s}.blink{animation:blink 1.2s ease-in-out infinite}.pulse-ring{animation:pulse 1.6s ease-in-out infinite;transform-origin:center}.tp-card{stroke:#89aaba;stroke-width:2}.grid-line{stroke:#dbe8ee;stroke-width:1}.tip{font-size:11px;fill:#657e8d}.curve{fill:none;stroke:#9dbccb;stroke-width:2}.arrowhead{opacity:.9}.no-motion *, .no-motion{animation:none!important}
+@keyframes powerdash{to{stroke-dashoffset:-45}}@keyframes blink{50%{opacity:.28}}@keyframes pulse{50%{opacity:.55;transform:scale(1.15)}}
+@media (max-width:1150px){.layout{grid-template-columns:1fr}.explain{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}.explain .eyebrow,.explain h2,.explain>p{grid-column:1/-1}.explain .one-line{align-self:center}}
+@media (max-width:780px){.mobile-hint{display:block}main{padding:9px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.scenario-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:1fr}.setting-grid{grid-template-columns:1fr}.progress{margin-left:0}.explain{display:block}.metric strong{font-size:21px}}
+@media (max-width:450px){header .inside{padding:14px 12px}.tab{font-size:11.5px;min-height:64px}.tabs{gap:6px}.controls{padding:11px}.scenario{min-height:60px;font-size:11.5px}.action-row .btn{flex-grow:1}.legend{gap:8px}.step{font-size:10px}.card-head small{display:none}}
+@media (prefers-reduced-motion:reduce){.wire-flow,.blink,.pulse-ring{animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="inside"><h1>Анимация 3.2 · Схеми на захранване и резервиране</h1><p>Електроразпределителни мрежи 20 kV · Оперативни състояния, отделяне на повреда, резервиране и проверка на допустимостта</p></div></header>
+<main>
+<nav class="tabs" role="tablist" aria-label="Вид на оперативната схема" id="mode-tabs"></nav>
+<div class="layout">
+  <section class="card">
+    <div class="card-head"><span id="diagram-title">Оперативна схема</span><small>Еднолинейна учебна схема · 20 kV</small></div>
+    <div class="diagram-scroll"><svg id="diagram" viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Интерактивна оперативна схема на електроразпределителна мрежа"></svg></div>
+    <div class="mobile-hint">↔ На телефон плъзнете схемата наляво или надясно.</div>
+    <div class="legend"><span><i class="dot a"></i>Захранване А</span><span><i class="dot b"></i>Захранване Б</span><span><i class="dot off"></i>Без напрежение</span><span><i class="dot fault"></i>Повреден участък</span><span><i class="dot no"></i>Отворен апарат / NO</span></div>
+  </section>
+  <aside class="card explain" aria-live="polite">
+    <div class="eyebrow">ТЕКУЩ ЕТАП</div>
+    <h2 id="stage-title">Нормален режим</h2>
+    <p id="stage-desc">Изберете сценарий.</p>
+    <div id="status" class="status good"><strong>Нормален режим</strong><span>Изводите се захранват от определените източници.</span></div>
+    <div class="metrics">
+      <div class="metric"><span>Захранени трафопостове</span><strong id="metric-online">—</strong></div>
+      <div class="metric"><span>Общо захранен товар</span><strong id="metric-load">—</strong></div>
+      <div class="metric"><span>Най-голям ток по участък</span><strong id="metric-current">—</strong></div>
+      <div class="metric"><span>Най-ниско напрежение</span><strong id="metric-voltage">—</strong></div>
+    </div>
+    <div class="one-line" id="one-line">Принципна схема, не е оперативно нареждане.</div>
+  </aside>
+</div>
+<section class="card controls" aria-label="Управление на анимацията">
+  <p class="label">ИЗБЕРИ УЧЕБЕН СЦЕНАРИЙ</p>
+  <div id="scenarios" class="scenario-grid"></div>
+  <div class="action-row">
+    <button class="btn" id="prev" type="button">← Предишен етап</button>
+    <button class="btn primary" id="next" type="button">Следващ етап →</button>
+    <button class="btn subtle" id="auto" type="button">▶ Покажи автоматично</button>
+    <button class="btn reset" id="reset" type="button">↺ Нулирай</button>
+    <div class="progress" id="progress">Етап 1 / 1</div>
+  </div>
+  <div class="steps" id="steps"></div>
+</section>
+<div class="bottom">
+  <section class="card pad"><h3>Какво трябва да запомнят студентите</h3><div id="lesson"></div></section>
+  <section class="card pad"><h3>Проверки при резервиране</h3><div id="checks"></div><div class="signal">Всяко превключване в реална мрежа се извършва само по одобрена оперативна схема от упълномощен персонал, след проверка на електрическото и безопасното състояние.</div></section>
+</div>
+<details class="card advanced" id="advanced"><summary>⚙ Допълнителни учебни настройки и пояснения (разгъни)</summary>
+<div class="inside">
+  <div class="setting-grid">
+    <div class="setting"><label for="load-factor">Множител на товара <output id="o-load-factor">1,00</output></label><input id="load-factor" type="range" min="0.60" max="1.60" value="1" step="0.05"></div>
+    <div class="setting"><label for="rating">Допустим ток на резервния извод <output id="o-rating">95 A</output></label><input id="rating" type="range" min="55" max="160" value="95" step="5"></div>
+    <div class="setting"><label for="source-u">Напрежение на шини СрН <output id="o-source-u">20,0 kV</output></label><input id="source-u" type="range" min="19.4" max="20.6" value="20" step="0.1"></div>
+  </div>
+  <label class="checkline"><input type="checkbox" id="pv"> В мрежата има ФЕЦ/БЕСС — възможно обратно захранване</label>
+  <label class="checkline"><input type="checkbox" id="pv-safe"> Проверени са отделянето/блокировките на производителя и условията за безопасно превключване (учебно допускане)</label>
+  <p class="fine">Разчетен модел: трифазна мрежа, Uн = 20 kV, cosφ = 0,95, r = 0,35 Ω/km, x = 0,33 Ω/km; ΔU ≈ √3·I·(r·cosφ+x·sinφ)·l. Допустими напрежения 19–21 kV са избрани <b>само за учебната демонстрация</b>, а не като нормативни граници. Точни режими, токове на късо съединение, посоки на потоци, настройки на защити и превключвания изискват отделно инженерно изследване.</p>
+</div>
+</details>
+<div class="footer">Учебна интерактивна анимация · Глава 3.2 „Схеми на захранване и резервиране“ · Автор: доцент д-р инж. Величко Атанасов · Самостоятелен HTML без външни библиотеки</div>
+</main>
+<script>
+'use strict';
+const ROOT=document.documentElement;
+const MODES=[
+ {id:'radial',name:'Лъчиста схема',small:'1. Един източник'},
+ {id:'reserve',name:'С резервиране',small:'2. Два извода'},
+ {id:'ring',name:'Пръстен със свободна точка',small:'3. Нормално отворен'},
+ {id:'closed',name:'Затворена мрежа',small:'4. Двустранно захранване'}
+];
+const CASES={
+ radial:[['normal','Нормална работа'],['start','Повреда в началото'],['section','Повреда след секционен прекъсвач']],
+ reserve:[['normal','Нормален режим · NO'],['restore','Повреда → резервиране'],['overload','Недопустимо претоварване'],['av','Учебно АВР']],
+ ring:[['normal','Нормален отворен пръстен'],['shift','Премести свободната точка'],['fault','Повреда → възстановяване'],['illegal','Опит за опасно затваряне']],
+ closed:[['normal','Съгласувана затворена работа'],['fault','Повреда с ток от две страни']]
+};
+let app={mode:'radial',scenario:'normal',step:0,timer:null,loadFactor:1,rating:95,sourceU:20,pv:false,pvSafe:false};
+const $=id=>document.getElementById(id);
+const fmt=(n,d=0)=>Number(n).toLocaleString('bg-BG',{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function getConfig(mode){
+ const left={id:'sA',x:184,y:208,type:'source',name:'П/ст А'}, right={id:'sB',x:1016,y:208,type:'source',name:'П/ст Б'};
+ if(mode==='radial')return {
+  nodes:[left,{id:'r1',x:390,y:208,load:.65,name:'ТП 1'},{id:'r2',x:646,y:208,load:.85,name:'ТП 2'},{id:'r3',x:922,y:208,load:.7,name:'ТП 3'}],
+  edges:[{id:'r0',a:'sA',b:'r1',km:5,sw:'qfA'},{id:'r1e',a:'r1',b:'r2',km:8},{id:'r2e',a:'r2',b:'r3',km:10,sw:'section'}]};
+ const nodes=(mode==='reserve')?
+  [left,{id:'a1',x:348,y:208,load:.65,name:'ТП А1'},{id:'a2',x:533,y:208,load:app.scenario==='overload'?2.50:.85,name:'ТП А2'}, {id:'b2',x:720,y:208,load:.75,name:'ТП Б2'},{id:'b1',x:902,y:208,load:.55,name:'ТП Б1'},right]:
+  [left,{id:'n1',x:348,y:208,load:.50,name:'ТП 1'},{id:'n2',x:533,y:208,load:.60,name:'ТП 2'}, {id:'n3',x:720,y:208,load:.70,name:'ТП 3'},{id:'n4',x:902,y:208,load:.80,name:'ТП 4'},right];
+ if(mode==='reserve')return{nodes,edges:[
+  {id:'ra',a:'sA',b:'a1',km:6,sw:'qfA'},
+  {id:'rf',a:'a1',b:'a2',km:7,sw:'faultIsos'},
+  {id:'tie',a:'a2',b:'b2',km:4,sw:'tie',rating:app.rating},
+  {id:'rb2',a:'b2',b:'b1',km:7,rating:app.rating},
+  {id:'rb',a:'b1',b:'sB',km:6,sw:'qfB',rating:app.rating}
+ ]};
+ return{nodes,edges:[
+  {id:'la',a:'sA',b:'n1',km:5,sw:'qfA'},
+  {id:'lf',a:'n1',b:'n2',km:7,sw:'faultIsos'},
+  {id:'tie',a:'n2',b:'n3',km:4,sw:'tie',rating:app.rating},
+  {id:'cut',a:'n3',b:'n4',km:7,sw:'cut',rating:app.rating},
+  {id:'lb',a:'n4',b:'sB',km:6,sw:'qfB',rating:app.rating}
+ ]};
+}
+function defaults(mode){return{qfA:true,qfB:true,section:true,isoL:true,isoR:true,cut:true,tie:mode==='closed',fault:'',flash:false,exam:false,blocked:false,isolated:false};}
+function stepsFor(){
+ const base=defaults(app.mode);
+ const st=(label,title,desc,flags={},tone='good')=>({label,title,desc,flags:{...base,...flags},tone});
+ switch(app.mode+'|'+app.scenario){
+ case 'radial|start':return[
+  st('Нормална работа','Лъчист извод','Всички трафопостове се захранват от един източник. Токът в началото е най-голям.'),
+  st('Повреда · 50/51','Повреда близо до подстанцията','Късо съединение в началния участък: защитата изключва QF. Всички трафопостове остават без напрежение.',{qfA:false,fault:'r0',flash:true},'danger'),
+  st('Без резервен път','Остава прекъснато захранване','Повреденият начален участък трябва да бъде локализиран и отстранен. В тази схема няма алтернативен източник.',{qfA:false,fault:'r0'},'warn')];
+ case 'radial|section':return[
+  st('Нормална работа','Селективно секциониране','Показаният апарат S3 е учебен секционен прекъсвач със съгласувана защита.'),
+  st('Повреда зад S3','Секционният прекъсвач S3 изключва','Повредата е в последния участък. S3 изключва селективно, като ТП1 и ТП2 остават захранени.',{section:false,fault:'r2e',flash:true},'danger'),
+  st('Локализирана авария','Ограничен е броят на засегнатите ТП','Без напрежение остава само ТП3. Защитата и секционирането трябва да са правилно координирани.',{section:false,fault:'r2e'},'good')];
+ case 'reserve|restore':case 'reserve|overload':case 'reserve|av':{
+ const av=app.scenario==='av',over=app.scenario==='overload';
+ const head=over?'При голям товар на ТП А2':'Резервно захранване от извод Б';
+ return[
+  st('Нормален NO','Два независими извода','Изводи А и Б работят радиално. Между ТП А2 и ТП Б2 резервната връзка NO е отворена.'),
+  st('Повреда и TRIP','Изключва QF на извод А','Повреда между ТП А1 и ТП А2. Защитата изключва QF-A; двете ТП от извод А временно губят захранване.',{qfA:false,fault:'rf',flash:true},'danger'),
+  st('Отделяне','Изолирай повредения участък','Двата апарата от двете страни на повредата се отварят при осигурени условия за безопасна комутация. NO остава отворена.',{qfA:false,isoL:false,isoR:false,fault:'rf',isolated:true},'warn'),
+  st('Възстановяване от А','Включване на QF-A','След отделяне на повредения участък се възстановява захранването на здравата начална част — ТП А1.',{isoL:false,isoR:false,fault:'rf',isolated:true},'good'),
+  st('Проверка','Проверка на резерва','Преди затваряне на NO: допустим ток на извод Б, напрежения, посока на мощност, защити и липса на опасно обратно захранване.',{isoL:false,isoR:false,fault:'rf',isolated:true,exam:true},'warn'),
+  st('Резервиране',av?'Разрешена последователност на АВР':'Затваряне на NO — при допустим режим',head+'. NO се затваря само ако учебната проверка е успешна. Не се допуска необмислено паралелно свързване.',{isoL:false,isoR:false,fault:'rf',isolated:true,tie:true,exam:true},'good')];}
+ case 'ring|shift':return[
+  st('NO в средата','Нормално отворен пръстен','ТП1 и ТП2 са захранени от А; ТП3 и ТП4 — от Б. Свободната точка е между ТП2 и ТП3.'),
+  st('Проверка','Избери новата свободна точка','Преди преместване се проверява дали извод А може да поеме и ТП3 при допустим ток и напрежение.',{exam:true},'warn'),
+  st('Отваряне','Първо отвори S между ТП3 и ТП4','Преместване без паралелна работа: първо се отваря новата свободна точка. ТП3 временно остава без напрежение.',{cut:false,exam:true},'warn'),
+  st('Затваряне','След това затвори старата NO','При допустим режим се затваря NO между ТП2 и ТП3. ТП3 вече се захранва от А, а ТП4 — от Б.',{cut:false,tie:true,exam:true},'good')];
+ case 'ring|fault':return[
+  st('Нормален NO','Пръстен със свободна точка','Двата източника не работят в паралел. Свободната точка NO е между ТП2 и ТП3.'),
+  st('Повреда','Изключва QF-A','Повреда между ТП1 и ТП2. Защитата изключва QF-A; от Б остават под напрежение ТП3 и ТП4.',{qfA:false,fault:'lf',flash:true},'danger'),
+  st('Отделяне','Отвори двата гранични апарата','Повреденият участък между ТП1 и ТП2 се отделя от всички възможни направления на захранване.',{qfA:false,isoL:false,isoR:false,fault:'lf',isolated:true},'warn'),
+  st('Възстанови ТП1','Включи QF-A след отделяне','Възстановява се захранването на здравата част до ТП1. ТП2 все още е без напрежение.',{isoL:false,isoR:false,fault:'lf',isolated:true},'good'),
+  st('Проверка','Провери захранването от Б','Преди затваряне на NO се изчисляват токовете и напреженията и се проверяват блокировките.',{isoL:false,isoR:false,fault:'lf',isolated:true,exam:true},'warn'),
+  st('Нова NO','ТП2 се захранва от Б','При допустим режим старата NO се затваря; повреденият участък остава отделен. Няма паралел между подстанциите.',{isoL:false,isoR:false,fault:'lf',isolated:true,tie:true,exam:true},'good')];
+ case 'ring|illegal':return[
+  st('Нормална работа','Отворен пръстен','NO е отворена между ТП2 и ТП3; всеки извод е със собствен захранващ източник.'),
+  st('Опит за затваряне','Операцията е блокирана','Не може да затворим единствената NO точка без съгласувана схема за паралелна работа. Апаратите не променят състоянието си.',{blocked:true},'danger')];
+ case 'closed|fault':return[
+  st('Затворена работа','Двустранно захранване','В учебния модел източниците са съгласувани, а защитите са подходящи за затворен режим. Товарите имат два захранващи пътя.'),
+  st('Двустранен ток','Повреда между ТП2 и ТП3','Към късото съединение постъпва ток и от подстанция А, и от подстанция Б. Не е достатъчна обикновена неселективна токова защита.',{fault:'tie',flash:true},'danger'),
+  st('Селективна защита','Отделен е само повреденият участък','Подходящо координирани посочни или диференциални защити изключват апаратите от двете страни на участъка. Здравите ТП остават захранени.',{tie:false,fault:'tie',isolated:true},'good')];
+ default: return [st('Нормален режим', app.mode==='radial'?'Лъчист извод':app.mode==='reserve'?'Два самостоятелни извода':app.mode==='ring'?'Пръстен със свободна точка':'Двустранно захранване',
+ app.mode==='radial'?'Всички товари се захранват по един път от подстанция А. По направлението на извода токът намалява след всеки трафопост.':
+ app.mode==='reserve'?'Извод А и извод Б работят независимо, а нормално отворената връзка (NO) е резерв за следавариен режим.':
+ app.mode==='ring'?'Физическият пръстен има една отворена точка. В нормален режим той представлява две радиални части.':
+ 'Затвореният пръстен има два захранващи пътя. Допустим е само при проектирана паралелна работа и съгласувани защити.')];
+ }
+}
+function gate(edge,flags){switch(edge.sw){case 'qfA':return flags.qfA;case 'qfB':return flags.qfB;case 'section':return flags.section;case 'tie':return flags.tie;case 'cut':return flags.cut;case 'faultIsos':return flags.isoL&&flags.isoR;default:return true;}}
+function model(mode,flags){
+ const cfg=getConfig(mode),ns=Object.fromEntries(cfg.nodes.map(n=>[n.id,n]));
+ const onedges=cfg.edges.filter(e=>gate(e,flags));
+ const adj=Object.fromEntries(cfg.nodes.map(n=>[n.id,[]]));
+ for(const e of onedges){adj[e.a].push({to:e.b,e});adj[e.b].push({to:e.a,e});}
+ function bfs(src){let reached=new Set([src]),parents={};const queue=[src];for(let q=0;q<queue.length;q++){let v=queue[q];for(let {to,e} of adj[v])if(!reached.has(to)){reached.add(to);parents[to]={p:v,e:e.id};queue.push(to);}}return {reached,parents};}
+ const A=bfs('sA'),B=ns.sB?bfs('sB'):{reached:new Set(),parents:{}};
+ const sourceBy={};for(const n of cfg.nodes)if(n.type!=='source'){const a=A.reached.has(n.id),b=B.reached.has(n.id);sourceBy[n.id]=a&&b?'AB':a?'A':b?'B':null;}
+ const parallel=Object.values(sourceBy).some(x=>x==='AB');
+ const flows=Object.fromEntries(cfg.edges.map(e=>[e.id,0]));
+ const voltages={};let sumOnline=0,online=0;
+ function load(n){return (n.load||0)*app.loadFactor;}
+ if(mode==='closed'&&parallel){
+  // Illustrative linear, equal-source-impedance division of real-power demand.
+  const ordered=['sA','n1','n2','n3','n4','sB'];let distances=[0],tot=0;
+  for(let i=0;i<ordered.length-1;i++){let e=cfg.edges.find(x=>(x.a===ordered[i]&&x.b===ordered[i+1])||(x.b===ordered[i]&&x.a===ordered[i+1]));tot+=e.km;distances.push(tot);}
+  let supplyA=0;
+  for(let i=1;i<ordered.length-1;i++)supplyA+=load(ns[ordered[i]])*(tot-distances[i])/tot;
+  let power=supplyA;
+  for(let i=0;i<cfg.edges.length;i++){flows[cfg.edges[i].id]=power;const next=ns[ordered[i+1]];if(next.type!=='source')power-=load(next);}
+  // A simplified voltage indicator (not a closed-loop load-flow computation).
+  for(const n of cfg.nodes)if(n.type!=='source'){const position=ordered.indexOf(n.id),d=distances[position]/tot;voltages[n.id]=app.sourceU-0.18*4*d*(1-d);sumOnline+=load(n);online++;}
+ }else{
+  const pf=.95,k=.35*pf+.33*Math.sqrt(1-pf*pf);
+  for(const n of cfg.nodes){if(n.type==='source'||!sourceBy[n.id])continue;online++;sumOnline+=load(n);const source=sourceBy[n.id];const parents=source==='A'?A.parents:B.parents;
+   let v=n.id,cap=0;
+   for(let it=0;it<20;it++){
+    const par=parents[v];if(!par)break;
+    const e=cfg.edges.find(e=>e.id===par.e);
+    const sign=(e.a===par.p&&e.b===v)?1:-1;
+    flows[e.id]+=sign*load(n);
+    v=par.p;
+   }
+  }
+  const traversed={sA:app.sourceU,sB:app.sourceU};
+  for(const source of ['sA','sB']){
+   if(!ns[source])continue;const parents=source==='sA'?A.parents:B.parents;let stack=[source];while(stack.length){let u=stack.shift();for(const [v,par] of Object.entries(parents)){
+    if(par.p!==u||traversed[v]!==undefined||sourceBy[v]!==source.slice(-1).toUpperCase())continue;
+    const e=cfg.edges.find(e=>e.id===par.e);
+    const I=Math.abs(flows[e.id])*1000/(Math.sqrt(3)*20*pf);
+    traversed[v]=traversed[u]-(Math.sqrt(3)*I*k*e.km/1000);stack.push(v);
+   }}
+  }
+  for(const n of cfg.nodes)if(n.type!=='source'&&sourceBy[n.id])voltages[n.id]=traversed[n.id]??app.sourceU;
+ }
+ const currents={};let maximum=0,maxUtil=0;
+ for(const e of cfg.edges){let i=Math.abs(flows[e.id])*1000/(Math.sqrt(3)*20*.95);currents[e.id]=i;maximum=Math.max(maximum,i);const limit=e.rating||app.rating;maxUtil=Math.max(maxUtil,limit?i/limit:0);}
+ const vals=Object.values(voltages);const minU=vals.length?Math.min(...vals):null,maxU=vals.length?Math.max(...vals):null;
+ return {cfg,ns,adj,sourceBy,flows,currents,maximum,maxUtil,parallel,voltages,minU,maxU,online,total:cfg.nodes.filter(n=>n.type!=='source').length,sumOnline};
+}
+function safety(mode,kind){
+ let flags=defaults(mode);
+ if(mode==='reserve'){flags.isoL=false;flags.isoR=false;flags.tie=true;}
+ if(mode==='ring'&&kind==='shift'){flags.cut=false;flags.tie=true;}
+ if(mode==='ring'&&kind==='fault'){flags.isoL=false;flags.isoR=false;flags.tie=true;}
+ const trial=model(mode,flags),issues=[];
+ if(trial.parallel&&mode!=='closed')issues.push('неразрешен паралел между източници');
+ if(trial.maxUtil>1+1e-6)issues.push('претоварване на линия ('+fmt(trial.maxUtil*100,0)+'% от допустимия ток)');
+ if(trial.minU!==null&&trial.minU<19-1e-6)issues.push('напрежение под 19,0 kV');
+ if(trial.maxU!==null&&trial.maxU>21+1e-6)issues.push('напрежение над 21,0 kV');
+ if(app.pv&&!app.pvSafe)issues.push('непроверен възможен източник на обратно захранване (ФЕЦ/БЕСС)');
+ return {ok:issues.length===0,issues,trial};
+}
+function currentView(){
+ const steps=stepsFor();app.step=clamp(app.step,0,steps.length-1);
+ const raw=steps[app.step];let flags={...raw.flags};let desc=raw.desc, title=raw.title,tone=raw.tone;
+ let check=null;
+ const transfer=app.mode==='reserve'&&['restore','overload','av'].includes(app.scenario);
+ const shift=app.mode==='ring'&&app.scenario==='shift';
+ const rf=app.mode==='ring'&&app.scenario==='fault';
+ if((transfer||shift||rf)&&flags.exam){check=safety(app.mode,shift?'shift':rf?'fault':'restore');if(!check.ok){
+    const message='Резервирането е блокирано: '+check.issues.join('; ')+'.';
+    if(flags.tie){flags.tie=false;if(shift)flags.cut=true;}
+    if(shift&&app.step>=2)flags.cut=true;
+    desc=app.step===steps.length-1?message:raw.desc+' '+message;
+    if(app.step===steps.length-1){title='Операцията не е разрешена';tone='danger';}
+  }}
+ const data=model(app.mode,flags);
+ return{raw,title,desc,tone,flags,steps,check,data};
+}
+function svgText(x,y,text,cls='svg-small',anchor='middle',extra=''){return `<text x="${x}" y="${y}" class="svg-text ${cls}" text-anchor="${anchor}" ${extra}>${text}</text>`;}
+function boxText(x,y,txt,color='#f4fafd',w=80){return `<rect x="${x-w/2}" y="${y-15}" width="${w}" height="25" rx="8" fill="${color}" stroke="#d7e8ef"/>${svgText(x,y+3,txt,'svg-small')}`;}
+function breaker(x,y,closed,label,accent){return `<g class="switch" aria-label="${label}: ${closed?'включен':'отворен'}"><rect x="${x-25}" y="${y-26}" width="50" height="53" rx="8" fill="${closed?'#eaf7f0':'#fff1ef'}" stroke="${closed?'#7db7a1':'#d7918d'}" stroke-width="2"/><circle cx="${x-15}" cy="${y}" r="4" fill="#375f73"/><circle cx="${x+15}" cy="${y}" r="4" fill="#375f73"/><path d="${closed?`M${x-15} ${y} L${x+15} ${y}`:`M${x-15} ${y} L${x+7} ${y-17}`}" fill="none" stroke="${closed?accent:'#ce564c'}" stroke-width="4" stroke-linecap="round"/>${svgText(x,y-33,label,'svg-small')}</g>`;}
+function littleSwitch(x,y,closed,label){return `<g><rect x="${x-22}" y="${y-20}" width="44" height="40" rx="7" fill="${closed?'#edfaf5':'#fff3ee'}" stroke="${closed?'#80b7a3':'#dca39b'}" stroke-width="2"/><circle cx="${x-12}" cy="${y}" r="3" fill="#3e6176"/><circle cx="${x+12}" cy="${y}" r="3" fill="#3e6176"/><path d="${closed?`M${x-12} ${y}L${x+12} ${y}`:`M${x-12} ${y} L${x+6} ${y-13}`}" stroke="${closed?'#11856f':'#ca5650'}" stroke-width="3.5" stroke-linecap="round" fill="none"/>${svgText(x,y-29,label,'svg-small')}</g>`;}
+function sourceIcon(n,online){const isB=n.id==='sB',x=n.x,y=n.y,C=isB?'#247caf':'#178766',bx=x-88;
+ return `<g><rect x="${bx}" y="66" width="176" height="117" rx="12" fill="#fff" stroke="#b9d1de" stroke-width="2" stroke-dasharray="7 5"/>
+ <rect x="${bx+9}" y="77" width="158" height="25" rx="5" fill="${isB?'#eaf5fd':'#e9f8f2'}"/>
+ ${svgText(x,95,n.name+' · 110/20 kV','svg-tag')}
+ <path d="M${bx+40} 112 H${bx+136}" stroke="${C}" stroke-width="5"/><path d="M${x} 112 V125" stroke="#5d8090" stroke-width="3"/>
+ <circle cx="${x-14}" cy="140" r="17" fill="none" stroke="#54788b" stroke-width="3"/><circle cx="${x+13}" cy="140" r="17" fill="none" stroke="#54788b" stroke-width="3"/>
+ ${svgText(x,171,'T '+(isB?'Б':'А'),'svg-small')}
+ <path d="M${x} 158 V${y}" stroke="${C}" stroke-width="5"/>
+ <rect x="${x-69}" y="375" width="138" height="27" rx="6" fill="${isB?'#eaf4fc':'#eaf8f1'}" stroke="${isB?'#9cc4dd':'#a2d4bd'}"/>${svgText(x,393,'ИЗТОЧНИК '+(isB?'Б':'А'),'svg-small')}
+ </g>`;}
+function tpIcon(n,from,volt,appV){const c=from==='A'?'#198a68':from==='B'?'#287fb0':from==='AB'?'#0c8e9b':'#9aaeb9',x=n.x,y=n.y;
+ const u=(typeof volt==='number')?fmt(volt,2)+' kV':'без напр.';
+ return `<g><circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="white" stroke-width="3"/>
+ <path d="M${x} ${y+7} V${y+59}" stroke="${c}" stroke-width="4" ${from?'':'stroke-dasharray="8 7"'}/>
+ <rect x="${x-51}" y="${y+61}" width="102" height="85" rx="9" fill="${from?'#fff':'#f1f5f6'}" stroke="${from?'#9ebdce':'#c3d0d5'}" stroke-width="2"/>
+ <path d="M${x-22} ${y+85} v-8 h44 v8" stroke="#8aa4b4" stroke-width="2" fill="none"/>
+ <circle cx="${x-10}" cy="${y+105}" r="10" stroke="${c}" stroke-width="2.5" fill="none"/><circle cx="${x+8}" cy="${y+105}" r="10" stroke="${c}" stroke-width="2.5" fill="none"/>
+ ${svgText(x,y+128,n.name,'svg-tag')}${svgText(x,y+142,u,'svg-p')}
+ </g>`;}
+function faultMark(x,y,flashing){return `<g class="${flashing?'blink':''}"><circle cx="${x}" cy="${y}" r="23" fill="#fff0ee" opacity=".8"/><path d="M${x-19} ${y-14} L${x-4} ${y-4} L${x-8} ${y-22} L${x+17} ${y+1} L${x+3} ${y+1} L${x+11} ${y+24} L${x-18} ${y+2} L${x-3} ${y+3}Z" fill="#e65a43" stroke="#aa3330" stroke-width="1"/><text x="${x}" y="${y+45}" font-size="12" font-weight="850" text-anchor="middle" fill="#b43d38">ПОВРЕДА</text></g>`;}
+function drawing(v){
+ const {data,flags,check}=v,mode=app.mode;const nodes=data.ns;let out=[];
+ out.push(`<defs><marker id="arrowA" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 0 10Z" fill="#1f9872"/></marker><marker id="arrowB" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 0 10Z" fill="#2a7fb5"/></marker><linearGradient id="ground" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f9fcff"/><stop offset="1" stop-color="#ecf5f8"/></linearGradient></defs>`);
+ out.push(`<rect x="6" y="6" width="1188" height="468" rx="13" fill="url(#ground)" stroke="#e1eef4"/>
+ ${svgText(30,34,'ОПЕРАТИВНА СХЕМА 20 kV','svg-title','start')}
+ ${svgText(1170,34,mode==='radial'?'1 ИЗТОЧНИК':mode==='reserve'?'ДВА РАДИАЛНИ ИЗВОДА':mode==='ring'?'ЕДНА СВОБОДНА ТОЧКА':'СЪГЛАСУВАНИ ДВА ИЗТОЧНИКА','svg-small','end')}
+ <path d="M23 52H1176" stroke="#dceaf1" stroke-width="1.5"/>
+ <rect x="25" y="426" width="1150" height="29" rx="8" fill="#e8f4fa"/>
+ ${svgText(600,445,flags.fault?'ЧЕРВЕНО: ПОВРЕДЕН УЧАСТЪК  •  СИВО: БЕЗ НАПРЕЖЕНИЕ  •  NO: НОРМАЛНО ОТВОРЕН АПАРАТ':mode==='closed'?'ЗАТВОРЕН РЕЖИМ: два пътя за ток към товарите и към повреда':'ЗЕЛЕНО / СИНЬО: ПОД НАПРЕЖЕНИЕ  •  ПУНКТИР / СИВО: БЕЗ НАПРЕЖЕНИЕ','svg-small')}`);
+ // Truss towers as contextual, not switching nodes.
+ if(mode==='radial'){
+  for(const x of [506,795])out.push(`<g opacity=".24" stroke="#658c9e" stroke-width="1.7" fill="none"><path d="M${x-13} 195 L${x} 126 L${x+13} 195 M${x-9} 176 L${x+9} 176 M${x-11} 181 L${x+11} 162 M${x-11} 162 L${x+11} 181 M${x-7} 145 L${x+7} 145 M${x-10} 157 L${x+10} 157"/></g>`);
+  out.push(svgText(762,118,'ВЛ 20 kV • магистрала с отклонения','svg-small'));
+ }else{
+  out.push(`<rect x="259" y="87" width="665" height="38" rx="9" fill="#eaf4f8" stroke="#d2e4ed"/>${svgText(592,110,mode==='reserve'?'НОРМАЛНО РАЗДЕЛЕНИ ИЗВОДИ — РЕЗЕРВНА ВРЪЗКА (NO)':mode==='ring'?'ФИЗИЧЕСКИ ПРЪСТЕН — ОПЕРАТИВНО РАЗДЕЛЕН В NO':'ЗАТВОРЕНА ЕЛЕКТРИЧЕСКА МРЕЖА — ПРОЕКТИРАН ПАРАЛЕЛ','svg-small')}`);
+ }
+ for(const e of data.cfg.edges){
+  const a=nodes[e.a],b=nodes[e.b],x1=a.x,y1=a.y,x2=b.x,y2=b.y,x=(x1+x2)/2,y=(y1+y2)/2;
+  const on=gate(e,flags),fault=e.id===flags.fault;
+  const source1=a.type==='source'?a.id==='sA'?'A':'B':data.sourceBy[a.id];
+  const source2=b.type==='source'?b.id==='sA'?'A':'B':data.sourceBy[b.id];
+  let source=source1===source2?source1:source1||source2;
+  const power=data.flows[e.id],I=data.currents[e.id];
+  if(mode==='closed'&&data.parallel)source=power>=0?'A':'B';
+  let stroke=source==='A'?'#188c69':source==='B'?'#287eb0':source==='AB'?'#218a96':'#a4b8c2';
+  const isLive=on&&((source1&&source2)||mode==='closed'&&flags.fault);
+  out.push(`<path d="M${x1} ${y1}L${x2} ${y2}" class="wire"/>`);
+  if(isLive){out.push(`<path d="M${x1} ${y1}L${x2} ${y2}" class="wire-live" stroke="${stroke}"/>`);
+   if(I>2&&!fault){out.push(`<path d="M${x1} ${y1}L${x2} ${y2}" class="wire-flow ${power<0?'reverse':''}"/>`);}
+  }else if(!on){
+   // Energized stubs only on the source-facing sides of an open apparatus.
+   if(source1&&source1!=='AB')out.push(`<path d="M${x1} ${y1} L${x1+(x2-x1)*.28} ${y1+(y2-y1)*.28}" stroke="${source1==='A'?'#198d6d':'#2d7fb5'}" stroke-width="8" stroke-linecap="round"/>`);
+   if(source2&&source2!=='AB')out.push(`<path d="M${x2} ${y2} L${x2+(x1-x2)*.28} ${y2+(y1-y2)*.28}" stroke="${source2==='A'?'#198d6d':'#2d7fb5'}" stroke-width="8" stroke-linecap="round"/>`);
+  }
+  const fx=fault&&mode==='radial'&&(e.id==='r0'||e.id==='r2e')?x+(x2-x1)*.23:x;
+  if(fault){out.push(`<path d="M${fx-29} ${y}L${fx+29} ${y}" class="wire-fault"/>`);}
+  if(e.sw==='qfA'||e.sw==='qfB')out.push(breaker(x,y,on,e.sw==='qfA'?'QF-А':'QF-Б',stroke));
+  else if(e.sw==='faultIsos'){
+   out.push(littleSwitch(x1+(x2-x1)*.24,y,flags.isoL,'S1'));
+   out.push(littleSwitch(x1+(x2-x1)*.76,y,flags.isoR,'S2'));
+  }else if(e.sw==='tie'){
+   if(mode==='closed'){out.push(littleSwitch(x1+(x2-x1)*.23,y,on,'QF-2'));out.push(littleSwitch(x1+(x2-x1)*.77,y,on,'QF-3'));}
+   else out.push(littleSwitch(x,y,on,on?'TIE':'NO'));
+  }
+  else if(e.sw==='cut')out.push(littleSwitch(x,y,on,'S3'));
+  else if(e.sw==='section')out.push(littleSwitch(x,y,on,'S3'));
+  if(fault)out.push(faultMark(fx,y,flags.flash));
+  if(on&&!fault&&I>=1){
+   const srcForArrow=mode==='closed'?power>=0?'A':'B':source;
+   const col=srcForArrow==='B'?'#267db2':'#168966',rev=mode==='closed'?power<0:source==='B';
+   const dx=x2-x1,dy=y2-y1,dist=Math.hypot(dx,dy),uvx=dx/dist,uvy=dy/dist;
+   const sign=rev?-1:1,ax=x-30*sign*uvx,ay=y-30*sign*uvy,bx=x+18*sign*uvx,by=y+18*sign*uvy;
+   if(!['tie','cut','faultIsos','section','qfA','qfB'].includes(e.sw))out.push(`<path d="M${ax} ${ay} L${bx} ${by}" stroke="${col}" stroke-width="2.7" marker-end="url(#${srcForArrow==='B'?'arrowB':'arrowA'})" opacity=".8"/>`);
+   const labelY=y-48;
+   if(!flags.flash)out.push(svgText(x,labelY,fmt(I)+' A','svg-small'));
+  }
+  if(e.sw==='tie'&&!on&&mode!=='closed'){out.push(boxText(x,y-63,'свободна точка','#eef8ff',121));}
+  if(e.id==='r1e'||e.id==='rb2'||e.id==='cut'){out.push(svgText(x,y+16,e.km+' km','svg-p'));}
+ }
+ for(const n of data.cfg.nodes)if(n.type==='source')out.push(sourceIcon(n,true));
+ for(const n of data.cfg.nodes)if(n.type!=='source')out.push(tpIcon(n,data.sourceBy[n.id],data.voltages[n.id]));
+ if(app.pv&&mode!=='radial'){
+  const n=nodes.a2||nodes.n2;
+  if(n)out.push(`<g><rect x="${n.x-58}" y="${n.y+167}" width="116" height="31" rx="7" fill="#fff7e7" stroke="#d5b675"/>${svgText(n.x,n.y+187,'☀ ФЕЦ / БЕСС','svg-small')}</g>`);
+ }
+ if(flags.blocked)out.push(`<g><rect x="420" y="154" width="367" height="64" rx="10" fill="#fff2ed" stroke="#d25b50" stroke-width="3"/><text x="603" y="181" text-anchor="middle" font-size="16" font-weight="900" fill="#b7453b">ЗАТВАРЯНЕТО Е БЛОКИРАНО</text><text x="603" y="202" text-anchor="middle" font-size="12" fill="#a25a4e">Избягваме непредвидено паралелно захранване</text></g>`);
+ if(mode==='closed'&&flags.flash&&flags.fault==='tie'){
+  out.push(`<g font-size="17" font-weight="900" fill="#c44a40"><text x="451" y="155">Iк →</text><text x="764" y="155">← Iк</text></g>`);
+ }
+ if(check&&!check.ok&&flags.exam)out.push(`<rect x="402" y="60" width="400" height="29" rx="6" fill="#fff0ee" stroke="#d48882"/>${svgText(602,79,'ПРОВЕРКА: НЕДОПУСТИМО РЕЗЕРВИРАНЕ','svg-small')}`);
+ return out.join('');
+}
+function lessonFor(){
+ if(app.mode==='radial')return `<p><b>Лъчиста мрежа:</b> един захранващ път. Токът в началото включва товарите на всички следващи трафопостове; секционирането ограничава засегнатия участък.</p><p><b>Недостатък:</b> при повреда в началото на извода отпада целият извод, ако няма резерв.</p>`;
+ if(app.mode==='reserve')return `<p><b>Нормален режим:</b> два отделни извода и нормално отворена връзка <b>NO</b>.</p><p><b>След повреда:</b> изключване → локализиране → отделяне → възстановяване на здравата част → проверка → резервиране.</p><p>Свързването на резервното захранване не е допустимо при претоварване, незадоволително напрежение или риск от опасно обратно захранване.</p>`;
+ if(app.mode==='ring')return `<p><b>Отворен пръстен:</b> физическата връзка е пръстеновидна, но една точка е отворена. Двете части се захранват лъчисто от различни източници.</p><p><b>Преместване на NO:</b> първо се отваря новата свободна точка, после се затваря старата — след необходимите проверки, без непредвидено паралелно свързване.</p>`;
+ return `<p><b>Затворена мрежа:</b> товарите могат да се захранват по повече от един път. При повреда токът може да постъпва от две страни.</p><p><b>Изисквания:</b> съгласувана защита (например посочна 67 или диференциална 87L), допустими режими, проверка на синхронизъм и източници. Затворена работа не се постига чрез произволно затваряне на NO.</p>`;
+}
+function checksFor(v){
+ const {check,data}=v;
+ const limit=app.rating,okLoad=data.maxUtil<=1+1e-6;
+ let html=`<table class="comparison"><thead><tr><th>Показател</th><th>Учебна оценка</th></tr></thead><tbody>
+ <tr><td>Допустим ток (резерв)</td><td>${fmt(limit)} A</td></tr>
+ <tr><td>Макс. натоварване на участък</td><td>${fmt(data.maxUtil*100,0)}% ${okLoad?'✓':'⚠'}</td></tr>
+ <tr><td>Минимално U в захранените ТП</td><td>${data.minU===null?'—':fmt(data.minU,2)+' kV'}</td></tr>
+ <tr><td>Паралелно свързване</td><td>${app.mode==='closed'?'Разрешено само в проектиран режим':data.parallel?'⚠ Има паралел':'Не'}</td></tr>
+ <tr><td>ФЕЦ/БЕСС</td><td>${app.pv?app.pvSafe?'Проверени учебни условия':'⚠ Непроверен източник':'Не е зададен'}</td></tr>
+ </tbody></table>`;
+ if(check){html+=`<p class="${check.ok?'':'warning'}"><b>Проверка на предвиденото резервиране:</b> ${check.ok?'Допустимо в опростения модел. Реалната операция изисква оперативно разрешение.':'БЛОКИРАНО: '+check.issues.join('; ')+'.'}</p>`;}
+ else html+=`<p>Преди прехвърляне се проверяват и трансформаторите, защитите, състоянието на апаратите, преходните процеси и източниците на обратно захранване.</p>`;
+ return html;
+}
+function update(){
+ const v=currentView(),{data}=v;
+ $('mode-tabs').innerHTML=MODES.map(m=>`<button role="tab" type="button" class="tab" data-mode="${m.id}" aria-selected="${app.mode===m.id}"><strong>${m.small}</strong>${m.name}</button>`).join('');
+ $('scenarios').innerHTML=CASES[app.mode].map(([id,label])=>`<button type="button" class="scenario ${app.scenario===id?'active':''}" data-case="${id}" aria-pressed="${app.scenario===id}">${label}</button>`).join('');
+ $('diagram-title').textContent=MODES.find(m=>m.id===app.mode).name+' · оперативно състояние';
+ $('diagram').innerHTML=drawing(v);
+ $('stage-title').textContent=v.title;$('stage-desc').textContent=v.desc;
+ const color=v.tone==='danger'?'danger':v.tone==='warn'?'warn':'good';
+ $('status').className='status '+color;
+ let heading=v.tone==='danger'?'ВНИМАНИЕ':v.tone==='warn'?'ОПЕРАТИВНО ДЕЙСТВИЕ':'УЧЕБЕН РЕЖИМ';
+ if(v.check&&!v.check.ok)heading='БЛОКИРАНО РЕЗЕРВИРАНЕ';
+ $('status').innerHTML=`<strong>${heading}</strong><span>${v.desc}</span>`;
+ $('metric-online').textContent=data.online+' / '+data.total;
+ $('metric-load').textContent=fmt(data.sumOnline,2)+' MW';
+ $('metric-current').textContent=fmt(data.maximum)+' A';
+ $('metric-current').className=data.maxUtil>1?'red':'';
+ $('metric-voltage').textContent=data.minU===null?'—':fmt(data.minU,2)+' kV';
+ $('metric-voltage').className=data.minU!==null&&data.minU<19?'red':'';
+ $('one-line').textContent=app.mode==='closed'?'Токовете и напреженията в затворената мрежа са ориентировъчни; необходим е разчет на потокоразпределението.':
+   'Токовете и напреженията се пресмятат приблизително според текущо включените участъци. Сивите ТП са без напрежение.';
+ $('lesson').innerHTML=lessonFor();$('checks').innerHTML=checksFor(v);
+ $('progress').textContent='Етап '+(app.step+1)+' / '+v.steps.length;
+ $('steps').innerHTML=v.steps.map((st,i)=>`<span class="step ${i===app.step?'current':i<app.step?'done':''}"><span class="num">${i+1}</span>${st.label}</span>`).join('');
+ $('prev').disabled=app.step===0;$('next').disabled=app.step===v.steps.length-1;
+ $('auto').textContent=app.timer?'⏸ Спри показването':'▶ Покажи автоматично';
+ $('o-load-factor').textContent=fmt(app.loadFactor,2);
+ $('o-rating').textContent=fmt(app.rating)+' A';$('o-source-u').textContent=fmt(app.sourceU,1)+' kV';
+}
+function stopAuto(){if(app.timer!==null){clearInterval(app.timer);app.timer=null;}}
+function changeMode(mode){stopAuto();app.mode=mode;app.scenario='normal';app.step=0;update();}
+function changeCase(id){stopAuto();app.scenario=id;app.step=0;update();}
+$('mode-tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)changeMode(b.dataset.mode);});
+$('scenarios').addEventListener('click',e=>{const b=e.target.closest('button[data-case]');if(b)changeCase(b.dataset.case);});
+$('prev').addEventListener('click',()=>{stopAuto();app.step=Math.max(0,app.step-1);update();});
+$('next').addEventListener('click',()=>{stopAuto();app.step=Math.min(stepsFor().length-1,app.step+1);update();});
+$('reset').addEventListener('click',()=>{stopAuto();app.step=0;update();});
+$('auto').addEventListener('click',()=>{
+ if(app.timer!==null){stopAuto();update();return;}
+ if(app.step>=stepsFor().length-1)app.step=0;
+ app.timer=setInterval(()=>{if(app.step<stepsFor().length-1){app.step++;update();}else{stopAuto();update();}},1900);
+ update();
+});
+$('load-factor').addEventListener('input',e=>{app.loadFactor=Number(e.target.value);update();});
+$('rating').addEventListener('input',e=>{app.rating=Number(e.target.value);update();});
+$('source-u').addEventListener('input',e=>{app.sourceU=Number(e.target.value);update();});
+$('pv').addEventListener('change',e=>{app.pv=e.target.checked;update();});
+$('pv-safe').addEventListener('change',e=>{app.pvSafe=e.target.checked;update();});
+update();
+</script>
+</body>
+</html>

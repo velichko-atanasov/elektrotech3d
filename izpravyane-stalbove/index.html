@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<!-- saved from url=(0069)file:///C:/Users/velic/Downloads/Izpravyane_stalbove_VL_Animacia.html -->
+<html lang="bg"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Изправяне на стълбове — ВЛ 20 kV</title><style>*{box-sizing:border-box} :root{--bg:#edf3f8;--nav:#102d48;--nav2:#174d72;--blue:#126ca0;--txt:#1b344c;--muted:#607a8d;--line:#d5e2ea;--gold:#eab35b;--green:#21916d}
+html,body{margin:0}body{font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt)}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #6ab5df;outline-offset:3px}
+.wrap{max-width:1530px;margin:auto;padding:20px}.hero{background:linear-gradient(115deg,#102b46,#155779);padding:24px 28px;border-radius:20px;color:white;display:flex;justify-content:space-between;align-items:center;gap:14px;box-shadow:0 12px 27px #174c6e19}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a6e4f0;font-weight:800}.hero h1{font-size:clamp(23px,2.7vw,34px);line-height:1.2;margin:5px 0 7px}.hero p{margin:0;color:#d4e8f4;font-size:14px;line-height:1.5}.hero .chip{flex-shrink:0;border:1px solid #92bdd1;color:#e0f6ff;padding:11px 15px;border-radius:999px;font-weight:700;font-size:12px}
+.toolbar{margin-top:16px;background:white;border:1px solid var(--line);border-radius:15px;padding:13px 15px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;box-shadow:0 5px 20px #1e486311}.btns,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.btn{border:1px solid #bcd1dd;color:#23455f;background:white;border-radius:9px;padding:10px 12px;font-size:13px;font-weight:750}.btn:hover:not(:disabled){background:#e5f3f9}.btn.primary{background:#096b9e;color:white;border-color:#096b9e}.btn.primary:hover:not(:disabled){background:#074c72}.btn:disabled{opacity:.42;cursor:not-allowed}.toolbar label{font-size:12px;color:#527084;font-weight:700}.toolbar select{background:#f8fbfd;color:#23475d;border:1px solid #c7dce5;border-radius:7px;padding:9px}.stepcount{font-size:13px;white-space:nowrap;color:#526b7e}.stepcount b{font-size:17px;color:#0b648d}
+.modes{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.mode{padding:10px 17px;border-radius:9px;background:#dce8f1;border:1px solid #c6d9e5;color:#2e5570;font-size:13px;font-weight:800}.mode.active{background:#135c86;color:#fff;border-color:#135c86}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:15px;margin-top:12px}.scenes{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:13px;box-shadow:0 4px 23px #19395510;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.scenes.single{grid-template-columns:1fr}.scene-card{background:linear-gradient(#f8fcff,#eef5f9);border-radius:12px;overflow:hidden;border:1px solid #d5e5ee}.scene-card h2{font-size:15px;background:#e6f0f7;color:#214d6b;margin:0;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}.scene-card h2 span{font-size:11px;color:#607c91;font-weight:500}.scene-svg{display:block;width:100%;height:auto}.scenes.single .scene-card{max-width:850px;margin:0 auto;width:100%}.scenes.single .scene-card h2{font-size:17px}
+.sidebar{display:flex;flex-direction:column;gap:12px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 5px 19px #1939550b}.micro{font-weight:850;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#2681a0}.card h3{margin:8px 0;font-size:20px;line-height:1.25;color:#173c58}.card p{margin:8px 0;color:#587184;font-size:13px;line-height:1.64}.detail{font-size:12.5px;line-height:1.57;padding:10px;border-radius:9px;background:#f1f7fb;color:#2a526c;margin-top:9px}.detail b{color:#174a69}.infoitem{border-top:1px solid #e8eef3;padding:11px 0;color:#526b80;font-size:12.5px;line-height:1.5}.infoitem b{color:#1e435f}.notes{font-size:12px;color:#718596;line-height:1.55}.bar{height:6px;border-radius:10px;background:#deedf3;margin-top:13px;overflow:hidden}.bar>div{background:linear-gradient(90deg,#12a0a9,#1978ad);height:100%;width:12.5%;transition:width .25s}
+.timeline{margin-top:16px;display:grid;grid-template-columns:repeat(8,1fr);gap:8px}.stage{padding:12px 9px;min-height:84px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#506a80;text-align:left;font-size:11px;font-weight:700}.stage .circ{display:flex;align-items:center;justify-content:center;height:25px;width:25px;background:#e4f1f6;border-radius:50%;font-weight:900;color:#126a96;margin-bottom:8px}.stage.active{border-color:#008ab2;box-shadow:inset 0 0 0 1px #008ab2;background:#e9f8fb;color:#12486a}.stage.active .circ{background:#0e77a5;color:white}.stage:hover{background:#e7f2f8}
+.under{margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 16px;display:flex;justify-content:space-between;gap:14px;align-items:center}.under p{margin:0;font-size:12px;color:#617e90;line-height:1.6}.under a{color:#116e9e;font-weight:700}.download{white-space:nowrap}.footer{font-size:11px;color:#678092;margin:15px 4px 1px;line-height:1.5}
+.svgLabel{font-family:Segoe UI,Arial,sans-serif;font-size:13px;fill:#204e69;font-weight:750}.svgSmall{font-family:Segoe UI,Arial,sans-serif;font-size:11px;fill:#638298}.force{stroke:#d69e43;stroke-width:3;stroke-linecap:round}.rope{stroke:#bd8e53;stroke-width:2.4;stroke-dasharray:6 4}.sling{fill:none;stroke:#ad853f;stroke-width:3}.hidden{opacity:0}
+@media(max-width:1180px){.main{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:690px){.wrap{padding:9px}.hero{padding:17px;border-radius:12px;align-items:flex-start}.hero .chip{display:none}.toolbar{margin-top:9px}.btns{width:100%;justify-content:center}.scenes{grid-template-columns:1fr}.scene-card h2{font-size:14px}.sidebar{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(2,1fr);gap:6px}.stage{min-height:65px}.under{flex-direction:column;align-items:stretch}.download{width:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<header class="hero"><div><div class="kicker">Експлоатация на разпределителните мрежи · IV.3</div><h1>Изправяне на стоманобетонни и ЖР стълбове</h1><p>Интерактивен инженерен разрез · подготвителни операции · автокран · позициониране · укрепване</p></div><div class="chip">8 монтажни етапа</div></header>
+<div class="toolbar"><div class="btns"><button class="btn" id="prev" disabled="">← Предишна</button><button class="btn primary" id="play">▶ Пусни</button><button class="btn" id="next">Следваща →</button><button class="btn" id="reset">Отначало</button></div><div class="controls"><label for="speed">Скорост</label><select id="speed"><option value="4200">Бавно</option><option value="2900" selected="">Нормално</option><option value="1700">Бързо</option></select><label class="stepcount">Етап <b id="stepNum">1</b> / 8</label><button class="btn" id="full">Цял екран</button></div></div>
+<div class="modes" role="group" aria-label="Избор на конструкция"><button class="mode" id="mode-a" data-mode="a">Стоманобетонен</button><button class="mode active" id="mode-b" data-mode="b">ЖР стълб</button><button class="mode" id="mode-both" data-mode="both">Сравни двата</button></div>
+<div class="main"><div class="scenes single" id="scenes"><section class="scene-card" id="scene-card-a" hidden="">
+      <h2>Стоманобетонен стълб<span>поставяне в подготвен фундамент</span></h2>
+      <svg class="scene-svg" id="scene-a" viewBox="0 0 660 570" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Анимирана строителна сцена: Стоманобетонен стълб, автокран и фундамент">
+        <defs>
+         <lineargradient id="skya" x2="0" y2="1"><stop offset="0%" stop-color="#e8f5fb"></stop><stop offset="100%" stop-color="#f9fcff"></stop></lineargradient>
+         <pattern id="soila" width="18" height="14" patternUnits="userSpaceOnUse"><rect width="18" height="14" fill="#806f5b"></rect><path d="M0 10 l8 -3 m5 -4 l5 4 M3 1 l4 3" fill="none" stroke="#aa957e" stroke-width="1"></path></pattern>
+         <lineargradient id="cementA" x1="0" x2="1"><stop stop-color="#98a5a9"></stop><stop offset=".3" stop-color="#e9ebe6"></stop><stop offset=".75" stop-color="#c0c6c3"></stop><stop offset="1" stop-color="#89979c"></stop></lineargradient>
+         <lineargradient id="steelA" x1="0" x2="1"><stop stop-color="#647985"></stop><stop offset=".55" stop-color="#dde5e8"></stop><stop offset="1" stop-color="#7a8a96"></stop></lineargradient>
+         <lineargradient id="steelB" x1="0" x2="1"><stop stop-color="#576e7d"></stop><stop offset=".45" stop-color="#dae4e6"></stop><stop offset="1" stop-color="#819aa6"></stop></lineargradient>
+         <lineargradient id="insA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7b5b43"></stop><stop offset=".5" stop-color="#c3a47e"></stop><stop offset="1" stop-color="#695041"></stop></lineargradient>
+         <lineargradient id="insB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bac5cc"></stop><stop offset=".5" stop-color="#f8fbfc"></stop><stop offset="1" stop-color="#8296a3"></stop></lineargradient>
+         <pattern id="cona" width="22" height="19" patternUnits="userSpaceOnUse"><rect width="22" height="19" fill="#cdd3d3"></rect><circle cx="5" cy="7" r="2" fill="#9ba5a6"></circle><circle cx="17" cy="14" r="3" fill="#a5b0b0"></circle><path d="M2 16 L9 14 M16 1 L22 4" fill="none" stroke="#e9eeed" stroke-width="1.1"></path></pattern>
+         <marker id="arrowa" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="#c48e3d"></path></marker>
+        </defs>
+        <rect width="660" height="570" fill="url(#skya)"></rect>
+        <g opacity=".9"><path d="M0 418 q45 -70 100 0 q45 -80 100 0 Q330 370 400 416 q75 -48 120 0 q85 -49 140 0 V445 H0Z" fill="#d0e7e1"></path><path d="M0 431 Q140 420 268 428 T660 426" fill="none" stroke="#9fcebf" stroke-width="2"></path></g>
+        <path d="M0 433 H660 V570 H0Z" fill="url(#soila)" opacity=".86"></path><path d="M0 433 H660" stroke="#50724f" stroke-width="3"></path><path d="M0 439 Q100 432 200 435 T660 437" stroke="#a0bd70" stroke-width="4" fill="none"></path>
+        <g><path d="M290 431 H380 V526 H290 Z" fill="#8b634b" opacity=".40" stroke="#806754" stroke-width="1.5"></path>
+         <path d="M304 455 V522 H366 V455" fill="none" stroke="#684b3e" stroke-width="2" stroke-dasharray="5 5"></path>
+         <path id="fill-a" d="M294 523 H376 V442 H294 Z" fill="url(#conA)" opacity="0" style="opacity: 0;"></path>
+         <path d="M302 525 H368 V514 H302 Z" fill="#9c9b8e" opacity=".75"></path>
+         <text x="240" y="551" class="svgLabel">Фундамент</text>
+         <path d="M282 540 L318 494" stroke="#567589" stroke-width="1.5" fill="none"></path></g>
+        <g id="props-a" opacity="1" style="opacity: 1;"><g fill="#9d805e" stroke="#6e553d" stroke-width="2"><rect x="75" y="399" width="21" height="27"></rect><rect x="234" y="399" width="21" height="27"></rect></g><text x="82" y="394" class="svgSmall">Подложки</text></g>
+        <g id="crane-a" style="opacity: 1;">
+          <path d="M451 428 H643 V443 H451Z" fill="#688da2" opacity=".20"></path>
+          <g><path d="M481 376 h148 a7 7 0 0 1 7 7 v37 H477 v-33 q0 -11 4 -11Z" fill="#e2a947" stroke="#a77b38" stroke-width="2"></path><rect x="573" y="350" width="57" height="42" rx="3" fill="#dfebf0" stroke="#809aa9" stroke-width="2"></rect><path d="M597 352 V391" stroke="#98afb8" stroke-width="2"></path>
+           <rect x="491" y="361" width="69" height="19" rx="5" fill="#c6d4dd" stroke="#8da5b3"></rect><g fill="#394d5c" stroke="#d5e2e8" stroke-width="4"><circle cx="506" cy="420" r="18"></circle><circle cx="569" cy="420" r="18"></circle><circle cx="617" cy="420" r="18"></circle></g><g fill="#9fadb7"><circle cx="506" cy="420" r="7"></circle><circle cx="569" cy="420" r="7"></circle><circle cx="617" cy="420" r="7"></circle></g>
+           <path d="M482 393 H460 M460 393 V437 M626 397 H645 M645 397 V437" stroke="#768995" stroke-width="5"></path>
+          </g>
+          <g id="boom-a" transform=""><line x1="553" y1="366" x2="145" y2="275" stroke="#5d7786" stroke-width="20" stroke-linecap="square"></line><line x1="553" y1="366" x2="145" y2="275" stroke="#c2d2db" stroke-width="11" stroke-linecap="square"></line><path d="M479.88 337.26 L439.08 328.16" stroke="#d4b366" stroke-width="4"></path></g>
+          <line id="rope-a" x1="145" x2="145" y1="275" y2="351" class="rope"></line>
+          <g id="hook-a" transform="translate(-255 113)"><circle cx="400" cy="238" r="9" fill="#e7b352" stroke="#9d7c41" stroke-width="3"></circle><path d="M395 239 Q398 252 406 243" fill="none" stroke="#9a7a48" stroke-width="4"></path></g>
+        </g>
+        <g id="poleMover-a" transform="translate(0 -110) rotate(-90 335 470)"><g id="pole-shape-a">
+          <rect x="313" y="168" width="44" height="307" rx="8" fill="url(#cementA)" stroke="#7c8990" stroke-width="2"></rect>
+          <path d="M320 168 V473" stroke="#f2f4ef" stroke-width="7" opacity=".55"></path>
+          <path d="M341 169 V469" stroke="#8a999d" stroke-width="2" opacity=".48"></path>
+          <ellipse cx="335" cy="168" rx="22" ry="6" fill="#d5d9d4" stroke="#8b9698" stroke-width="1.7"></ellipse>
+          <rect x="321" y="215" width="72" height="12" rx="3" fill="url(#steelA)" stroke="#667c89" stroke-width="1.5"></rect><path d="M349 227 L357 252 L379 227" fill="none" stroke="#758997" stroke-width="5"></path>
+          <rect x="279" y="281" width="44" height="11" rx="3" fill="url(#steelA)" stroke="#667c89" stroke-width="1.5"></rect><path d="M310 292 L301 312 L288 292" fill="none" stroke="#718b99" stroke-width="4"></path>
+          <rect x="320" y="344" width="70" height="11" rx="3" fill="url(#steelA)" stroke="#667c89" stroke-width="1.5"></rect><path d="M348 355 L360 377 L379 355" fill="none" stroke="#7e929c" stroke-width="4"></path>
+          <g fill="url(#insA)" stroke="#69523b" stroke-width="1.2"><path d="M371 205 h13 v-9 h-15 v-6 h17 v-6 h-13 v-8 h9 v-3 h-12 v5 h-5 v6 h4 v6 h-5 v7 h7z"></path><path d="M289 281 h12 v-9 h-15 v-6 h17 v-6 h-12 v-8 h7 v-4 h-10 v5 h-4 v6 h4 v6 h-4 v7h5z"></path><path d="M368 343 h13 v-9 h-15 v-6 h17 v-6 h-12 v-8 h8 v-4 h-10 v5 h-4v7h4v6h-4v6h5z"></path></g>
+          <g stroke="#6e7775" stroke-width="2" fill="#d2d7d1"><circle cx="331" cy="218" r="3"></circle><circle cx="312" cy="287" r="3"></circle><circle cx="335" cy="349" r="3"></circle></g>
+        </g></g>
+        <g id="sling-a" class="hidden" style="opacity: 0;"><path id="slingline-a" d="M145 351 L145 360" class="sling"></path><circle id="slingpoint-a" r="7" cx="145" cy="360" fill="#eec879" stroke="#92652c" stroke-width="2"></circle></g>
+        <g id="taglines-a" class="hidden" style="opacity: 0;"><path id="tagline1-a" d="M132 369 Q170 300 68 432" fill="none" stroke="#c49149" stroke-width="2.3" stroke-dasharray="6 5"></path><path id="tagline2-a" d="M158 371 Q410 310 434 432" fill="none" stroke="#c49149" stroke-width="2.3" stroke-dasharray="6 5"></path><g fill="#bf9852"><circle cx="68" cy="432" r="4"></circle><circle cx="434" cy="432" r="4"></circle></g></g>
+        <g id="plumb-a" class="hidden" style="opacity: 0;"><line x1="336" y1="80" x2="336" y2="432" stroke="#1c94ac" stroke-dasharray="7 5" stroke-width="2"></line><text x="353" y="101" class="svgLabel">Вертикална ос</text></g>
+        <g id="barrier-a" style="opacity: 1;"><path d="M199 427 h26 M427 427 h24" stroke="#d3954d" stroke-width="5"></path><path d="M211 408 V441 M439 408 V441" stroke="#d3954d" stroke-width="4"></path><path d="M200 411 L450 411" stroke="#d87b63" stroke-width="2.5" stroke-dasharray="10 7"></path><rect x="221" y="386" width="204" height="20" rx="4" fill="#fff7ec" opacity=".88"></rect><text x="240" y="400" class="svgSmall" style="font-weight:800;fill:#a67238">Ограничена работна зона</text></g>
+        <rect x="9" y="9" width="210" height="43" rx="7" fill="#ffffff" opacity=".86"></rect>
+        <text x="23" y="27" class="svgLabel" id="stateLabel-a">Подготовка на площадката</text><text x="23" y="43" class="svgSmall" id="stateSub-a">Подготвителни работи</text>
+      </svg>
+      </section><section class="scene-card" id="scene-card-b">
+      <h2>Железорешетъчен стълб<span>сглобяване и закрепване към фундамент</span></h2>
+      <svg class="scene-svg" id="scene-b" viewBox="0 0 660 570" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Анимирана строителна сцена: Железорешетъчен стълб, автокран и фундамент">
+        <defs>
+         <lineargradient id="skyb" x2="0" y2="1"><stop offset="0%" stop-color="#e8f5fb"></stop><stop offset="100%" stop-color="#f9fcff"></stop></lineargradient>
+         <pattern id="soilb" width="18" height="14" patternUnits="userSpaceOnUse"><rect width="18" height="14" fill="#806f5b"></rect><path d="M0 10 l8 -3 m5 -4 l5 4 M3 1 l4 3" fill="none" stroke="#aa957e" stroke-width="1"></path></pattern>
+         <lineargradient id="cementA" x1="0" x2="1"><stop stop-color="#98a5a9"></stop><stop offset=".3" stop-color="#e9ebe6"></stop><stop offset=".75" stop-color="#c0c6c3"></stop><stop offset="1" stop-color="#89979c"></stop></lineargradient>
+         <lineargradient id="steelA" x1="0" x2="1"><stop stop-color="#647985"></stop><stop offset=".55" stop-color="#dde5e8"></stop><stop offset="1" stop-color="#7a8a96"></stop></lineargradient>
+         <lineargradient id="steelB" x1="0" x2="1"><stop stop-color="#576e7d"></stop><stop offset=".45" stop-color="#dae4e6"></stop><stop offset="1" stop-color="#819aa6"></stop></lineargradient>
+         <lineargradient id="insA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7b5b43"></stop><stop offset=".5" stop-color="#c3a47e"></stop><stop offset="1" stop-color="#695041"></stop></lineargradient>
+         <lineargradient id="insB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bac5cc"></stop><stop offset=".5" stop-color="#f8fbfc"></stop><stop offset="1" stop-color="#8296a3"></stop></lineargradient>
+         <pattern id="conb" width="22" height="19" patternUnits="userSpaceOnUse"><rect width="22" height="19" fill="#cdd3d3"></rect><circle cx="5" cy="7" r="2" fill="#9ba5a6"></circle><circle cx="17" cy="14" r="3" fill="#a5b0b0"></circle><path d="M2 16 L9 14 M16 1 L22 4" fill="none" stroke="#e9eeed" stroke-width="1.1"></path></pattern>
+         <marker id="arrowb" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="#c48e3d"></path></marker>
+        </defs>
+        <rect width="660" height="570" fill="url(#skyb)"></rect>
+        <g opacity=".9"><path d="M0 418 q45 -70 100 0 q45 -80 100 0 Q330 370 400 416 q75 -48 120 0 q85 -49 140 0 V445 H0Z" fill="#d0e7e1"></path><path d="M0 431 Q140 420 268 428 T660 426" fill="none" stroke="#9fcebf" stroke-width="2"></path></g>
+        <path d="M0 433 H660 V570 H0Z" fill="url(#soilb)" opacity=".86"></path><path d="M0 433 H660" stroke="#50724f" stroke-width="3"></path><path d="M0 439 Q100 432 200 435 T660 437" stroke="#a0bd70" stroke-width="4" fill="none"></path>
+        <g><rect x="267" y="440" width="135" height="81" rx="3" fill="url(#conB)" stroke="#8497a0" stroke-width="2"></rect><rect x="269" y="438" width="130" height="7" fill="#c4cbd0"></rect>
+        <g stroke="#836747" stroke-width="3"><path d="M284 440 V428 M298 440 V428 M373 440 V428 M387 440 V428"></path></g><g fill="#ac8c68"><circle cx="284" cy="427" r="3"></circle><circle cx="298" cy="427" r="3"></circle><circle cx="373" cy="427" r="3"></circle><circle cx="387" cy="427" r="3"></circle></g>
+        <text x="245" y="551" class="svgLabel">Фундамент</text><path d="M290 542 L290 507" stroke="#567589" stroke-width="1.5" fill="none"></path>
+        </g>
+        <g id="props-b" opacity="1" style="opacity: 1;"><g fill="#9d805e" stroke="#6e553d" stroke-width="2"><rect x="75" y="399" width="21" height="27"></rect><rect x="234" y="399" width="21" height="27"></rect></g><text x="82" y="394" class="svgSmall">Подложки</text></g>
+        <g id="crane-b" style="opacity: 1;">
+          <path d="M451 428 H643 V443 H451Z" fill="#688da2" opacity=".20"></path>
+          <g><path d="M481 376 h148 a7 7 0 0 1 7 7 v37 H477 v-33 q0 -11 4 -11Z" fill="#e2a947" stroke="#a77b38" stroke-width="2"></path><rect x="573" y="350" width="57" height="42" rx="3" fill="#dfebf0" stroke="#809aa9" stroke-width="2"></rect><path d="M597 352 V391" stroke="#98afb8" stroke-width="2"></path>
+           <rect x="491" y="361" width="69" height="19" rx="5" fill="#c6d4dd" stroke="#8da5b3"></rect><g fill="#394d5c" stroke="#d5e2e8" stroke-width="4"><circle cx="506" cy="420" r="18"></circle><circle cx="569" cy="420" r="18"></circle><circle cx="617" cy="420" r="18"></circle></g><g fill="#9fadb7"><circle cx="506" cy="420" r="7"></circle><circle cx="569" cy="420" r="7"></circle><circle cx="617" cy="420" r="7"></circle></g>
+           <path d="M482 393 H460 M460 393 V437 M626 397 H645 M645 397 V437" stroke="#768995" stroke-width="5"></path>
+          </g>
+          <g id="boom-b" transform=""><line x1="553" y1="366" x2="175" y2="283" stroke="#5d7786" stroke-width="20" stroke-linecap="square"></line><line x1="553" y1="366" x2="175" y2="283" stroke="#c2d2db" stroke-width="11" stroke-linecap="square"></line><path d="M484.08 338.38 L446.28 330.08" stroke="#d4b366" stroke-width="4"></path></g>
+          <line id="rope-b" x1="175" x2="175" y1="283" y2="359" class="rope"></line>
+          <g id="hook-b" transform="translate(-225 121)"><circle cx="400" cy="238" r="9" fill="#e7b352" stroke="#9d7c41" stroke-width="3"></circle><path d="M395 239 Q398 252 406 243" fill="none" stroke="#9a7a48" stroke-width="4"></path></g>
+        </g>
+        <g id="poleMover-b" transform="translate(0 -71) rotate(-90 335 439)"><g id="pole-shape-b">
+          <path d="M323 166 L292 436 M347 166 L378 436" fill="none" stroke="#566c79" stroke-width="6"></path><path d="M331 166 L306 435 M340 166 L363 435" fill="none" stroke="#bac7cc" stroke-width="3"></path>
+          <path d="M318.9 188 H351.1 M318.9 188 L353.1 221 M351.1 188 L316.9 221" fill="none" stroke="#718895" stroke-width="3.5" stroke-linejoin="round"></path><path d="M316.4 221 H353.6 M316.4 221 L355.6 254 M353.6 221 L314.4 254" fill="none" stroke="#718895" stroke-width="3.5" stroke-linejoin="round"></path><path d="M313.9 254 H356.1 M313.9 254 L358.1 287 M356.1 254 L311.9 287" fill="none" stroke="#718895" stroke-width="3.5" stroke-linejoin="round"></path><path d="M311.3 287 H358.7 M311.3 287 L360.7 320 M358.7 287 L309.3 320" fill="none" stroke="#718895" stroke-width="3.5" stroke-linejoin="round"></path><path d="M308.8 320 H361.2 M308.8 320 L363.2 353 M361.2 320 L306.8 353" fill="none" stroke="#718895" stroke-width="3.5" stroke-linejoin="round"></path><path d="M306.3 353 H363.7 M306.3 353 L365.7 386 M363.7 353 L304.3 386" fill="none" stroke="#718895" stroke-width="3.5" stroke-linejoin="round"></path><path d="M303.8 386 H366.2 M303.8 386 L368.2 419 M366.2 386 L301.8 419" fill="none" stroke="#718895" stroke-width="3.5" stroke-linejoin="round"></path><path d="M301.3 419 H368.7 M301.3 419 L370.7 452 M368.7 419 L299.3 452" fill="none" stroke="#718895" stroke-width="3.5" stroke-linejoin="round"></path>
+          <path d="M313 183 H357 M296 345 H374 M302 265 H367" stroke="#8aa1ab" stroke-width="4"></path>
+          <path d="M335 183 V150 M309 206 L268 206 M353 206 L401 206 M301 300 L266 300 M369 300 L410 300" stroke="#68808c" stroke-width="7" stroke-linecap="square"></path>
+          <g fill="url(#insB)" stroke="#626d75" stroke-width="1.3"><rect x="262" y="192" width="13" height="16" rx="3"></rect><rect x="400" y="192" width="13" height="16" rx="3"></rect><rect x="262" y="287" width="13" height="16" rx="3"></rect><rect x="405" y="287" width="13" height="16" rx="3"></rect></g>
+          <rect x="282" y="434" width="104" height="9" rx="2" fill="url(#steelB)" stroke="#4b6877" stroke-width="1.5"></rect>
+          <g fill="#a2b3bf" stroke="#6d7f88" stroke-width="1.3"><circle cx="289" cy="436" r="4"></circle><circle cx="381" cy="436" r="4"></circle></g>
+          </g></g>
+        <g id="sling-b" class="hidden" style="opacity: 0;"><path id="slingline-b" d="M175 359 L175 368" class="sling"></path><circle id="slingpoint-b" r="7" cx="175" cy="368" fill="#eec879" stroke="#92652c" stroke-width="2"></circle></g>
+        <g id="taglines-b" class="hidden" style="opacity: 0;"><path id="tagline1-b" d="M162 377 Q170 300 68 432" fill="none" stroke="#c49149" stroke-width="2.3" stroke-dasharray="6 5"></path><path id="tagline2-b" d="M188 379 Q410 310 434 432" fill="none" stroke="#c49149" stroke-width="2.3" stroke-dasharray="6 5"></path><g fill="#bf9852"><circle cx="68" cy="432" r="4"></circle><circle cx="434" cy="432" r="4"></circle></g></g>
+        <g id="plumb-b" class="hidden" style="opacity: 0;"><line x1="336" y1="80" x2="336" y2="432" stroke="#1c94ac" stroke-dasharray="7 5" stroke-width="2"></line><text x="353" y="101" class="svgLabel">Вертикална ос</text></g>
+        <g id="barrier-b" style="opacity: 1;"><path d="M199 427 h26 M427 427 h24" stroke="#d3954d" stroke-width="5"></path><path d="M211 408 V441 M439 408 V441" stroke="#d3954d" stroke-width="4"></path><path d="M200 411 L450 411" stroke="#d87b63" stroke-width="2.5" stroke-dasharray="10 7"></path><rect x="221" y="386" width="204" height="20" rx="4" fill="#fff7ec" opacity=".88"></rect><text x="240" y="400" class="svgSmall" style="font-weight:800;fill:#a67238">Ограничена работна зона</text></g>
+        <rect x="9" y="9" width="210" height="43" rx="7" fill="#ffffff" opacity=".86"></rect>
+        <text x="23" y="27" class="svgLabel" id="stateLabel-b">Подготовка на площадката</text><text x="23" y="43" class="svgSmall" id="stateSub-b">Подготвителни работи</text>
+      </svg>
+      </section></div>
+<aside class="sidebar"><div class="card"><div class="micro">Последователност на изправяне</div><h3 id="stepTitle">Подготовка на площадката</h3><p id="stepText">Огражда се работната площадка. Проверяват се състоянието на стълба, фундаментът, мястото за автокрана и възможностите за безопасно повдигане.</p><div class="bar"><div id="progress" style="width: 12.5%;"></div></div></div>
+<div class="card"><div class="micro">Технически особености</div><div class="detail"><b>Стоманобетонен</b><div id="descA">Стълбът е положен върху подложки близо до монтажната зона. Фундаментът се подготвя според проекта.</div></div><div class="detail"><b>Железорешетъчен</b><div id="descB">Секциите се подреждат и сглобяват върху подложки, а фундаментът с анкерните елементи се проверява.</div></div><div class="infoitem"><b>Схема:</b> страничен учебен изглед; движенията и времената са условни.</div><div class="infoitem"><b>Параметри:</b> точки на повдигане, тежести и способ на закрепване — по проекта и плана за монтаж.</div></div>
+<div class="card"><div class="micro">Безопасност</div><p>Не се допуска присъствие под повдигнат товар. Не се извършва работа по неукрепен стълб. Стабилизирането, временните обтяжки и освобождаването на крана се определят от технологичната карта.</p></div></aside></div>
+<div class="timeline" id="timeline"><button class="stage active" data-step="0" aria-label="Етап 1: Подготовка на площадката" aria-current="step"><span class="circ">1</span>Подготовка на площадката</button><button class="stage" data-step="1" aria-label="Етап 2: Сглобяване и строповане" aria-current="false"><span class="circ">2</span>Сглобяване и строповане</button><button class="stage" data-step="2" aria-label="Етап 3: Начално повдигане" aria-current="false"><span class="circ">3</span>Начално повдигане</button><button class="stage" data-step="3" aria-label="Етап 4: Повдигане към вертикала" aria-current="false"><span class="circ">4</span>Повдигане към вертикала</button><button class="stage" data-step="4" aria-label="Етап 5: Подход към фундамента" aria-current="false"><span class="circ">5</span>Подход към фундамента</button><button class="stage" data-step="5" aria-label="Етап 6: Спускане и центроване" aria-current="false"><span class="circ">6</span>Спускане и центроване</button><button class="stage" data-step="6" aria-label="Етап 7: Отвесиране и укрепване" aria-current="false"><span class="circ">7</span>Отвесиране и укрепване</button><button class="stage" data-step="7" aria-label="Етап 8: Закрепване и контрол" aria-current="false"><span class="circ">8</span>Закрепване и контрол</button></div>
+<div class="under"><p><b>Учебно приложение за раздел IV.3 „Изправяне на стълб“.</b> Двата варианта имат различен начин на закрепване: стоманобетонният стълб се установява в проектирана основа, а ЖР конструкцията се закрепва към фундаментната система. Анимацията е принципна и не представлява работна инструкция за повдигане.</p><button class="btn download" id="download">Запази HTML</button></div><p class="footer">Учебник „Експлоатация на разпределителните мрежи“ · доцент д-р инж. Величко Атанасов · Демонстрационните позиции на автокрана и строповете са условни.</p></div>
+<script>
+'use strict';
+const STAGES=["Подготовка на площадката", "Сглобяване и строповане", "Начално повдигане", "Повдигане към вертикала", "Подход към фундамента", "Спускане и центроване", "Отвесиране и укрепване", "Закрепване и контрол"];
+const TEXTS=[
+ 'Огражда се работната площадка. Проверяват се състоянието на стълба, фундаментът, мястото за автокрана и възможностите за безопасно повдигане.',
+ 'Конструкцията се подготвя на подложки. Поставят се избраните от проекта подемни приспособления и се контролира правилното им закрепване.',
+ 'Кранът поема товара и започва контролирано повдигане. Опасната зона под и около повдигания стълб остава свободна от хора.',
+ 'Стълбът се завърта постепенно до почти вертикално положение. Поддържат се управляващи и стабилизиращи линии според монтажния план.',
+ 'Кранът позиционира конструкцията над предвиденото място. Контролира се съвпадането на оста и положението на основата.',
+ 'Стълбът се спуска контролирано и се центрова във фундамента или върху фундаментното закрепване според вида му.',
+ 'Проверяват се вертикалността и временното укрепване. Кранът остава ангажиран, докато закрепването позволява безопасно освобождаване.',
+ 'Завършват се предвидените фундаментни операции и контролните проверки. Временните средства се отстраняват само при осигурена окончателна устойчивост.'
+];
+const A=[
+ 'Стълбът е положен върху подложки близо до монтажната зона. Фундаментът се подготвя според проекта.',
+ 'Определя се проектираната точка на повдигане. Не се приема универсално местоположение на стропа.',
+ 'Стоманобетонното тяло се повдига от подложките, без да се допуска контакт с ръба на изкопа.',
+ 'Стълбът се ориентира към вертикала, като се следи за контролирано движение и странични усилия.',
+ 'Долният край се води към подготвената фундаментна система без работещи под товара.',
+ 'Долният край се установява на проектната кота и се центрoва.',
+ 'Проверява се отвесирането. Предвидените временни обтяжки поддържат стълба до достигане на необходимата устойчивост.',
+ 'Завършва се бетонирането/фундаментното запълване съобразно проекта и изискванията за набиране на якост.'
+];
+const B=[
+ 'Секциите се подреждат и сглобяват върху подложки, а фундаментът с анкерните елементи се проверява.',
+ 'Болтовите връзки и монтажната геометрия се проверяват преди строповането.',
+ 'Сглобената конструкция се отделя от подложките и поема товара си чрез подемната система.',
+ 'ЖР конструкцията преминава към вертикално положение без недопустима деформация на диагоналите.',
+ 'Основната плоча/опорните възли се насочват към фундаментните анкери.',
+ 'Конструкцията се установява и центрoва върху опорите по проект.',
+ 'Измерват се отвесът и геометрията; възлите се укрепват и закрепват съгласно монтажните документи.',
+ 'Проверяват се анкерите, гайките, болтовите възли и окончателното закрепване към фундамента.'
+];
+let step=0,mode='both',timer=null,animToken=0;
+const $=id=>document.getElementById(id);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function pose(s,k){
+ const angles=[-90,-90,-62,-29,-7,0,0,0], offsetsA=[-110,-106,-94,-70,-42,-23,0,0], offsetsB=[-71,-68,-59,-39,-18,-7,0,0];
+ const a=angles[s],off=(k==='a'?offsetsA:offsetsB)[s];
+ const cx=335,cy=k==='a'?470:439,attachY=k==='a'?280:279;
+ const theta=a*Math.PI/180;
+ const sx=cx-(attachY-cy)*Math.sin(theta),sy=cy+(attachY-cy)*Math.cos(theta)+off;
+ return {angle:a,off,cx,cy,sx,sy};
+}
+function setAttr(id,name,value){const e=$(id);if(e)e.setAttribute(name,value);}
+function setOpacity(id,opacity){let el=$(id);if(el)el.style.opacity=String(opacity);}
+function renderScene(s,k,pOverride){
+ const p=pOverride||pose(s,k),sfx=k==='a'?'a':'b';
+ setAttr('poleMover-'+sfx,'transform',`translate(0 ${p.off}) rotate(${p.angle} ${p.cx} ${p.cy})`);
+ const load=s>=1 && s<=6;
+ setOpacity('crane-'+sfx,s===7?0.04:1);
+ setOpacity('sling-'+sfx,load?1:0);
+ const tx=p.sx,ty=Math.max(68,p.sy-85);
+ setAttr('boom-'+sfx,'transform','');
+ const boom=$('boom-'+sfx);
+ if(boom){
+  const lines=boom.querySelectorAll('line');lines.forEach((l)=>{l.setAttribute('x1',553);l.setAttribute('y1',366);l.setAttribute('x2',tx);l.setAttribute('y2',ty);});
+  const hinge=boom.querySelector('path');if(hinge)hinge.setAttribute('d',`M${537+(tx-553)*.14} ${350+(ty-366)*.14} L${537+(tx-553)*.24} ${350+(ty-366)*.24}`);
+ }
+ setAttr('rope-'+sfx,'x1',tx);setAttr('rope-'+sfx,'x2',tx);setAttr('rope-'+sfx,'y1',ty);setAttr('rope-'+sfx,'y2',p.sy-9);
+ setAttr('hook-'+sfx,'transform',`translate(${tx-400} ${p.sy-238-9})`);
+ setAttr('slingpoint-'+sfx,'cx',p.sx);setAttr('slingpoint-'+sfx,'cy',p.sy);
+ setAttr('slingline-'+sfx,'d',`M${tx} ${p.sy-9} L${p.sx} ${p.sy}`);
+ const showTag=(s>=3&&s<=6);setOpacity('taglines-'+sfx,showTag?1:0);
+ setAttr('tagline1-'+sfx,'d',`M${p.sx-13} ${p.sy+9} Q170 300 68 432`);
+ setAttr('tagline2-'+sfx,'d',`M${p.sx+13} ${p.sy+11} Q410 310 434 432`);
+ setOpacity('plumb-'+sfx,s>=5?1:0);
+ setOpacity('props-'+sfx,s<=1?1:0);
+ if(k==='a')setOpacity('fill-a',s===7?0.95:(s===6?0.4:0));
+ setOpacity('barrier-'+sfx,s===7?0.15:1);
+ $('stateLabel-'+sfx).textContent=STAGES[s];
+ $('stateSub-'+sfx).textContent=s===7?'Завършена конструкция':(s<2?'Подготвителни работи':'Кранов монтаж');
+}
+function render(animate=false,oldStep=step){
+ $('stepTitle').textContent=STAGES[step];$('stepText').textContent=TEXTS[step];$('descA').textContent=A[step];$('descB').textContent=B[step];$('stepNum').textContent=step+1;$('progress').style.width=((step+1)/8*100)+'%';
+ document.querySelectorAll('.stage').forEach((el,i)=>{el.classList.toggle('active',i===step);el.setAttribute('aria-current',i===step?'step':'false');});
+ $('prev').disabled=step===0;$('next').disabled=step===7;
+ for(const k of ['a','b'])renderScene(step,k);
+}
+let transitionToken=0;
+function animateBetween(fromStage,toStage){
+ const token=++transitionToken,begin=performance.now(),duration=1150;
+ const start={a:pose(fromStage,'a'),b:pose(fromStage,'b')},end={a:pose(toStage,'a'),b:pose(toStage,'b')};
+ function tick(now){
+  if(token!==transitionToken)return;
+  const t=clamp((now-begin)/duration,0,1),e=t*t*(3-2*t);
+  for(const k of ['a','b']){
+   const x=start[k],y=end[k],p={};
+   for(const field of ['angle','off','cx','cy','sx','sy'])p[field]=x[field]+(y[field]-x[field])*e;
+   renderScene(toStage,k,p);
+  }
+  if(t<1)requestAnimationFrame(tick);
+ }requestAnimationFrame(tick);
+}
+function go(n){const old=step;step=(n+8)%8;render();if(old!==step)animateBetween(old,step);}
+function stop(){if(timer!==null){clearInterval(timer);timer=null;}$('play').textContent='▶ Пусни';}
+function play(){if(timer!==null){stop();return;}if(step===7)step=0;render();$('play').textContent='Ⅱ Пауза';timer=setInterval(()=>{if(step===7){stop();return;}go(step+1);},Number($('speed').value));}
+$('play').addEventListener('click',play);$('prev').addEventListener('click',()=>{stop();go(clamp(step-1,0,7));});$('next').addEventListener('click',()=>{stop();go(clamp(step+1,0,7));});$('reset').addEventListener('click',()=>{stop();go(0);});
+$('speed').addEventListener('change',()=>{if(timer!==null){stop();play();}});
+document.querySelectorAll('.stage').forEach(e=>e.addEventListener('click',()=>{stop();go(Number(e.dataset.step));}));
+document.querySelectorAll('.mode').forEach(e=>e.addEventListener('click',()=>{mode=e.dataset.mode;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===e));$('scene-card-a').hidden=mode==='b';$('scene-card-b').hidden=mode==='a';$('scenes').classList.toggle('single',mode!=='both');}));
+$('full').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen();else $('scenes').requestFullscreen?.();});
+$('download').addEventListener('click',()=>{const blob=new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Izpravyane_stalbove_VL.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
+document.addEventListener('keydown',e=>{if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)return;if(e.key==='ArrowRight'){stop();go(clamp(step+1,0,7));}if(e.key==='ArrowLeft'){stop();go(clamp(step-1,0,7));}if(e.key===' '){e.preventDefault();play();}});
+window.setStage=n=>{stop();go(clamp(Number(n)||0,0,7));}; render();
+</script></body></html>

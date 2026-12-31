@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!-- saved from url=(0051)file:///C:/Users/velic/Downloads/VL_20kV_3F_v5.html -->
+<html lang="bg"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="author" content="доцент д-р инж. Величко Атанасов"><title>Активна и капацитивна проводимост · ВЛ 20 kV</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:#122f43;font:15px/1.48 system-ui,Arial,sans-serif}main{max-width:1460px;margin:auto;padding:20px}header,.row,.toolbar,.top,nav,.kv{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+small,.small{font-size:13px;color:#516b7c}header b,.cap{font-size:12px;letter-spacing:1.55px;color:#006e63;font-weight:750}
+h1{font-size:clamp(23px,2.4vw,36px);line-height:1.16;letter-spacing:-.7px;margin:6px 0 17px}
+button,input,select{font:inherit;cursor:pointer;accent-color:#007d78}button,select{background:white;border:1px solid #c5d5df;color:#20435b;border-radius:9px;padding:8px 11px;font-size:14px;font-weight:650}button:hover{border-color:#00897e}button[aria-pressed=true],#demo{background:#123a50;color:white;border-color:#123a50}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:13px}nav button{padding:12px 9px}nav b{margin-right:8px;color:#008072}nav button[aria-pressed=true] b{color:#71e2c2}
+.grid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(350px,1fr);gap:14px}
+article,aside,details{background:#fff;border:1px solid #d5e0e7;border-radius:15px;overflow:hidden;min-width:0}
+.toolbar,.top{padding:10px 13px}.row{justify-content:flex-start}.row button{padding:6px 10px}
+#scene{position:relative;background:#d3e6ee;aspect-ratio:1.7;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}
+canvas,#flow{width:100%;height:100%;position:absolute;inset:0;display:block}
+#flow{pointer-events:none}.toolbar{background:#f8fbfc;font-size:13px}.toolbar button{font-size:13px}
+aside,.pad{padding:15px 18px}h2{font-size:19px;margin:0 0 7px;line-height:1.3}p{margin:6px 0 10px}#descr{margin:0;padding:10px 12px;border-left:4px solid #d45a0c;background:#fff7eb;border-radius:0 7px 7px 0}
+#phasor,#wave{display:block;width:100%;max-height:250px}#wave{max-height:140px}
+#amps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+#amps div{padding:7px 3px;text-align:center;background:#f0f5f8;border-radius:8px;font-size:13px}#amps b{display:block;font-size:clamp(14px,1.2vw,18px)}
+.bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:14px 0}.bottom article{padding:16px}
+input[type=range]{width:100%;margin:7px 0 10px}output{color:#006e65;font-weight:700}
+.kv{padding:6px 0;border-bottom:1px solid #e3eaee;font-size:14px}.kv strong{font-variant-numeric:tabular-nums}.total{padding:10px;background:#133c54;color:white;border-radius:8px;margin:7px 0}
+details{padding:14px 18px;font-size:15px}summary{cursor:pointer;font-weight:bold}footer{margin:14px 0;font-size:13px;color:#476374}a{color:#116686}label{cursor:pointer}
+[hidden]{display:none!important}.orange{color:#ad460c}.blue{color:#125ea6}.green{color:#006d5c}
+@media(max-width:980px){.grid,.bottom{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr}main{padding:10px}#scene{aspect-ratio:1.52}nav button{font-size:13px;padding:8px 4px}header small{font-size:11px}.row button{font-size:12px;padding:6px}.top,.toolbar{padding:8px}.bottom article,aside,.pad{padding:12px}#phasor{max-height:265px}nav b{margin-right:3px}}
+#triad{display:block;width:100%;max-height:236px}
+#param{width:100%;border-collapse:collapse;font-size:clamp(12px,1.3vw,15px);font-variant-numeric:tabular-nums}
+#param th,#param td{text-align:right;border-bottom:1px solid #dfe9ef;padding:5px 3px}
+#param th:first-child{text-align:left}
+#param thead{background:#edf5f9}
+#resid{margin:0 0 12px;padding:8px 10px;background:#edf5f9;border-radius:8px;font-size:14px}
+</style>
+</head><body><main><header><b>ВЪЗДУШЕН ЕЛЕКТРОПРОВОД · 20 kV</b><small>Трифазна мрежа · 50 Hz</small></header>
+<h1>Активна и капацитивна проводимост към земя</h1>
+<nav id="modes"><button aria-pressed="false"><b>01</b>Сухо време</button><button aria-pressed="false"><b>02</b>Дъжд и замърсяване</button><button aria-pressed="false"><b>03</b>Дърво без допир</button><button aria-pressed="true"><b>04</b>Допир до L3</button></nav>
+<div class="grid"><article>
+<div class="top"><div class="row"><button id="demo">▶ Демонстрация</button><button id="pause">Пауза</button></div><div class="row"><button id="home">Начален изглед</button><button id="minus" aria-label="Намали">−</button><button id="plus" aria-label="Увеличи">+</button></div></div>
+<div id="scene"><canvas id="land" aria-label="Два стълба с три фазови проводника и дърво до фаза L3" width="1440" height="847"></canvas><canvas id="flow" width="1440" height="847"></canvas></div>
+<div class="toolbar"><label class="orange"><input type="checkbox" id="showG" checked=""> Активни утечки</label><label class="blue"><input type="checkbox" id="showC" checked=""> Поле и заряден ток</label><label style="color:#823389"><input id="showM" type="checkbox" checked=""> Взаимна индуктивност</label><span>Завърти с мишка или пръст</span></div>
+<div class="pad"><h2 id="title">Дървото създава проводим път към земята</h2><p id="descr">През дървото протича ток при контакт с L3. Напрежението на тази фаза към земя намалява. Сравнете тока през дървото и тока през Rₙ. Те зависят и от останалите клонове на мрежата.</p><div style="font-size:14px;margin:12px 0"><div id="eqG"><b class="orange">Оранжеви стрелки.</b> От изолаторите към земята са показани условно един до друг приносите на L1, L2 и L3 към тока на утечка. Стълбът има обща заземителна връзка. При симетрия сумарният ток в нея е нула, въпреки че има утечки по изолаторите.</div>
+<div id="eqC" style="margin-top:7px"><b class="blue">Цветни стрелки.</b> По пунктирите се вижда капацитивната съставка. Тя изпреварва активната с 90° и е свързана с променящото се електрично поле. През въздушната междина няма проводим път.</div>
+<p>Стрелките показват посоката на тока и се обръщат през всеки полупериод. Движението е забавено. Размерите на стрелките са условни.</p></div>
+<div id="eqM" style="border-top:1px solid #d5e0e7;padding:12px 0">
+<h2 style="color:#762878">Взаимна индуктивност между фазите</h2>
+<svg viewBox="0 0 420 146" style="display:block;width:100%;max-height:184px;background:#f7f5fb;border-radius:10px" role="img" aria-label="Магнитна връзка между всяка двойка фази">
+<g stroke="#90238c" fill="none" stroke-width="2.5" stroke-dasharray="6 4"><path d="M66 103L210 29L354 103Z"></path></g>
+<g text-anchor="middle" fill="#762878" font-weight="bold" font-size="17" stroke="#f7f5fb" stroke-width="7" paint-order="stroke"><text x="138" y="71">M₁₂</text><text x="282" y="71">M₂₃</text><text x="210" y="109">M₁₃</text></g>
+<circle cx="66" cy="103" r="20" fill="#1457a6"></circle><circle cx="210" cy="29" r="20" fill="#7441a0"></circle><circle cx="354" cy="103" r="20" fill="#007361"></circle>
+<g fill="white" text-anchor="middle" font-weight="bold" font-size="16"><text x="66" y="109">L1</text><text x="210" y="35">L2</text><text x="354" y="109">L3</text></g></svg>
+<p>Променливият ток във всеки проводник създава променливо магнитно поле, показано с виолетови контури. Част от магнитния поток се свързва с контурите на другите фази и индуцира в тях електродвижещо напрежение.</p>
+<p class="small">M₁₂, M₂₃ и M₁₃ означават взаимните индуктивности на трите двойки фазови контури. Пунктирът показва магнитна връзка без електрически контакт. Полето е илюстрирано при условни симетрични фазови токове. Влиянието на M върху надлъжния пад на напрежение е извън изчисленията на този модел.</p></div>
+<table id="param"><thead><tr><th>Фаза</th><th style="color:#1457a6">L1</th><th style="color:#7441a0">L2</th><th style="color:#007361">L3</th></tr></thead><tbody><tr><th>C, nF</th><td>475,00</td><td>500,00</td><td>525,00</td></tr><tr><th>B, µS</th><td>149,23</td><td>157,08</td><td>164,93</td></tr><tr><th>G, µS</th><td>26,00</td><td>26,00</td><td>6692,67</td></tr><tr><th>Iᴄ, A</th><td>1,926</td><td>2,035</td><td>1,505</td></tr><tr><th>Iɢ, A</th><td>0,336</td><td>0,337</td><td>61,071</td></tr></tbody></table><p class="small">C е капацитетът към земя, а B = ωC е капацитивната проводимост. G е активната проводимост. При допир G₃ включва и проводимостта на дървото.</p></div>
+</article>
+<aside><div class="kv"><b>Зарядни токове · L1, L2, L3</b><label><input id="turn" type="checkbox"> Въртене</label></div>
+<svg id="triad" viewBox="0 0 420 258" role="img" aria-label="Зарядни токове и векторна сума"><circle cx="210" cy="129" r="94" fill="#f3f8fa" stroke="#bfd3df" stroke-dasharray="4 4"></circle><path d="M66 129H354M210 27V231" stroke="#b3c9d6" stroke-dasharray="4 4"></path><g id="rot" transform="rotate(0 210 129)"><g transform="translate(210 129) rotate(-80.57442502155602)"><path d="M0 0H88.96229135697624" stroke="#1457a6" stroke-width="4"></path><path d="M88.96229135697624 0l-10 -5v10z" fill="#1457a6"></path></g><g transform="translate(228.83312677520425 15.552596610283388)"><text id="cap0" text-anchor="middle" y="6" fill="#1457a6" font-size="18" font-weight="bold" transform="rotate(0)">Iᴄ₁</text></g><g transform="translate(210 129) rotate(20.752340947549715)"><path d="M0 0H94" stroke="#7441a0" stroke-width="4"></path><path d="M94 0l-10 -5v10z" fill="#7441a0"></path></g><g transform="translate(317.5388843583297 169.74786314600783)"><text id="cap1" text-anchor="middle" y="6" fill="#7441a0" font-size="18" font-weight="bold" transform="rotate(0)">Iᴄ₂</text></g><g transform="translate(210 129) rotate(149.80115121278092)"><path d="M0 0H69.5270715673573" stroke="#007361" stroke-width="4"></path><path d="M69.5270715673573 0l-10 -5v10z" fill="#007361"></path></g><g transform="translate(110.60723550132927 186.84529682966263)"><text id="cap2" text-anchor="middle" y="6" fill="#007361" font-size="18" font-weight="bold" transform="rotate(0)">Iᴄ₃</text></g><g transform="translate(210 129) rotate(-24.688545853524296)"><path d="M0 0H46.642708141653955" stroke="#bc3425" stroke-width="4"></path><path d="M46.642708141653955 0l-10 -5v10z" fill="#bc3425"></path></g></g><circle cx="210" cy="129" r="2" fill="#163650"></circle></svg>
+<div id="resid"><b style="color:#ac3220">|Σ I⃗<sub>C</sub>| = 1,010 A</b> · Червеният фазор показва векторната сума в същия мащаб.</div><div class="kv"><b>Съставки на напречния ток · L3</b></div>
+<svg id="phasor" viewBox="0 0 420 258" role="img" aria-label="Фазори на активния, капацитивния и сумарния напречен ток на L3"><circle cx="210" cy="128" r="91" fill="#f3f8fa" stroke="#c7dae3" stroke-dasharray="3 4"></circle><g id="vector" transform="translate(210 128) rotate(0) scale(1 ) translate(-210 -128)"><path d="M84 128 L358 128" stroke="#607e90" stroke-width="1.6" stroke-dasharray="5 4"></path><path d="M210 14 L210 226" stroke="#bbcad5" stroke-width="1.6" stroke-dasharray="5 4"></path><path d="M300.9723793690158 128 L300.9723793690158 125.7580829765872" stroke="#bc500e" stroke-width="1.6" stroke-dasharray="3 4"></path><path d="M210 125.7580829765872 L300.9723793690158 125.7580829765872" stroke="#105fa8" stroke-width="1.6" stroke-dasharray="3 4"></path><g transform="translate(210 128) rotate(-1.4117074850579496)"><path d="M0 0H91" stroke="#007960" stroke-width="3.5"></path><path d="M91 0l-10 -4v8z" fill="#007960"></path></g><g transform="translate(210 128) rotate(0)"><path d="M0 0H90.9723793690158" stroke="#bc500e" stroke-width="3.5"></path><path d="M90.9723793690158 0l-10 -4v8z" fill="#bc500e"></path></g><g transform="translate(210 128) rotate(-90)"><path d="M0 0H2.241917023412799" stroke="#105fa8" stroke-width="3.5"></path><path d="M2.241917023412799 0l-1.1209585117063996 -4v8z" fill="#105fa8"></path></g><text x="185" y="122.7580829765872" font-size="15" font-weight="650" fill="#105fa8" text-anchor="middle">Iᴄ</text><text x="300.9723793690158" y="150" font-size="15" font-weight="650" fill="#bc500e" text-anchor="middle">Iɢ</text><text x="316.9723793690158" y="113.7580829765872" font-size="15" font-weight="650" fill="#007960" text-anchor="middle">I₃</text><text x="342" y="118" font-size="15" font-weight="650" fill="#25455a" text-anchor="middle">U₃</text><circle cx="210" cy="128" r="4" fill="#163650"></circle></g></svg>
+<div id="amps"><div class="orange">I<sub>G</sub><b>61,071 A</b></div><div class="blue">I<sub>C</sub><b>1,505 A</b></div><div class="green">I₃<b>61,089 A</b></div></div><div id="phase" class="small">I₃ изпреварва U₃ с 1,41°. Общ мащаб за токовете. U₃ задава посоката на отсчет.</div>
+<div class="kv"><b>Моментни стойности</b><small>Един период · 20 ms</small></div>
+<svg id="wave" viewBox="0 0 420 132" role="img" aria-label="Нормирани синусоиди на двете съставки"><path d="M16 61 L404 61" stroke="#94abba" stroke-width="1.6" stroke-dasharray=""></path><path d="M16 9 L16 111" stroke="#dbe6ed" stroke-width="1.6" stroke-dasharray="3 3"></path><text x="16" y="128" font-size="15" font-weight="650" fill="#25455a" text-anchor="middle">0</text><path d="M113 9 L113 111" stroke="#dbe6ed" stroke-width="1.6" stroke-dasharray="3 3"></path><text x="113" y="128" font-size="15" font-weight="650" fill="#25455a" text-anchor="middle">5</text><path d="M210 9 L210 111" stroke="#dbe6ed" stroke-width="1.6" stroke-dasharray="3 3"></path><text x="210" y="128" font-size="15" font-weight="650" fill="#25455a" text-anchor="middle">10</text><path d="M307 9 L307 111" stroke="#dbe6ed" stroke-width="1.6" stroke-dasharray="3 3"></path><text x="307" y="128" font-size="15" font-weight="650" fill="#25455a" text-anchor="middle">15</text><path d="M404 9 L404 111" stroke="#dbe6ed" stroke-width="1.6" stroke-dasharray="3 3"></path><text x="404" y="128" font-size="15" font-weight="650" fill="#25455a" text-anchor="middle">20</text><polyline stroke="#bc500e" stroke-width="3" points="16,16 18.155555555555555,16.027412784140694 20.31111111111111,16.10961773830791 22.46666666666667,16.246514708427704 24.62222222222222,16.437936906629332 26.77777777777778,16.68365111445064 28.933333333333334,16.983357966978744 31.08888888888889,17.33669231758016 33.24444444444444,17.74322368277565 35.4,18.202456766718093 37.55555555555556,18.71383206463412 39.71111111111111,19.276726544494565 41.86666666666667,19.89045440608296 44.022222222222226,20.554267916537484 46.17777777777778,21.267358321348283 48.333333333333336,22.02885682970026 50.48888888888889,22.83783567296083 52.644444444444446,23.69330923502313 54.8,24.594235253127366 56.955555555555556,25.539516087697507 59.111111111111114,26.52800005964599 61.266666666666666,27.558482853517262 63.422222222222224,28.629708984760697 65.57777777777778,29.74037332934512 67.73333333333333,30.88912271385138 69.88888888888889,32.07455756410573 72.04444444444445,33.29523361034538 74.2,34.54966364683871 76.35555555555555,35.8363193438164 78.51111111111112,37.153633109505776 80.66666666666667,38.5 82.82222222222222,39.87377967463491 84.97777777777777,41.27329839449152 87.13333333333334,42.69685106158899 89.28888888888889,44.14270329628396 91.44444444444444,45.6090935503449 93.6,47.094235253127366 95.75555555555556,48.59631898823504 97.91111111111111,50.113514698014946 100.06666666666666,51.643973913200824 102.22222222222223,53.18583200498813 104.37777777777778,54.737210456797044 106.53333333333333,56.296219152955594 108.68888888888888,57.860958681514354 110.84444444444445,59.429522648387454 113,61 115.15555555555555,62.57047735161253 117.31111111111112,64.13904131848564 119.46666666666667,65.7037808470444 121.62222222222222,67.26278954320294 123.77777777777777,68.81416799501186 125.93333333333334,70.35602608679916 128.0888888888889,71.88648530198505 130.24444444444444,73.40368101176496 132.4,74.90576474687263 134.55555555555554,76.39090644965509 136.7111111111111,77.85729670371605 138.86666666666667,79.303148938411 141.02222222222224,80.72670160550848 143.17777777777778,82.12622032536507 145.33333333333334,83.49999999999999 147.48888888888888,84.84636689049421 149.64444444444445,86.1636806561836 151.8,87.45033635316129 153.95555555555555,88.70476638965462 156.11111111111111,89.92544243589427 158.26666666666668,91.11087728614862 160.42222222222222,92.25962667065487 162.57777777777778,93.3702910152393 164.73333333333332,94.44151714648274 166.88888888888889,95.47199994035401 169.04444444444445,96.4604839123025 171.2,97.40576474687262 173.35555555555555,98.30669076497688 175.51111111111112,99.16216432703916 177.66666666666666,99.97114317029974 179.82222222222222,100.7326416786517 181.9777777777778,101.44573208346252 184.13333333333333,102.10954559391703 186.2888888888889,102.72327345550542 188.44444444444446,103.28616793536588 190.6,103.79754323328191 192.75555555555556,104.25677631722434 194.9111111111111,104.66330768241984 197.06666666666666,105.01664203302126 199.22222222222223,105.31634888554936 201.37777777777777,105.56206309337065 203.53333333333333,105.7534852915723 205.6888888888889,105.89038226169208 207.84444444444443,105.9725872158593 210,106 212.15555555555557,105.9725872158593 214.3111111111111,105.8903822616921 216.46666666666667,105.7534852915723 218.62222222222223,105.56206309337065 220.77777777777777,105.31634888554936 222.93333333333334,105.01664203302126 225.0888888888889,104.66330768241984 227.24444444444444,104.25677631722435 229.4,103.79754323328191 231.55555555555554,103.28616793536588 233.7111111111111,102.72327345550543 235.86666666666667,102.10954559391705 238.0222222222222,101.44573208346253 240.17777777777778,100.7326416786517 242.33333333333334,99.97114317029974 244.48888888888888,99.16216432703916 246.64444444444445,98.30669076497688 248.8,97.40576474687265 250.95555555555555,96.4604839123025 253.11111111111111,95.47199994035401 255.26666666666668,94.44151714648274 257.4222222222222,93.3702910152393 259.5777777777778,92.2596266706549 261.73333333333335,91.11087728614864 263.8888888888889,89.92544243589427 266.0444444444445,88.70476638965461 268.2,87.4503363531613 270.35555555555555,86.16368065618363 272.5111111111111,84.84636689049422 274.6666666666667,83.50000000000003 276.8222222222222,82.12622032536508 278.97777777777776,80.7267016055085 281.1333333333333,79.303148938411 283.2888888888889,77.85729670371606 285.44444444444446,76.39090644965512 287.6,74.90576474687263 289.75555555555553,73.40368101176495 291.9111111111111,71.88648530198505 294.06666666666666,70.35602608679919 296.22222222222223,68.81416799501187 298.3777777777778,67.26278954320293 300.53333333333336,65.7037808470444 302.68888888888887,64.13904131848565 304.84444444444443,62.570477351612574 307,61.00000000000001 309.15555555555557,59.42952264838744 311.31111111111113,57.86095868151436 313.46666666666664,56.296219152955615 315.6222222222222,54.73721045679705 317.77777777777777,53.18583200498815 319.93333333333334,51.64397391320087 322.0888888888889,50.11351469801497 324.24444444444447,48.596318988235026 326.4,47.09423525312737 328.55555555555554,45.60909355034494 330.7111111111111,44.14270329628396 332.8666666666667,42.69685106158897 335.02222222222224,41.27329839449152 337.1777777777778,39.87377967463493 339.3333333333333,38.5 341.4888888888889,37.15363310950579 343.64444444444445,35.83631934381642 345.8,34.549663646838724 347.9555555555556,33.29523361034536 350.1111111111111,32.07455756410573 352.26666666666665,30.8891227138514 354.4222222222222,29.740373329345154 356.5777777777778,28.62970898476071 358.73333333333335,27.558482853517262 360.8888888888889,26.528000059645997 363.0444444444444,25.53951608769753 365.2,24.594235253127373 367.35555555555555,23.693309235023136 369.5111111111111,22.837835672960857 371.6666666666667,22.028856829700274 373.8222222222222,21.26735832134829 375.97777777777776,20.554267916537476 378.1333333333333,19.89045440608296 380.2888888888889,19.276726544494572 382.44444444444446,18.71383206463412 384.6,18.202456766718093 386.75555555555553,17.743223682775657 388.9111111111111,17.33669231758016 391.06666666666666,16.98335796697875 393.22222222222223,16.683651114450647 395.3777777777778,16.43793690662934 397.53333333333336,16.246514708427704 399.68888888888887,16.109617738307904 401.84444444444443,16.027412784140694 404,16" fill="none"></polyline><polyline stroke="#105fa8" stroke-width="3" points="16,61 18.155555555555555,62.570477351612546 20.31111111111111,64.13904131848564 22.46666666666667,65.7037808470444 24.62222222222222,67.26278954320294 26.77777777777778,68.81416799501186 28.933333333333334,70.35602608679918 31.08888888888889,71.88648530198503 33.24444444444444,73.40368101176496 35.4,74.90576474687263 37.55555555555556,76.39090644965509 39.71111111111111,77.85729670371605 41.86666666666667,79.303148938411 44.022222222222226,80.72670160550848 46.17777777777778,82.12622032536507 48.333333333333336,83.49999999999999 50.48888888888889,84.84636689049421 52.644444444444446,86.1636806561836 54.8,87.45033635316129 56.955555555555556,88.70476638965462 59.111111111111114,89.92544243589427 61.266666666666666,91.11087728614862 63.422222222222224,92.25962667065488 65.57777777777778,93.3702910152393 67.73333333333333,94.44151714648274 69.88888888888889,95.47199994035401 72.04444444444445,96.4604839123025 74.2,97.40576474687262 76.35555555555555,98.30669076497688 78.51111111111112,99.16216432703916 80.66666666666667,99.97114317029974 82.82222222222222,100.73264167865172 84.97777777777777,101.4457320834625 87.13333333333334,102.10954559391703 89.28888888888889,102.72327345550542 91.44444444444444,103.28616793536588 93.6,103.79754323328191 95.75555555555556,104.25677631722435 97.91111111111111,104.66330768241984 100.06666666666666,105.01664203302124 102.22222222222223,105.31634888554936 104.37777777777778,105.56206309337065 106.53333333333333,105.7534852915723 108.68888888888888,105.89038226169208 110.84444444444445,105.9725872158593 113,106 115.15555555555555,105.9725872158593 117.31111111111112,105.89038226169208 119.46666666666667,105.7534852915723 121.62222222222222,105.56206309337065 123.77777777777777,105.31634888554936 125.93333333333334,105.01664203302126 128.0888888888889,104.66330768241984 130.24444444444444,104.25677631722435 132.4,103.79754323328191 134.55555555555554,103.28616793536588 136.7111111111111,102.72327345550543 138.86666666666667,102.10954559391705 141.02222222222224,101.4457320834625 143.17777777777778,100.73264167865172 145.33333333333334,99.97114317029974 147.48888888888888,99.16216432703916 149.64444444444445,98.30669076497688 151.8,97.40576474687265 153.95555555555555,96.4604839123025 156.11111111111111,95.47199994035401 158.26666666666668,94.44151714648274 160.42222222222222,93.3702910152393 162.57777777777778,92.25962667065488 164.73333333333332,91.11087728614864 166.88888888888889,89.92544243589427 169.04444444444445,88.70476638965461 171.2,87.4503363531613 173.35555555555555,86.16368065618363 175.51111111111112,84.84636689049422 177.66666666666666,83.49999999999999 179.82222222222222,82.12622032536508 181.9777777777778,80.7267016055085 184.13333333333333,79.30314893841104 186.2888888888889,77.85729670371606 188.44444444444446,76.39090644965509 190.6,74.90576474687263 192.75555555555556,73.40368101176499 194.9111111111111,71.88648530198505 197.06666666666666,70.35602608679915 199.22222222222223,68.81416799501187 201.37777777777777,67.26278954320296 203.53333333333333,65.70378084704444 205.6888888888889,64.13904131848565 207.84444444444443,62.57047735161253 210,61.00000000000001 212.15555555555557,59.42952264838748 214.3111111111111,57.860958681514404 216.46666666666667,56.296219152955615 218.62222222222223,54.73721045679705 220.77777777777777,53.18583200498815 222.93333333333334,51.64397391320087 225.0888888888889,50.11351469801497 227.24444444444444,48.596318988235026 229.4,47.09423525312737 231.55555555555554,45.60909355034494 233.7111111111111,44.14270329628396 235.86666666666667,42.696851061589015 238.0222222222222,41.27329839449152 240.17777777777778,39.87377967463493 242.33333333333334,38.5 244.48888888888888,37.15363310950579 246.64444444444445,35.836319343816385 248.8,34.549663646838724 250.95555555555555,33.29523361034539 253.11111111111111,32.07455756410573 255.26666666666668,30.889122713851368 257.4222222222222,29.740373329345125 259.5777777777778,28.62970898476071 261.73333333333335,27.558482853517283 263.8888888888889,26.528000059645997 266.0444444444445,25.539516087697507 268.2,24.594235253127373 270.35555555555555,23.693309235023136 272.5111111111111,22.83783567296083 274.6666666666667,22.028856829700274 276.8222222222222,21.26735832134829 278.97777777777776,20.55426791653749 281.1333333333333,19.89045440608296 283.2888888888889,19.276726544494572 285.44444444444446,18.713832064634133 287.6,18.202456766718093 289.75555555555553,17.74322368277565 291.9111111111111,17.33669231758016 294.06666666666666,16.98335796697875 296.22222222222223,16.68365111445064 298.3777777777778,16.437936906629332 300.53333333333336,16.246514708427704 302.68888888888887,16.10961773830791 304.84444444444443,16.027412784140694 307,16 309.15555555555557,16.027412784140694 311.31111111111113,16.109617738307904 313.46666666666664,16.246514708427696 315.6222222222222,16.437936906629332 317.77777777777777,16.683651114450633 319.93333333333334,16.983357966978737 322.0888888888889,17.33669231758015 324.24444444444447,17.743223682775657 326.4,18.202456766718086 328.55555555555554,18.71383206463411 330.7111111111111,19.276726544494565 332.8666666666667,19.890454406082966 335.02222222222224,20.554267916537484 337.1777777777778,21.267358321348276 339.3333333333333,22.02885682970026 341.4888888888889,22.83783567296082 343.64444444444445,23.693309235023108 345.8,24.59423525312736 347.9555555555556,25.53951608769752 350.1111111111111,26.528000059645983 352.26666666666665,27.55848285351724 354.4222222222222,28.62970898476067 356.5777777777778,29.740373329345108 358.73333333333335,30.88912271385138 360.8888888888889,32.07455756410572 363.0444444444444,33.29523361034535 365.2,34.549663646838695 367.35555555555555,35.83631934381637 369.5111111111111,37.15363310950573 371.6666666666667,38.49999999999997 373.8222222222222,39.87377967463491 375.97777777777776,41.27329839449153 378.1333333333333,42.69685106158899 380.2888888888889,44.14270329628394 382.44444444444446,45.60909355034491 384.6,47.09423525312735 386.75555555555553,48.596318988235005 388.9111111111111,50.113514698014946 391.06666666666666,51.6439739132008 393.22222222222223,53.18583200498809 395.3777777777778,54.73721045679703 397.53333333333336,56.296219152955594 399.68888888888887,57.86095868151438 401.84444444444443,59.42952264838746 404,60.999999999999986" fill="none"></polyline><g id="cursor" transform="translate(125.80399999993064 0)"><path d="M0 5 L0 111" stroke="#25455a" stroke-width="1.6" stroke-dasharray=""></path><circle id="gdot" r="5" fill="#bc500e" cy="70.26381739459435"></circle><circle id="cdot" r="5" fill="#105fa8" cy="105.03614069465682"></circle></g></svg>
+<div class="small"><b class="orange">iG</b> съвпада по фаза с u₃. <b class="blue">iC</b> го изпреварва с 90°. Всяка крива е разделена на собствената си амплитуда. Анимацията е забавена.</div></aside></div>
+<div class="bottom">
+<article><h2>Параметри на модела</h2>
+<div class="kv"><label for="km">Дължина на ВЛ</label><output id="lengthV">50 km</output></div><input id="km" type="range" min="5" max="100" step="5" value="50">
+<div class="kv"><label for="rn">Неутрален резистор Rₙ</label><output id="rnV">40 Ω</output></div><input type="range" id="rn" min="10" max="150" step="5" value="40">
+<div id="asymBox"><div class="kv"><label for="asym">Несиметрия на C</label><output id="asymV">5,0 %</output></div><input type="range" id="asym" min="0" max="10" step=".5" value="5"></div>
+<div id="treeBox"><div class="kv"><label for="rt">Път през дървото Rд</label><output id="rtV">150 Ω</output></div><input type="range" id="rt" min="50" max="3000" step="10" value="150"></div>
+<button id="reset">Изходни стойности</button></article>
+<article><h2>Напрежения и токове</h2><div id="read"><div class="kv "><span>U₁ / U₂ / U₃ към земя</span><strong>12,90 / 12,95 / 9,13 kV</strong></div><div class="kv "><span>Изместване на N</span><strong>2422,24 V</strong></div><div class="kv "><span>През Rₙ</span><strong>60,556 A</strong></div><div class="kv "><span>През дървото</span><strong>60,834 A</strong></div></div></article>
+<article><h2>Активни загуби</h2><div id="loss"><div class="kv "><span>По линията · 3 фази</span><strong>10,86 kW</strong></div><div class="kv "><span>В резистора Rₙ</span><strong>146,68 kW</strong></div><div class="kv "><span>През дървото</span><strong>555,11 kW</strong></div><div class="kv total"><span>Общо</span><strong>712,65 kW</strong></div></div><p class="small">Сумата включва трите фази, неутралния резистор и евентуалния контакт. Надлъжните загуби I²R в проводниците са извън модела.</p></article></div>
+<details><summary>Формули, допускания и научен източник</summary>
+<p>Показан е един представителен участък от ВЛ. Изчисленията се отнасят за цялата зададена дължина. Използван е симетричен идеален източник с фазово напрежение 20/√3 kV. Надлъжните импеданси, взаимните капацитети, преходните процеси и промяната на контакта поради нагряване са пренебрегнати.</p>
+<p>Моделът представя разпределените напречни параметри като съсредоточени. За всяка фаза Yₖ = Gₖ + jωCₖ. При допир към G₃ се добавя 1/Rд. За фазорите на източника Eₖ спрямо N и напреженията Uₖ спрямо земя важат</p>
+<p><b>Uₙ = −Σ(YₖEₖ)/(1/Rₙ + ΣYₖ) &nbsp; · &nbsp; Uₖ = Eₖ + Uₙ &nbsp; · &nbsp; Iₙ = Uₙ/Rₙ.</b></p>
+<p>В общата диаграма отправна величина е E₁. За всяка фаза Iᴄ,ₖ = jωCₖUₖ. Векторната сума на зарядните токове е показана в червено. Токът през Rₙ зависи и от активните съставки. В отделната диаграма за L3 напрежението U₃ е фазова отправна величина. I<sub>G</sub> = G₃|U₃| включва тока през дървото при допир. I<sub>C</sub> = ωC₃|U₃| и I = √(I<sub>G</sub>² + I<sub>C</sub>²). Цветните линии в 3D изгледа поясняват токовите пътища и изменението на полето. Те не са изчислена карта на полето. Пунктирите на полето не означават проводим ток през въздуха.</p>
+<p>Мощността на активните напречни загуби е ΣGиз,ₖ|Uₖ|², където Gиз,ₖ е еквивалентната активна проводимост на линията за фаза k, без допълнителния контакт. В резистора Pₙ = |Uₙ|²/Rₙ. При допир Pд = |U₃|²/Rд. Използвани са ефективни стойности.</p>
+<p>За ВЛ със стъклена или керамична изолация при 20 kV са използвани публикуваните еквивалентни напречни загуби 0,208 kW/km при сухо време и 0,455 kW/km при дъжд. Това са данни за изследваната линия. От тях G′ = P′/U². Сценарият с дъжд илюстрира утечки по влажна изолация. Не се оценява отделно степента на замърсяване.</p>
+<p>За учебния пример C′ = 10 nF/km на фаза. При растителност C₁ = C₀(1 − ε), C₂ = C₀, C₃ = C₀(1 + ε). По-големият капацитет е зададен на близката до дървото L3. Несиметрията и Rд са примерни параметри. В последните два сценария се използва сухата базова проводимост, за да се изолира ефектът на контакта. Изображението не задава безопасни разстояния или настройки на защити.</p>
+<p>V. Atanasov, D. Stoilov, N. Petkova-Vodenicharska, G. Tsenov. <a href="https://www.mdpi.com/1996-1073/19/23/5917" target="_blank" rel="noopener">Modeling and Experimental Investigation of Active Shunt Losses in Medium-Voltage Overhead Lines</a>. <i>Energies</i>, 2026, 19(23), 5917.</p></details>
+<footer>© 2026 доцент д-р инж. Величко Атанасов · Учебна симулация</footer></main><script>
+
+function model(k,u,yaw,elev,zoom,W,H,buf){
+const cs=Math.cos,sn=Math.sin,pi=Math.PI,add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,f)=>a.map(x=>x*f),sub=(a,b)=>add(a,mul(b,-1)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>mul(a,1/(Math.sqrt(dot(a,a))||1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const metal=0x9caebb,al=0xc9d5df,dark=0x3c5264,cer=0x59322b,cu=0xe08d45,bronze=0xad5a24,green=0x15967e;
+const F=[sn(yaw)*cs(elev),sn(elev),cs(yaw)*cs(elev)],R=[cs(yaw),0,-sn(yaw)],U=cross(F,R),sun=unit([-.45,.85,.58]),half=unit(add(sun,F)),pix=new Uint32Array(buf.buffer),zbuf=new Float32Array(W*H).fill(-100);
+const pack=(r,g,b)=>0xff000000|(Math.min(255,b)<<16)|(Math.min(255,g)<<8)|Math.min(255,r);
+const slate=0x526372,origin=[0,4,.65],scale=zoom*Math.min(W/16.4,H/10.25);
+function project(a){let p=sub(a,origin);return [W*.5+scale*dot(p,R),H*.5-scale*dot(p,U),dot(p,F)]}
+for(let j=0;j<H;j++){let v=218+26*j/H;pix.fill(pack(v,v+9,v+15),j*W,(j+1)*W)}
+function shadow(x,z,rx,rz,amount){
+let [a,b]=project([x,0,z]);rx*=scale;rz*=scale;
+for(let j=Math.max(0,Math.floor(b-rz));j<Math.min(H,b+rz);j++)for(let i=Math.max(0,Math.floor(a-rx));i<Math.min(W,a+rx);i++){let l=(i-a)**2/(rx*rx)+(j-b)**2/(rz*rz);if(l<1){let id=i+j*W,c=pix[id],f=1-amount*(1-l)**2;pix[id]=pack((c&255)*f,(c>>8&255)*f,(c>>16&255)*f)}}}
+
+function tri(A,B,C,color){
+let [x,y,z]=A,dx=B[0]-x,dy=B[1]-y,dz=B[2]-z,ex=C[0]-x,ey=C[1]-y,ez=C[2]-z,D=dx*ey-dy*ex;
+if(Math.abs(D)<.001)return;
+let x0=Math.max(0,Math.ceil(Math.min(x,B[0],C[0]))),x1=Math.min(W-1,Math.floor(Math.max(x,B[0],C[0]))),y0=Math.max(0,Math.ceil(Math.min(y,B[1],C[1]))),y1=Math.min(H-1,Math.floor(Math.max(y,B[1],C[1])));
+for(let j=y0;j<=y1;j++){let p=((x0-x)*ey-(j-y)*ex)/D,q=((j-y)*dx-(x0-x)*dy)/D;
+for(let i=x0;i<=x1;i++,p+=ey/D,q-=dy/D){if(p<-.00001||q<-.00001||p+q>1.00001)continue;let id=j*W+i,h=z+p*dz+q*ez;if(h>zbuf[id]){pix[id]=color;zbuf[id]=h}}}}
+function shade(n,c){let spec=Math.pow(Math.max(0,dot(n,half)),28)*112;let f=.48+.57*Math.max(0,dot(n,sun))+.13*n[1]+.12*(1-Math.abs(dot(n,F)));return pack((c>>16)*f+spec,(c>>8&255)*f+spec,(c&255)*f+spec)}
+function rod(A,B,r,c,N=16,r2=r){
+let axis=sub(B,A),length=Math.sqrt(dot(axis,axis)),Z=unit(axis),X=unit(cross(Z,Math.abs(Z[1])<.96?[0,1,0]:[1,0,0])),Y=cross(Z,X),a=project(A),b=project(B),P,Q,last,h=dot(Z,F)>0,cap=shade(h?Z:mul(Z,-1),c);
+for(let j=0;j<=N;j++){
+let phi=(j+(N===4?.5:0))*2*pi/N,v=add(mul(X,cs(phi)),mul(Y,sn(phi))),p=project(add(A,mul(v,r))),q=project(add(B,mul(v,r2)));
+if(j){let norm=unit(add(unit(add(last,v)),mul(Z,(r-r2)/length)));if(dot(norm,F)>0){let color=shade(norm,c);tri(P,p,q,color);tri(P,q,Q,color)}if(h)tri(b,q,Q,cap);else tri(a,P,p,cap)}
+P=p;Q=q;last=v}}
+function box(x,y,z,w,h,d,c){
+for(let i=0;i<3;i++){let size=[w,h,d],j=(i+1)%3,l=(i+2)%3,N=[0,0,0];N[i]=F[i]<0?-1:1;
+let points=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([p,q])=>{let v=[x,y,z];v[i]+=N[i]*size[i]/2;v[j]+=p*size[j]/2;v[l]+=q*size[l]/2;return project(v)}),color=shade(N,c);tri(points[0],points[1],points[2],color);tri(points[2],points[3],points[0],color)}}
+function vert(x,y,z,h,r,c,r2=r,N=20){rod([x,y,z],[x,y+h,z],r,c,N,r2)}
+let path=[],poles=[],labels=[],tree=[],air=[],tips=[];
+let seed=5128;function rand(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const wet=k===1,wood=0x875333,grass=wet?0x72967b:0xa5bc89;
+for(let j=0;j<H;j++){let v=j/H;pix.fill(wet?pack(151+59*v,178+43*v,194+39*v):pack(167+93*v,212+43*v,243+8*v),j*W,(j+1)*W)}
+function face(a,b,c,co){tri(project(a),project(b),project(c),pack(co>>16,co>>8&255,co&255))}
+function hex(v){return ((v>>16)&255)|((v>>8&255)<<8)|((v&255)<<16)}
+function lawn(x,z,dx,dz,col){let a=[x,.001,z],b=[x+dx,.001,z],c=[x+dx,.001,z+dz],d=[x,.001,z+dz];face(a,b,c,col);face(a,c,d,col)}
+lawn(-100,-17,200,70,grass)
+for(let i=0;i<2200;i++){let x=rand()*31-15,z=rand()*26-15;
+face([x,.005,z],[x+.15,.005,z+.04],[x+.09,.07+rand()*.1,z+.08],[0x75914c,0xadc77a,0x588250,0xbacc87][i%4])}
+for(let i=0;i<64;i++){let x=rand()*57-29,z=-10-rand()*6,h=.65+rand()*1.38;vert(x,0,z,h,.08,wood,.03,6);for(let j=0;j<3;j++)vert(x,h*(.12+j*.23),z,h*.62,h*(.33-.049*j),[0x5d906d,0x668b68,0x789565,0x547e69][i%4],.01,8)}
+function contact(x,j){let t=(x+5.4)/10.8;return [x,(j===1?8.15:6.62)-.72*4*t*(1-t),[ -1.02,0,1.02][j]]}
+function route(a,r,c){for(let i=1;i<a.length;i++)rod(a[i-1],a[i],r,c,8)}
+function shadeGround(x,z,w,h){for(let j=0;j<20;j++){let a=j*pi/10,b=a+pi/10;face([x,.021,z],[x+w*cs(a),.021,z+h*sn(a)],[x+w*cs(b),.021,z+h*sn(b)],wet?0x527663:0x739157)}}
+for(let x of [-5.4,5.4]){
+shadeGround(x,0,.75,.41);box(x,.18,0,.69,.36,.72,0x939fa1);
+vert(x,.27,0,7.23,.244,0xb8b8b0,.139,12);
+for(let j=0;j<3;j++){
+let [_,y,z]=contact(x,j);
+if(j!==1){box(x,y-.68,z*.55,.18,.16,1.46,slate);rod([x,y-1.42,0],[x,y-.68,z],.05,dark)}
+else box(x,y-.68,0,.36,.15,.4,dark);
+vert(x,y-.68,z,.67,.085,dark);
+for(let a=0;a<4;a++)vert(x,y-.555+.125*a,z,.101,.174,wet?0x54443b:0x71412d,.087,12);
+box(x,y-.055,z,.27,.11,.14,al);
+poles.push([[x,y,z],[x+.16,y-.18,z],[x+.16,y-.56,z],[x,y-.68,z],[x,y-.68,.2]].map(project))}
+box(x,3.83,.216,.33,.41,.033,0xf8bf34);box(x,3.83,.239,.04,.235,.03,dark);
+route([[x,5.94,.2],[x+.2,3,.18],[x+.28,0,.22]],.03,0x237358);
+for(let yy of [2,3,4,5])vert(x,yy,0,.055,.238-yy*.011,dark);
+}
+for(let j=0;j<3;j++){
+let arr=[];for(let i=0;i<=40;i++)arr.push(contact(-5.4+10.8*i/40,j));
+let a=arr[0],b=arr[40];arr.unshift([-10,a[1]-.46,a[2]]);arr.push([10,b[1]-.46,b[2]]);
+route(arr,.037,j===2?0x243b4d:0x435467);labels.push(['L'+(j+1),project(contact([-3.75,-1.95,-.15][j],j))]);if(j===2)path=arr.map(project)
+}
+for(let j=0;j<3;j++){let [x,y,z]=contact([-3.75,-1.95,-.15][j],j);air.push([project([x,y,z]),project([x,0,z])])}
+let tip=contact(1.46,2),gap=[1.54,1.54,.85,0][k],root=[3.09,0,3.63],fork=[2.92,2.52,3.47],crown=[2.27,4.35,2.92],end=[tip[0],tip[1]-gap*.8,tip[2]+gap*.6];
+shadeGround(3,3.3,1.74,1.04);
+function branch(a,b,r){rod(a,b,r,wood,r>.08?10:6,r*.57)}
+branch(root,fork,.27);branch(fork,crown,.162);branch(crown,end,.08);
+function leaves(v,r){
+let colors=[0x3c774f,0x57883d,0x729936,0x82a34e,0x3b7947,0x588f44],c=colors[Math.floor(rand()*colors.length)];
+let [x,y,z]=v;vert(x,y-r*.77,z,.86*r,.12*r,c,r,7);vert(x,y+.09*r,z,.67*r,r,c,.22*r,7)}
+for(let i=0;i<16;i++){
+let a=i*2.39,b=[2.83+cs(a)*(1+rand()*.5),3.12+rand()*1.55,3.34+sn(a)*1.17];branch(fork,b,.09);
+for(let j=0;j<10;j++){let v=add(b,[(rand()-.5)*1.15,(rand()-.5)*1.05,(rand()-.5)*1.11]);if(j<3)branch(b,v,.04);leaves(v,.34+rand()*.28)}}
+for(let i=0;i<20;i++){let v=add(crown,mul(sub(end,crown),.48*rand()));leaves(add(v,[rand()*.51-.26,rand()*.29,rand()*.51-.26]),.21+rand()*.16)}
+tree=[end,crown,fork,root].map(project);tips=[tip,end].map(project);
+let ground=[-5.4,5.4].map(x=>[[x,7.47,.2],[x,5.94,.2],[x+.2,3,.18],[x+.28,0,.22]].map(project));
+let rings=[0,1,2].map(j=>{
+let [x,y,z]=contact([-.76,.39,3.98][j],j);
+return [.46,.81].map(r=>Array.from({length:61},(_,i)=>project([x,y+r*cs(i*pi/30),z+r*sn(i*pi/30)])))});
+return {path,poles,labels,tree,air,tips,ground,rings}
+}
+
+function calc(k,km,rn,asym,rt){
+const g=km*(k===1?455:208)/4e8,ep=k>=2?asym/100:0,E=20000/Math.sqrt(3),b=km*1e-8*100*Math.PI;
+let q=1/rn,h=0,x=0,y=0;
+const phases=[0,1,2].map(j=>{
+let a=-j*2*Math.PI/3,ex=E*Math.cos(a),ey=E*Math.sin(a),G=g+(k===3&&j===2?1/rt:0),B=b*(1+(j-1)*ep);
+q+=G;h+=B;x+=G*ex-B*ey;y+=G*ey+B*ex;
+return {G,B,ex,ey}});
+let nx=-(x*q+y*h)/(q*q+h*h),ny=(x*h-y*q)/(q*q+h*h);
+if(k<2)nx=ny=0;
+const un=Math.hypot(nx,ny),v=phases.map(p=>Math.hypot(p.ex+nx,p.ey+ny)),ig=phases[2].G*v[2],ic=phases[2].B*v[2],it=k===3?v[2]/rt:0;
+return {g,B:phases[2].B,un,v,ig,ic,it,In:un/rn,Pn:un*un/rn,Pt:it*it*rt,Pg:g*v.reduce((s,u)=>s+u*u,0),nx,ny,phases}
+}
+
+const $=id=>document.getElementById(id),tabs=[...$('modes').children],num=id=>Number($(id).value),fmt=(x,n=2)=>x.toFixed(n).replace('.',','),A=x=>x>0&&x<.1?fmt(x*1000)+' mA':fmt(x,3)+' A',power=x=>x>=1000?fmt(x/1000)+' kW':fmt(x,3)+' W';
+const stage=$('scene'),ctx=$('land').getContext('2d'),fx=$('flow').getContext('2d'),O='#bc500e',B='#105fa8',T='#007960',C='#25455a';
+let k=0,t=0,last=0,paused=false,demo=false,next=0,scene,grab=null,yaw=-.29,el=.135,zoom=1,queued=false,values,animAngle=0;
+const colors=['#1457a6','#7441a0','#007361'],idx=['₁','₂','₃'];
+function angle(j){let p=values.phases[j];return Math.atan2(p.ey+values.ny,p.ex+values.nx)}
+function tri(v){
+let a=v.phases.map(p=>[-p.B*(p.ey+v.ny),p.B*(p.ex+v.nx)]),sum=a.reduce(([x,y],[u,w])=>[x+u,y+w],[0,0]),m=Math.hypot(...sum);if(m<1e-10)m=0;
+let scale=94/Math.max(...[...a,sum].map(z=>Math.hypot(...z)));
+let s='<circle cx="210" cy="129" r="94" fill="#f3f8fa" stroke="#bfd3df" stroke-dasharray="4 4"/><path d="M66 129H354M210 27V231" stroke="#b3c9d6" stroke-dasharray="4 4"/><g id="rot">';
+[...a,sum].forEach(([x,y],j)=>{
+if(j===3&&!m)return;
+let col=colors[j]||'#bc3425',r=Math.hypot(x,y)*scale,phi=Math.atan2(-y,x),d=Math.min(r*.65,10);
+s+='<g transform="translate(210 129) rotate('+phi*180/Math.PI+')"><path d="M0 0H'+r+'" stroke="'+col+'" stroke-width="4"/><path d="M'+r+' 0l-'+d+' -5v10z" fill="'+col+'"/></g>';
+if(j<3)s+='<g transform="translate('+(210+115*Math.cos(phi))+' '+(129+115*Math.sin(phi))+')"><text id="cap'+j+'" text-anchor="middle" y="6" fill="'+col+'" font-size="18" font-weight="bold">Iᴄ'+idx[j]+'</text></g>'
+});
+$('triad').innerHTML=s+'</g><circle cx="210" cy="129" r="2" fill="#163650"/>';
+$('resid').innerHTML='<b style="color:#ac3220">|Σ I⃗<sub>C</sub>| = '+A(m)+'</b> · '+(m?'Червеният фазор показва векторната сума в същия мащаб.':'Трите тока са равни по модул и отместени на 120°. Те взаимно се компенсират.');
+let table='<thead><tr><th>Фаза</th>'+colors.map((c,j)=>'<th style="color:'+c+'">L'+(j+1)+'</th>').join('')+'</tr></thead><tbody>';
+for(let [name,fn] of [['C, nF',p=>fmt(p.B*1e9/(100*Math.PI),2)],['B, µS',p=>fmt(p.B*1e6)],['G, µS',p=>fmt(p.G*1e6)],['Iᴄ, A',(p,j)=>fmt(p.B*v.v[j],3)],['Iɢ, A',(p,j)=>fmt(p.G*v.v[j],3)]])table+='<tr><th>'+name+'</th>'+v.phases.map((p,j)=>'<td>'+fn(p,j)+'</td>').join('')+'</tr>';
+$('param').innerHTML=table+'</tbody>';
+}
+function render(){
+let W=grab?660:1440,H=Math.round(W*stage.clientHeight/Math.max(1,stage.clientWidth));for(let c of [ctx,fx]){c.canvas.width=W;c.canvas.height=H}
+let buf=ctx.createImageData(W,H);scene=model(k,0,yaw,el,zoom,W,H,buf.data);ctx.putImageData(buf,0,0);animate()}
+function queue(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;render()})}}
+function animate(){
+if(!scene)return;let W=fx.canvas.width,H=fx.canvas.height,F=W/(stage.clientWidth<540?30:49),ang=t*2*Math.PI/6;
+fx.clearRect(0,0,W,H);fx.lineCap='round';
+function stroke(p,c,width,dash=[],ofs=0){fx.beginPath();for(let [x,y] of p)fx.lineTo(x,y);fx.strokeStyle=c;fx.lineWidth=width;fx.setLineDash(dash);fx.lineDashOffset=ofs;fx.stroke();fx.setLineDash([])}
+function arrows(path,phi,color,size,count,offset=0){
+let lengths=[0],total=0;
+for(let i=1;i<path.length;i++){total+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);lengths.push(total)}
+if(total<1)return;
+let speed=Math.cos(phi),dir=Math.sign(speed),prev=fx.globalAlpha;
+fx.globalAlpha=.16+.84*Math.sqrt(Math.abs(speed));
+for(let i=0;i<count;i++){
+let d=((i+.5+count*(1+.43*Math.sin(phi)))%count)/count*total,h=1;
+while(h<path.length-1&&lengths[h]<d)h++;
+let [a,b]=path[h-1],[x,y]=path[h],f=(d-lengths[h-1])/Math.max(.001,lengths[h]-lengths[h-1]);
+fx.save();fx.translate(a+(x-a)*f+offset,b+(y-b)*f);fx.rotate(Math.atan2(y-b,x-a)+(dir<0?Math.PI:0));
+let pts=[[-size*.7,-size*.68],[size*.3,0],[-size*.7,size*.68]];
+stroke(pts,'#fff',size*.84);stroke(pts,color,size*.5);fx.restore()
+}
+fx.globalAlpha=prev}
+function badge(s,x,y,col){fx.font='bold '+F+'px Arial';let w=fx.measureText(s).width+F*.8,h=1.48*F;x=Math.max(w/2+3,Math.min(W-w/2-3,x));y=Math.max(h/2+3,Math.min(H-h/2-3,y));fx.fillStyle=col;fx.fillRect(x-w/2,y-h/2,w,h);fx.fillStyle='white';fx.textAlign='center';fx.textBaseline='middle';fx.fillText(s,x,y)}
+if(k===1){fx.globalAlpha=.6;for(let i=0;i<130;i++){let x=W*((i*.314159-t*.1+100000)%1),y=H*((i*.731+t*1.1)%1);stroke([[x,y],[x-W*.007,y+H*.045]],'#effbff',W*.0017)}fx.globalAlpha=1}
+if($('showC').checked){
+for(let [n,[[x,y],[a,b]]] of scene.air.entries()){
+let v=Math.cos(ang+angle(n));fx.globalAlpha=.35+.65*Math.abs(v);
+for(let j of [-1,0,1]){let pts=[];for(let i=0;i<=16;i++){let f=i/16;pts.push([x+(a-x)*f+j*W*.031*f*(2-f),y+(b-y)*f])}
+stroke(pts,'#e1f8ff',W*.004);stroke(pts,colors[n],W*.002,[W*.008,W*.006])}
+arrows([[x,y],[a,b]],ang+angle(n)+Math.PI/2,colors[n],F*.49,4);fx.globalAlpha=1;badge('C'+(n+1),x*.21+a*.79,y*.21+b*.79,colors[n])}
+fx.globalAlpha=1}
+if($('showM').checked){
+for(let [j,loops] of scene.rings.entries()){
+let a=Math.cos(ang-j*2*Math.PI/3);fx.globalAlpha=.25+.75*Math.abs(a);
+for(let loop of loops){stroke(loop,'#fff5ff',W*.005);stroke(loop,'#8a2189',W*.003)}
+fx.globalAlpha=1;
+}}
+if($('showG').checked){
+for(let path of scene.ground){
+let width=Math.max(W*(k===1?.008:.0055),F*.19);
+stroke(path,'#fff8df',width+W*.004);
+stroke(path,'#a63600',width);stroke(path,k===1?'#ff8b00':'#ffb435',width*.56);
+for(let n=0;n<3;n++)arrows(path.slice(1),ang+angle(n),k===1?'#cf3500':'#d95600',F*(k===1?.44:.365),3,(n-1)*F*.76);
+let [x,y]=path[3],u=F*.92;
+for(let i=0;i<3;i++){let w=u*(1-.31*i),z=y+i*u*.34;stroke([[x-w,z],[x+w,z]],'#fff9e6',F*.36);stroke([[x-w,z],[x+w,z]],'#8f3500',F*.20)}
+}
+for(let [i,p] of scene.poles.entries()){
+let wet=k===1,r=Math.max(W*(wet?.009:.0058),F*(wet?.34:.24)),phi=ang+angle(i%3);
+stroke(p,'#fff6d8',r+W*.0035);
+stroke(p,wet?'#ce3900':'#b94905',r);
+stroke(p,wet?'#ff8b00':'#ffb435',r*.68);
+stroke(p,'#fff7b2',r*.42,[W*.004,W*.011],-W*.021*Math.sin(phi));
+}
+arrows(scene.ground[0].slice(0,2),ang+angle(1),'#d95600',F*.34,1);
+
+arrows(scene.ground[1].slice(0,2),ang+angle(1),'#d95600',F*.34,1);
+if(k===3){stroke(scene.tree,'#fff5b9',W*.011);stroke(scene.tree,'#bb3818',W*.007,[W*.014,W*.007],-W*.047*Math.sin(ang+angle(2)));arrows(scene.tree,ang+angle(2),"#b82e00",F*.61,4)}}
+for(let [s,[x,y]] of scene.labels){let n=Number(s[1])-1,yy=y+(n===0?-1.65:-1.48)*F;stroke([[x,y],[x,yy]],C,F*.095);badge(s,x,yy,colors[n]);if($('showG').checked){let [a,b]=scene.poles[n===2?5:n][2],h=n===1?-1.05:1.75,u=a+(n===2?1:-1)*2.65*F;stroke([[a,b],[u,b+h*F]],O,F*.103);badge('G'+(n+1),u,b+h*F,O)}}
+if(k>=2){
+let [a,b]=scene.tips;let [x,y]=a;
+if(k===2)stroke([a,b],'#fff4bf',F*.21,[F*.25,F*.2]);
+fx.beginPath();fx.arc(x,y,F*(.48+.18*Math.cos(ang)),0,Math.PI*2);fx.strokeStyle=k===3?'#bd3314':'#006a60';fx.lineWidth=F*.17;fx.stroke();
+badge(k===3?'Допир':'Без допир',x,y-2.1*F,k===3?'#9f351c':T)}
+let theta=$('turn').checked?-360*(t%6)/6:0;
+$('rot')?.setAttribute('transform','rotate('+theta+' 210 129)');for(let j=0;j<3;j++)$('cap'+j)?.setAttribute('transform','rotate('+(-theta)+')');
+$('vector')?.setAttribute('transform','translate(210 128) rotate('+theta+') scale('+($('turn').checked?.8:1)+' ) translate(-210 -128)');
+let xx=16+388*(t%6)/6;$('cursor')?.setAttribute('transform','translate('+xx+' 0)');
+for(let [id,v] of [['gdot',Math.cos(ang)],['cdot',-Math.sin(ang)]])$(id)?.setAttribute('cy',61-45*v)}
+function plots(v){
+let {ic,ig}=v,I=Math.hypot(ic,ig),r=91,g=r*ig/I,c=r*ic/I;
+const line=(x,y,a,b,col,dash='')=>'<path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="'+col+'" stroke-width="1.6" stroke-dasharray="'+dash+'"/>',txt=(x,y,str,col)=>'<text x="'+x+'" y="'+y+'" font-size="15" font-weight="650" fill="'+col+'" text-anchor="middle">'+str+'</text>';
+function arrow(dx,dy,col){let l=Math.hypot(dx,dy);return '<g transform="translate(210 128) rotate('+Math.atan2(dy,dx)*180/Math.PI+')"><path d="M0 0H'+l+'" stroke="'+col+'" stroke-width="3.5"/><path d="M'+l+' 0l-'+Math.min(10,l/2)+' -4v8z" fill="'+col+'"/></g>'}
+$('phasor').innerHTML='<circle cx="210" cy="128" r="91" fill="#f3f8fa" stroke="#c7dae3" stroke-dasharray="3 4"/><g id="vector">'+line(84,128,358,128,'#607e90','5 4')+line(210,14,210,226,'#bbcad5','5 4')+line(210+g,128,210+g,128-c,O,'3 4')+line(210,128-c,210+g,128-c,B,'3 4')+arrow(g,-c,T)+arrow(g,0,O)+arrow(0,-c,B)+txt(185,128-c-3,'Iᴄ',B)+txt(210+g,150,'Iɢ',O)+txt(226+g,116-c,'I₃',T)+txt(342,118,'U₃',C)+'<circle cx="210" cy="128" r="4" fill="#163650"/></g>';
+$('amps').innerHTML=[['I<sub>G</sub>','orange',ig],['I<sub>C</sub>','blue',ic],['I₃','green',I]].map(([l,col,v])=>'<div class="'+col+'">'+l+'<b>'+A(v)+'</b></div>').join('');
+$('phase').textContent='I₃ изпреварва U₃ с '+fmt(Math.atan2(ic,ig)*180/Math.PI,2)+'°. Общ мащаб за токовете. U₃ задава посоката на отсчет.';
+let s=line(16,61,404,61,'#94abba');for(let i=0;i<5;i++)s+=line(16+i*97,9,16+i*97,111,'#dbe6ed','3 3')+txt(16+i*97,128,i*5,C);
+for(let i=0;i<2;i++){let pts=[];for(let j=0;j<=180;j++)pts.push([16+388*j/180,61-45*Math.cos(Math.PI*j/90+i*Math.PI/2)]);s+='<polyline stroke="'+[O,B][i]+'" stroke-width="3" points="'+pts.join(' ')+'" fill="none"/>'}
+$('wave').innerHTML=s+'<g id="cursor">'+line(0,5,0,111,C)+'<circle id="gdot" r="5" fill="'+O+'"/><circle id="cdot" r="5" fill="'+B+'"/></g>'}
+function row(l,v,cl=''){return '<div class="kv '+cl+'"><span>'+l+'</span><strong>'+v+'</strong></div>'}
+function update(){
+let v=values=calc(k,num('km'),num('rn'),num('asym'),num('rt'));
+tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));$('asymBox').hidden=k<2;$('treeBox').hidden=k!==3;
+for(let [id,txt] of [['lengthV',num('km')+' km'],['rnV',num('rn')+' Ω'],['asymV',fmt(num('asym'),1)+' %'],['rtV',num('rt')+' Ω']])$(id).textContent=txt;
+$('title').textContent=['Активни утечки има и при сухо време','По влажната повърхност на изолатора тече по-голям ток','Променя се капацитетът на фазите','Дървото създава проводим път към земята'][k];
+$('descr').textContent=[
+'Дори сухите изолатори имат крайно съпротивление. Оранжевите следи показват къде протича токът на утечка. За цялата линия активната съставка на тока във всяка фаза е '+A(v.ig)+'. При симетрия трите тока се компенсират в неутралата и през Rₙ не протича ток. Активните загуби на трите фази обаче се събират и достигат '+power(v.Pg)+'.',
+'Влагата върху замърсената повърхност на изолаторите улеснява протичането на ток. По-дебелите оранжеви следи показват увеличените утечки. В този пример активната проводимост и токът на утечка нарастват 2,19 пъти. За цялата линия активната съставка е '+A(v.ig)+' на фаза, а загубите нарастват от '+power(num('km')*208)+' до '+power(v.Pg)+'. Капацитетите остават същите.',
+'Въздушната междина е запазена. През дървото няма проводим ток. В модела капацитетът на L3 нараства, а този на L1 намалява. Променете несиметрията и наблюдавайте тока през неутралния резистор.',
+'През дървото протича ток при контакт с L3. Напрежението на тази фаза към земя намалява. Сравнете тока през дървото и тока през Rₙ. Те зависят и от останалите клонове на мрежата.'][k];
+$('read').innerHTML=row('U₁ / U₂ / U₃ към земя',v.v.map(x=>fmt(x/1000)).join(' / ')+' kV')+row('Изместване на N',fmt(v.un)+' V')+row('През Rₙ',A(v.In))+row('През дървото',A(v.it));
+$('loss').innerHTML=row('По линията · 3 фази',power(v.Pg))+row('В резистора Rₙ',power(v.Pn))+row('През дървото',power(v.Pt))+row('Общо',power(v.Pg+v.Pt+v.Pn),'total');
+tri(v);plots(v);queue()}
+function setDemo(on){demo=on;next=t+8;$('demo').textContent=on?'■ Спри обиколката':'▶ Демонстрация'}
+tabs.forEach((b,j)=>b.onclick=()=>{setDemo(false);k=j;update()});
+for(let id of ['km','rn','rt','asym'])$(id).oninput=()=>{setDemo(false);update()};
+for(let id of ['turn','showG','showC','showM'])$(id).onchange=()=>{sync();animate()};
+function sync(){for(let id of ['M','G','C'])$('eq'+id).hidden=!$('show'+id).checked}
+sync();
+$('reset').onclick=()=>{setDemo(false);$('km').value=50;$('rn').value=40;$('rt').value=150;$('asym').value=5;update()};
+$('demo').onclick=()=>{setDemo(!demo);if(demo){if(paused)$('pause').click();k=0;update()}};
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Продължи':'Пауза'};
+$('home').onclick=()=>{yaw=-.29;el=.135;zoom=1;queue()};
+$('plus').onclick=()=>{zoom=Math.min(2.4,zoom*1.18);queue()};$('minus').onclick=()=>{zoom=Math.max(.65,zoom/1.18);queue()};
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);grab=[e.clientX,e.clientY,yaw,el]};
+stage.onpointermove=e=>{if(!grab)return;yaw=grab[2]-(e.clientX-grab[0])*4/stage.clientWidth;el=Math.max(.04,Math.min(1.47,grab[3]+(e.clientY-grab[1])*3/stage.clientWidth));queue()};
+stage.onlostpointercapture=()=>{grab=null;queue()};window.onresize=queue;
+function tick(now){if(now-last>30){if(!paused){t+=Math.min(.1,(now-last)/1000);if(demo&&t>=next){if(k===3)setDemo(false);else{k++;next=t+8;update()}}animate()}last=now}requestAnimationFrame(tick)}
+update();requestAnimationFrame(tick)
+</script></body></html>

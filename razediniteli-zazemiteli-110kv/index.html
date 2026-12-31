@@ -1,57 +1,106 @@
-<!doctype html>
-<html lang="bg">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html>
+<!-- saved from url=(0060)file:///C:/Users/velic/Downloads/Razediniteli_2_5_3D(1).html -->
+<html lang="bg"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="доцент д-р инж. Величко Атанасов"><meta name="copyright" content="© 2026 доцент д-р инж. Величко Атанасов — оригинална учебна анимация; за лицензи на използваните снимки виж източниците">
 <title>Анимация 2.5 · Разединители и заземители · ОРУ 110 kV</title>
 <style>
 :root {--navy:#153b59;--ink:#172b3b;--muted:#52687a;--blue:#1c719a;--teal:#007f78;--orange:#ca8617;--green:#13805d;--red:#b83837;--border:#d9e3ea;--pale:#f4f8fa;--white:#fff}
 *{box-sizing:border-box}body{margin:0;background:#f2f6f9;color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}main{max-width:1520px;margin:auto;padding:20px}header{background:#fff;border:1px solid var(--border);border-radius:16px;padding:17px 22px 15px;box-shadow:0 6px 23px #12283a0b}h1{font-size:clamp(22px,2.1vw,30px);margin:0;color:var(--navy);letter-spacing:-.3px}header p{margin:5px 0 0;color:var(--muted)}.chip{display:inline-block;background:#e8f2f7;color:#235d7d;border:1px solid #cfe0e8;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:650}nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button{font:inherit;cursor:pointer;border:1px solid #c5d6e0;border-radius:9px;background:#fff;color:#284b60;padding:8px 12px;font-weight:650;transition:background .15s, border-color .15s}button:hover{background:#e8f2f7}button[aria-pressed=true],button.selected{background:#185a81;color:#fff;border-color:#185a81}button:focus-visible,.ap:focus-visible{outline:3px solid #efae4c;outline-offset:3px}.warn-btn{color:#8e4224}.warn-btn[aria-pressed=true]{background:#a45b26;color:#fff}.layout{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(330px,.82fr);gap:14px;margin-top:15px}.card{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 4px 16px #132f4308}.card h2{margin:0;padding:13px 17px;border-bottom:1px solid var(--border);font-size:17px;color:var(--navy);background:#fafcfd}.sld{padding:9px 14px 0}.diagram{width:100%;height:auto;max-height:490px;display:block}.diagram .wire{stroke:#252b2f;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}.diagram .busbar{stroke:#151d24;stroke-width:6}.diagram .label{font:600 19px "Segoe UI",Arial;fill:#203746}.diagram .tiny{font:600 15px "Segoe UI",Arial;fill:#53697a}.diagram .symbol{stroke:#1d252c;stroke-width:3;fill:white}.diagram .ap{cursor:pointer}.diagram .ap:hover .hit{fill:#eaf4fb;stroke:#9cbad0}.diagram .hit{fill:transparent;stroke:transparent;stroke-width:2}.diagram .ap.active .hit{stroke:#2588af;stroke-width:2;fill:#def0f61a}.diagram .state-open{fill:#f4e3d8;stroke:#cb8b5a}.diagram .state-closed{fill:#e0f1e7;stroke:#58a57d}.diagram .ground{stroke:#2e6a51;stroke-width:3;fill:none}.flowdot{fill:#16a67b;stroke:white;stroke-width:.7}.flow{opacity:0}.flow.visible{opacity:1}.info-area{padding:14px 17px 16px;border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:11px}.readout{border:1px solid #dfe8ef;border-radius:10px;padding:9px 12px;background:#f8fbfd}.readout b{color:#244d63}.pill{display:inline-block;border:1px solid #cbd6dd;border-radius:40px;padding:2px 9px;font-weight:700;font-size:12px;margin:3px 3px 0 0}.pill.on{background:#e0f3e7;color:#176344;border-color:#9bd5b0}.pill.off{background:#f3f5f7;color:#60707c}.pill.danger{background:#ffe5e2;color:#922d2d;border-color:#f1b3ac}.pill.warning{background:#fff0d9;color:#8e5a13;border-color:#e4c995}.control{padding:12px 15px;border-top:1px solid var(--border);background:#fbfdff}.control .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.control .grid4 button{text-align:center;padding:11px 6px;font-size:13px}.control small{display:block;color:#567084;font-weight:450}.control .grid4 button strong{display:block}.control .aux{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.note{font-size:12px;color:#627383;padding:9px 15px 15px}.detail{padding:13px 16px}.detail h3{margin:0 0 9px;color:#164e6b;font-size:21px}.detail p{margin:7px 0;line-height:1.55}.detail ul{padding-left:19px;margin:6px 0}.detail li{margin:5px 0}.banner{border-radius:9px;background:#e8f3fa;border-left:4px solid #397f9c;padding:9px 11px;font-size:13px}.banner.err{background:#fff0ea;border-color:#cd633d}.banner.ok{background:#e5f4e9;border-color:#4d9d63}.photo-section{margin-top:14px}.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:14px}.photo{border:1px solid #dfe7ed;border-radius:11px;overflow:hidden;min-width:0;background:#fafcfd;display:flex;flex-direction:column}.photo h3{font-size:15px;margin:0;padding:10px 12px;color:#234862;background:white;border-bottom:1px solid #e1e9ee}.img-area{height:225px;position:relative;background:repeating-linear-gradient(45deg,#e9eff3,#e9eff3 12px,#f2f6f8 12px,#f2f6f8 24px);display:flex;align-items:center;justify-content:center;overflow:hidden}.img-area img{width:100%;height:100%;object-fit:contain;display:block;position:relative;z-index:2;background:transparent}.img-fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:25px;font-size:13px;color:#63788a;z-index:1}.photo p{font-size:13px;margin:0;padding:8px 11px;flex:1}.photo .credit{font-size:11px;color:#687d8b;padding:8px 11px 11px;border-top:1px solid #ebf0f3}.credit a,.references a{color:#135f88;text-decoration:underline;text-underline-offset:2px}.references{padding:8px 15px 15px;color:#556c7e;font-size:12px;line-height:1.6;border-top:1px solid var(--border)}.muted{color:#617586}.log{max-height:125px;overflow:auto;list-style:none;padding:0 16px 10px;margin:0}.log li{border-bottom:1px solid #edf2f5;padding:6px 0;font-size:12.5px}.log strong{color:#145c78}.footer{margin-top:15px;padding:11px 4px;color:#718293;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.hidden{display:none!important}@media(max-width:950px){.layout{grid-template-columns:1fr}.photos{grid-template-columns:1fr 1fr}.photo:nth-child(3){grid-column:span 2}}@media(max-width:650px){main{padding:9px}header{padding:14px}.info-area{grid-template-columns:1fr}.control .grid4{grid-template-columns:1fr 1fr}.photos{grid-template-columns:1fr}.photo:nth-child(3){grid-column:1}.img-area{height:230px}.diagram .label{font-size:18px}}
+[hidden]{display:none!important}
+#lab{margin:14px auto;max-width:1290px}
+#types,.step,#motion,.labtop,#keys{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#types{margin-bottom:13px}#types button{font-size:14px}
+.labgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(310px,1fr)}
+.drawing{background:#f8fbfd;min-width:0}
+#machine{width:100%;height:auto;max-height:49vh;display:block}
+.labtop,.step{justify-content:space-between}
+.labtop{padding:14px 18px 2px;color:#365775;font-size:14px}
+#position{background:#dcefeb;color:#085e5c;padding:4px 12px;border-radius:20px;font-weight:bold}
+#keys{justify-content:center;gap:14px;padding:8px;color:#465f72;font-size:13px}
+#keys i{display:inline-block;width:17px;height:5px;border-radius:5px;vertical-align:middle;margin-right:5px}
+#motion{border-top:1px solid #d5e2ed;background:#fff;padding:14px}#swing{background:#00736e;color:white;min-width:105px}#travel{min-width:80px;flex:1;accent-color:#00736e}
+.labinfo{padding:24px;border-left:1px solid #dae5eb;display:flex;flex-direction:column}
+.labinfo small{color:#00736e;font-weight:700;letter-spacing:1px}
+.labinfo h3{font-size:23px;margin:9px 0;color:#153b59;line-height:1.2}
+.labinfo p{font-size:16px;line-height:1.55;margin:6px 0 16px}
+.focus{border-left:3px solid #158782;background:#eff8f7;padding:12px 15px;margin-bottom:16px}.focus b{color:#006460}.focus p{margin-bottom:0}
+.step{margin-top:auto}.labfoot{margin:12px 4px;color:#435c71;font-size:14px}
+@media(max-width:900px){.labgrid{grid-template-columns:1fr}.labinfo{border:0;padding:16px}.labinfo h3{font-size:20px}#types button,#modes button{font-size:13px;padding:6px 9px}#types{gap:5px}#motion{padding:10px}#travel{order:4;flex-basis:100%}#keys,.labtop{font-size:12px;gap:6px}#machine{max-height:none}}
+
+#solid{display:block;width:100%;aspect-ratio:8/5;touch-action:none;cursor:grab}
+#solid:active{cursor:grabbing}
+#cameras{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:10px 4px 8px}
+#cameras button{padding:5px 10px;font-size:13px;font-weight:600}
+#flat{color:#006c67;border-color:#76bbb6}
+#rotatehelp{text-align:center;color:#476275;font-size:13px;padding:6px 6px 0}
+#keys{padding:6px}
+#machine[hidden]{display:none!important}
+@media(max-width:600px){#cameras button{font-size:12px;padding:5px 7px}#types button{font-size:12px}#motion{gap:6px}#motion button{font-size:13px}#rotatehelp{font-size:12px}}
 </style>
 </head>
 <body><main>
-<header><span class="chip">Глава 2 · Анимация 2.5</span><h1>Шинни и линейни разединители. Заземителни ножове</h1><p>ОРУ 110 kV · техническа еднолинейна схема · действителни фотографии · учебни блокировки</p>
-<nav aria-label="Учебни сценарии"><button id="presNormal" onclick="preset('normal')">Нормална работа</button><button id="presOff" onclick="preset('isolated')">Изолиран извод</button><button id="presEarthed" onclick="preset('earthed')">Заземен извод</button><button id="presBackfeed" onclick="preset('backfeed')">Обратно захранване</button></nav>
+<header><span class="chip">Глава 2 · Анимация 2.5</span><h1>Разединители и заземители в подстанциите</h1>
+<nav id="modes"><button aria-pressed="false">3D модели и движение</button><button aria-pressed="false">По предназначение</button><button aria-pressed="false">Поле 110 kV и блокировки</button><button aria-pressed="true">Фотографии</button></nav>
 </header>
+<div id="lab" hidden="">
+<div id="types" aria-label="Избор на апарат"><button aria-pressed="true">Шинен</button><button aria-pressed="false">Линеен</button><button aria-pressed="false">Трансформаторен</button><button aria-pressed="false">Секционен</button><button aria-pressed="false">Обходен</button><button aria-pressed="false">Заземител</button></div>
+<div class="card labgrid">
+<div class="drawing"><div class="labtop"><b id="view">Опростена еднолинейна схема</b><span id="position">Място в схемата</span></div>
+<div id="cameras" hidden=""><button id="home3" hidden="">Начален изглед</button><button id="above" hidden="">Отгоре</button><button id="side3" hidden="">Отпред</button><button id="zout" aria-label="Намали" hidden="">−</button><button id="zin" aria-label="Увеличи" hidden="">+</button><button id="flat">Схема</button></div>
+<canvas id="solid" tabindex="0" width="1280" height="800" aria-label="Шинен разединител" hidden=""></canvas><div id="rotatehelp" hidden="">Завърти с пръст, мишка или стрелките на клавиатурата.</div>
+<svg id="machine" role="img" viewBox="0 0 760 410" xmlns="http://www.w3.org/2000/svg" aria-label="Шинен разединител"><line x1="85" y1="42" x2="665" y2="42" stroke="#217aa2" stroke-width="11" stroke-linecap="round"></line><text x="540" y="26" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#234763">Събирателна шина</text><line x1="310" y1="42" x2="310" y2="65" stroke="#234763" stroke-width="5" stroke-linecap="round"></line><line x1="310" y1="125" x2="310" y2="150" stroke="#234763" stroke-width="5" stroke-linecap="round"></line><line x1="310" y1="190" x2="310" y2="219" stroke="#234763" stroke-width="5" stroke-linecap="round"></line><line x1="310" y1="279" x2="310" y2="310" stroke="#234763" stroke-width="5" stroke-linecap="round"></line><circle cx="310" cy="95" r="48" fill="#fff4df" stroke="#ffdea6" stroke-width="2"></circle><line x1="310" y1="125" x2="310" y2="65" stroke="#c96116" stroke-width="7" stroke-linecap="round"></line><circle cx="310" cy="65" r="6" fill="white" stroke="#c96116" stroke-width="4"></circle><circle cx="310" cy="125" r="6" fill="white" stroke="#c96116" stroke-width="4"></circle><text x="444" y="102" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#c96116">Шинен QS</text><rect x="290" y="150" width="40" height="40" stroke="#234763" fill="white" stroke-width="4"></rect><line x1="298" y1="158" x2="322" y2="182" stroke="#234763" stroke-width="3" stroke-linecap="round"></line><line x1="298" y1="182" x2="322" y2="158" stroke="#234763" stroke-width="3" stroke-linecap="round"></line><text x="250" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#234763">QF</text><line x1="310" y1="279" x2="310" y2="219" stroke="#234763" stroke-width="7" stroke-linecap="round"></line><circle cx="310" cy="219" r="6" fill="white" stroke="#234763" stroke-width="4"></circle><circle cx="310" cy="279" r="6" fill="white" stroke="#234763" stroke-width="4"></circle><text x="444" y="256" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="600" text-anchor="middle" fill="#234763">Линеен QS</text><line x1="310" y1="310" x2="310" y2="374" stroke="#234763" stroke-width="5" stroke-linecap="round"></line><line x1="298" y1="358" x2="310" y2="374" stroke="#234763" stroke-width="5" stroke-linecap="round"></line><line x1="322" y1="358" x2="310" y2="374" stroke="#234763" stroke-width="5" stroke-linecap="round"></line><text x="245" y="374" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#234763">Линия</text></svg>
+<div id="keys"><span><i style="background:#c96116"></i>Избран апарат</span><span><i style="background:#217aa2"></i>Шина</span></div>
+<div id="motion" hidden=""><button id="swing">Отвори</button><button id="again">↻ Повтори</button><input id="travel" aria-label="Ход на механизма от затворено до отворено положение" type="range" min="0" max="1000" value="0"><label><input id="slow" type="checkbox"> Бавно</label></div>
+</div>
+<div class="labinfo"><small id="count">ПРЕДНАЗНАЧЕНИЕ · 1 / 6</small><h3 id="device">Шинен разединител</h3><p id="descr">Свързва присъединението със събирателната шина. При двойна шинна система отделни шинни разединители позволяват избор на шината.</p>
+<div class="focus"><b id="question">Връзка в схемата</b><p id="look">Вижте мястото на QS между шината и прекъсвача QF.</p></div>
+<div class="step"><button id="before" aria-label="Предишен тип">←</button><button id="after">Следващ тип →</button></div></div></div>
+<div class="labfoot"><b>Задвижване.</b> При ръчно задвижване движението се предава чрез лост или манивела. При моторно задвижване електродвигателят задвижва механизма по местна или дистанционна команда. Спомагателните контакти сигнализират крайните положения.</div>
+<div class="labfoot">Показано е движението на един полюс без товар. Цветът на детайлите обозначава конструкцията, а не наличието на напрежение. Триизмерните модели са илюстративни, без точен мащаб, и не задават ред за оперативни превключвания. <a href="https://www.hitachienergy.com/products-and-solutions/disconnectors" target="_blank" rel="noopener">Каталог на конструкциите · Hitachi Energy ↗</a></div>
+</div>
+<div id="old" hidden="">
+<nav aria-label="Учебни сценарии"><button id="presNormal" onclick="preset('normal')">Нормална работа</button><button id="presOff" onclick="preset('isolated')">Изолиран извод</button><button id="presEarthed" onclick="preset('earthed')">Заземен извод</button><button id="presBackfeed" onclick="preset('backfeed')">Обратно захранване</button></nav>
+
 <div class="layout">
 <section class="card"><h2>Еднолинейна схема на поле 110 kV · натисни върху апарат</h2><div class="sld">
 <svg id="scheme" class="diagram" viewBox="0 0 1050 620" role="img" aria-label="Учебна еднолинейна схема на извод ОРУ 110 киловолта с шинен разединител, прекъсвач, линеен разединител и заземителен нож">
-<rect x="12" y="12" width="1026" height="595" rx="8" fill="#fff" stroke="#d7e3ea"/>
+<rect x="12" y="12" width="1026" height="595" rx="8" fill="#fff" stroke="#d7e3ea"></rect>
 <text class="label" x="44" y="58">Шинна система 110 kV</text><text class="tiny" x="727" y="58">Примерно поле ОРУ 110 kV</text>
-<path class="wire busbar" d="M50 95 H995"/><path class="wire" d="M435 95 V155"/>
+<path class="wire busbar" d="M50 95 H995"></path><path class="wire" d="M435 95 V155"></path>
 <!-- BUS DISCONNECTOR -->
-<g class="ap" id="apBus" tabindex="0" role="button" aria-label="Шинен разединител" onclick="deviceClick('qsBus')" onkeydown="keyDevice(event,'qsBus')"><rect class="hit" x="372" y="151" width="132" height="91" rx="9"/><circle cx="435" cy="163" r="5" fill="#172b3b"/><circle cx="435" cy="228" r="5" fill="#172b3b"/><line id="bladeBus" x1="435" y1="228" x2="435" y2="163" stroke="#20272c" stroke-width="5" stroke-linecap="round"/><text class="label" x="540" y="190">QS1 · шинен</text><text class="tiny" x="540" y="214">разединител</text></g>
-<path class="wire" d="M435 234 V268"/>
+<g class="ap active" id="apBus" tabindex="0" role="button" aria-label="Шинен разединител" onclick="deviceClick('qsBus')" onkeydown="keyDevice(event,'qsBus')"><rect class="hit" x="372" y="151" width="132" height="91" rx="9"></rect><circle cx="435" cy="163" r="5" fill="#172b3b"></circle><circle cx="435" cy="228" r="5" fill="#172b3b"></circle><line id="bladeBus" x1="435" y1="228" x2="435" y2="163" stroke="#20272c" stroke-width="5" stroke-linecap="round"></line><text class="label" x="540" y="190">QS1 · шинен</text><text class="tiny" x="540" y="214">разединител</text></g>
+<path class="wire" d="M435 234 V268"></path>
 <!-- CB -->
-<g class="ap" id="apQf" tabindex="0" role="button" aria-label="Прекъсвач на полето" onclick="deviceClick('qf')" onkeydown="keyDevice(event,'qf')"><rect class="hit" x="378" y="260" width="116" height="77" rx="9"/><rect id="breakerSymbol" x="420" y="280" width="30" height="36" rx="2" fill="#e2f1e8" stroke="#25303b" stroke-width="4"/><path class="wire" d="M435 268 V280 M435 316 V345"/><text class="label" x="540" y="300">QF · прекъсвач</text><text class="tiny" x="540" y="326">прекъсва товарни и аварийни токове</text></g>
+<g class="ap" id="apQf" tabindex="0" role="button" aria-label="Прекъсвач на полето" onclick="deviceClick('qf')" onkeydown="keyDevice(event,'qf')"><rect class="hit" x="378" y="260" width="116" height="77" rx="9"></rect><rect id="breakerSymbol" x="420" y="280" width="30" height="36" rx="2" fill="#dcefe4" stroke="#25303b" stroke-width="4"></rect><path class="wire" d="M435 268 V280 M435 316 V345"></path><text class="label" x="540" y="300">QF · прекъсвач</text><text class="tiny" x="540" y="326">прекъсва товарни и аварийни токове</text></g>
 <!-- LINE ISOLATOR -->
-<g class="ap" id="apLine" tabindex="0" role="button" aria-label="Линеен разединител" onclick="deviceClick('qsLine')" onkeydown="keyDevice(event,'qsLine')"><rect class="hit" x="374" y="342" width="127" height="100" rx="9"/><circle cx="435" cy="357" r="5" fill="#172b3b"/><circle cx="435" cy="430" r="5" fill="#172b3b"/><line id="bladeLine" x1="435" y1="430" x2="435" y2="357" stroke="#20272c" stroke-width="5" stroke-linecap="round"/><text class="label" x="540" y="387">QS2 · линеен</text><text class="tiny" x="540" y="410">разединител</text></g>
-<path class="wire" d="M435 437 V482 H932"/><text class="label" x="736" y="467">Електропровод 110 kV</text><path d="M935 482 h31" stroke="#20272c" stroke-width="4"/><path d="M958 468 l14 14 -14 14" fill="none" stroke="#20272c" stroke-width="3"/>
+<g class="ap" id="apLine" tabindex="0" role="button" aria-label="Линеен разединител" onclick="deviceClick('qsLine')" onkeydown="keyDevice(event,'qsLine')"><rect class="hit" x="374" y="342" width="127" height="100" rx="9"></rect><circle cx="435" cy="357" r="5" fill="#172b3b"></circle><circle cx="435" cy="430" r="5" fill="#172b3b"></circle><line id="bladeLine" x1="435" y1="430" x2="435" y2="357" stroke="#20272c" stroke-width="5" stroke-linecap="round"></line><text class="label" x="540" y="387">QS2 · линеен</text><text class="tiny" x="540" y="410">разединител</text></g>
+<path class="wire" d="M435 437 V482 H932"></path><text class="label" x="736" y="467">Електропровод 110 kV</text><path d="M935 482 h31" stroke="#20272c" stroke-width="4"></path><path d="M958 468 l14 14 -14 14" fill="none" stroke="#20272c" stroke-width="3"></path>
 <!-- earth switch -->
-<path class="wire" d="M700 482 V511"/>
-<g class="ap" id="apEarth" tabindex="0" role="button" aria-label="Заземителен нож" onclick="deviceClick('earth')" onkeydown="keyDevice(event,'earth')"><rect class="hit" x="640" y="509" width="130" height="91" rx="9"/><circle cx="700" cy="518" r="5" fill="#1f473f"/><circle cx="700" cy="573" r="5" fill="#1f473f"/><line id="bladeEarth" x1="700" y1="573" x2="724" y2="528" stroke="#246b4d" stroke-width="5" stroke-linecap="round"/><text class="label" x="786" y="548">QE · заземител</text><text class="tiny" x="786" y="572">нож към земя</text></g>
-<path class="ground" d="M700 580 v8 m-19 0 h38 m-31 6 h24 m-18 6 h12"/>
+<path class="wire" d="M700 482 V511"></path>
+<g class="ap" id="apEarth" tabindex="0" role="button" aria-label="Заземителен нож" onclick="deviceClick('earth')" onkeydown="keyDevice(event,'earth')"><rect class="hit" x="640" y="509" width="130" height="91" rx="9"></rect><circle cx="700" cy="518" r="5" fill="#1f473f"></circle><circle cx="700" cy="573" r="5" fill="#1f473f"></circle><line id="bladeEarth" x1="700" y1="573" x2="730" y2="545" stroke="#246b4d" stroke-width="5" stroke-linecap="round"></line><text class="label" x="786" y="548">QE · заземител</text><text class="tiny" x="786" y="572">нож към земя</text></g>
+<path class="ground" d="M700 580 v8 m-19 0 h38 m-31 6 h24 m-18 6 h12"></path>
 <!-- flow illustrations -->
-<g class="flow" id="flowBus"><circle class="flowdot" r="6"><animateMotion dur="2.7s" path="M70 95 H429" repeatCount="indefinite"/></circle></g>
-<g class="flow" id="flowIn"><circle class="flowdot" r="6"><animateMotion dur="2.4s" path="M435 95 V275" repeatCount="indefinite"/></circle></g>
-<g class="flow" id="flowMid"><circle class="flowdot" r="6"><animateMotion dur="1.6s" path="M435 318 V435" repeatCount="indefinite"/></circle></g>
-<g class="flow" id="flowLine"><circle class="flowdot" r="6"><animateMotion dur="3.0s" path="M435 482 H929" repeatCount="indefinite"/></circle></g>
-<g class="flow" id="flowReturn"><circle class="flowdot" r="6" fill="#df9e49"><animateMotion dur="2.7s" path="M932 482 H715" repeatCount="indefinite"/></circle></g>
-<rect id="lineVoltage" x="38" y="521" width="316" height="66" rx="8" fill="#f2f7fa" stroke="#dce6ec"/>
-<text class="tiny" x="57" y="549" id="lineStatus">Извод: под напрежение</text><text class="tiny" x="57" y="572" id="voltageSource">Захранване: местно</text>
+<g class="flow visible" id="flowBus"><circle class="flowdot" r="6"><animatemotion dur="2.7s" path="M70 95 H429" repeatCount="indefinite"></animatemotion></circle></g>
+<g class="flow visible" id="flowIn"><circle class="flowdot" r="6"><animatemotion dur="2.4s" path="M435 95 V275" repeatCount="indefinite"></animatemotion></circle></g>
+<g class="flow visible" id="flowMid"><circle class="flowdot" r="6"><animatemotion dur="1.6s" path="M435 318 V435" repeatCount="indefinite"></animatemotion></circle></g>
+<g class="flow visible" id="flowLine"><circle class="flowdot" r="6"><animatemotion dur="3.0s" path="M435 482 H929" repeatCount="indefinite"></animatemotion></circle></g>
+<g class="flow" id="flowReturn"><circle class="flowdot" r="6" fill="#df9e49"><animatemotion dur="2.7s" path="M932 482 H715" repeatCount="indefinite"></animatemotion></circle></g>
+<rect id="lineVoltage" x="38" y="521" width="316" height="66" rx="8" fill="#fff0dd" stroke="#dce6ec"></rect>
+<text class="tiny" x="57" y="549" id="lineStatus">Линия 110 kV: ПОД НАПРЕЖЕНИЕ</text><text class="tiny" x="57" y="572" id="voltageSource">Източник: от шините</text>
 </svg></div>
-<div class="info-area"><div class="readout"><b>Състояние на апаратите</b><div id="stateBadges"></div></div><div class="readout"><b>Наблюдавани величини</b><div class="muted" id="sensor">Положение QS1/QF/QS2/QE, наличие на напрежение, разрешения и блокировки.</div></div></div>
-<div class="control"><div class="grid4"><button id="bQf" onclick="toggle('qf')"><strong>QF</strong><small>прекъсвач</small></button><button id="bBus" onclick="toggle('qsBus')"><strong>QS1</strong><small>шинен</small></button><button id="bLine" onclick="toggle('qsLine')"><strong>QS2</strong><small>линеен</small></button><button id="bEarth" onclick="toggle('earth')"><strong>QE</strong><small>заземителен</small></button></div><div class="aux"><button id="bBusSupply" onclick="toggle('busSupply')">Шина ВН: вкл./изкл.</button><button id="bBackfeed" onclick="toggle('backfeed')">Друг източник: изкл.</button><button id="bVerify" onclick="verifyVoltage()">Учебна проверка за отсъствие на напрежение</button><button onclick="reset()">Възстанови схемата</button></div></div>
+<div class="info-area"><div class="readout"><b>Състояние на апаратите</b><div id="stateBadges"><span class="pill on">QS1: ВКЛ.</span><span class="pill on">QF: ВКЛ.</span><span class="pill on">QS2: ВКЛ.</span><span class="pill off">QE: ИЗКЛ.</span><span class="pill on">Шина: ВКЛ.</span><span class="pill off">Обратно захранване: ИЗКЛ.</span></div></div><div class="readout"><b>Наблюдавани величини</b><div class="muted" id="sensor">Положение QS1/QF/QS2/QE, наличие на напрежение, разрешения и блокировки.</div></div></div>
+<div class="control"><div class="grid4"><button id="bQf" onclick="toggle('qf')"><strong>QF ●</strong><small>прекъсвач</small></button><button id="bBus" onclick="toggle('qsBus')"><strong>QS1 ●</strong><small>шинен</small></button><button id="bLine" onclick="toggle('qsLine')"><strong>QS2 ●</strong><small>линеен</small></button><button id="bEarth" onclick="toggle('earth')"><strong>QE ○</strong><small>заземителен</small></button></div><div class="aux"><button id="bBusSupply" onclick="toggle('busSupply')">Шина 110 kV: под напрежение</button><button id="bBackfeed" onclick="toggle('backfeed')">Друг източник: изключен</button><button id="bVerify" onclick="verifyVoltage()">Учебна проверка за отсъствие на напрежение</button><button onclick="reset()">Възстанови схемата</button></div></div>
 <div class="note">Стрелките показват условен поток на мощност, а не движение на отделни заряди. Блокировките са принципни — не са алгоритъм за оперативни превключвания или допускане до работа.</div>
 </section>
-<aside><section class="card"><h2>Предназначение, контрол и технически коментар</h2><div class="detail"><h3 id="infoTitle">Шинен разединител QS1</h3><div id="infoText"></div><div id="feedback" class="banner">Натисни символ или бутон за управление.</div></div></section><section class="card" style="margin-top:14px"><h2>Учебен журнал на събитията</h2><ul class="log" id="events"></ul></section></aside>
+<aside><section class="card"><h2>Предназначение, контрол и технически коментар</h2><div class="detail"><h3 id="infoTitle">QS1 · шинен разединител</h3><div id="infoText"><p><b>Предназначение:</b> Свързва полето с шинната система. Осигурява изолационно разделяне, но не е предназначен за изключване на товарен ток или ток на късо съединение.</p><p><b>Контролирани величини:</b> Положение „включен/изключен“, състояние на привода, блокировки и съединения.</p><p><b>Възможни повреди:</b> Непълно включване, загряване на контактите, повреда на изолацията и неразрешена операция под ток.</p><p><b>Състояние в модела:</b> включен.</p></div><div id="feedback" class="banner">Натисни символ или бутон за управление.</div></div></section><section class="card" style="margin-top:14px"><h2>Учебен журнал на събитията</h2><ul class="log" id="events"><li style="color: rgb(40, 71, 90);"><strong>08:53:19</strong> · Отворена е Анимация 2.5. Избрана е нормална работа.</li></ul></section></aside>
 </div>
-<section class="card photo-section"><h2>Действителни фотографии — разединители и заземителни устройства</h2>
+</div><section id="pics" class="card photo-section"><h2>Действителни фотографии — разединители и заземителни устройства</h2>
 <div class="photos">
-<article class="photo"><h3>Шинен разединител · представителен тип</h3><div class="img-area"><div class="img-fallback">Снимка: 110 kV разединител в ОРУ.<br>При липса на интернет използвай линка към оригинала.</div><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/TrennschalterGeschlossen.jpg" alt="Реална фотография на затворен разединител 110 kV" onerror="this.style.display='none'"></div><p>Реален разединител 110 kV в затворено положение. Функцията „шинен“ зависи от електрическото му място, а не само от външния вид.</p><div class="credit">Elg · <a href="https://commons.wikimedia.org/wiki/File:TrennschalterGeschlossen.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div></article>
-<article class="photo"><h3>Линеен разединител · 110 kV</h3><div class="img-area"><div class="img-fallback">Снимка на разединител от 110 kV линеен извод.<br>При липса на интернет използвай линка към оригинала.</div><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/DB_Unterwerk_G%C3%BCsen%2C_Trenner.jpg" alt="Реална фотография на линеен разединител 110 kV в подстанция Güsen" onerror="this.style.display='none'"></div><p>Документирано присъединение 110 kV. Линейният разединител осигурява изолационно разделяне на присъединението към линията.</p><div class="credit">Georgfotoart · <a href="https://commons.wikimedia.org/wiki/File:DB_Unterwerk_G%C3%BCsen,_Trenner.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></div></article>
-<article class="photo"><h3>Разединител тип РНДЗ · снимка 110 kV</h3><div class="img-area"><div class="img-fallback">Реална фотография на апарат тип РНДЗ 110 kV.<br>Заземителният нож е обяснен чрез схемата.</div><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/RNDZ-1-110.jpg" alt="Реален разединител 110 kV тип РНДЗ" onerror="this.style.display='none'"></div><p>Реален разединител от серия РНДЗ. Тук се използва за конструктивен пример; действието на заземителния нож е показано отделно в еднолинейната схема.</p><div class="credit">Buryka · <a href="https://commons.wikimedia.org/wiki/File:RNDZ-1-110.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div></article>
-</div><div class="references">Технически източници: <a href="https://www.siemens.com" target="_blank" rel="noopener">Siemens</a>, <a href="https://www.iec.ch" target="_blank" rel="noopener">IEC 62271-102 (разединители и заземители)</a>. Снимките са илюстративни, от различни обекти, не от една конкретна подстанция. Непроменените фотографии се показват с обозначено авторство и собствен лиценз; авторското право върху анимацията не отменя тези лицензи.</div></section>
+<article class="photo"><h3>Шинен разединител · представителен тип</h3><div class="img-area"><div class="img-fallback">Снимка: 110 kV разединител в ОРУ.<br>При липса на интернет използвай линка към оригинала.</div><img loading="lazy" src="./index_files/TrennschalterGeschlossen.jpg" alt="Реална фотография на затворен разединител 110 kV" onerror="this.style.display='none'"></div><p>Реален разединител 110 kV в затворено положение. Функцията „шинен“ зависи от електрическото му място, а не само от външния вид.</p><div class="credit">Elg · <a href="https://commons.wikimedia.org/wiki/File:TrennschalterGeschlossen.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div></article>
+<article class="photo"><h3>Линеен разединител · 110 kV</h3><div class="img-area"><div class="img-fallback">Снимка на разединител от 110 kV линеен извод.<br>При липса на интернет използвай линка към оригинала.</div><img loading="lazy" src="./index_files/DB_Unterwerk_Güsen,_Trenner.jpg" alt="Реална фотография на линеен разединител 110 kV в подстанция Güsen" onerror="this.style.display='none'"></div><p>Документирано присъединение 110 kV. Линейният разединител осигурява изолационно разделяне на присъединението към линията.</p><div class="credit">Georgfotoart · <a href="https://commons.wikimedia.org/wiki/File:DB_Unterwerk_G%C3%BCsen,_Trenner.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></div></article>
+<article class="photo"><h3>Разединител тип РНДЗ · снимка 110 kV</h3><div class="img-area"><div class="img-fallback">Реална фотография на апарат тип РНДЗ 110 kV.<br>Заземителният нож е обяснен чрез схемата.</div><img loading="lazy" src="./index_files/RNDZ-1-110.jpg" alt="Реален разединител 110 kV тип РНДЗ" onerror="this.style.display='none'"></div><p>Реален разединител от серия РНДЗ. Тук се използва за конструктивен пример; действието на заземителния нож е показано отделно в еднолинейната схема.</p><div class="credit">Buryka · <a href="https://commons.wikimedia.org/wiki/File:RNDZ-1-110.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div></article>
+</div><div class="references">Технически източници: <a href="https://www.siemens.com/" target="_blank" rel="noopener">Siemens</a>, <a href="https://webstore.iec.ch/en/publication/27712" target="_blank" rel="noopener">IEC 62271-102 (разединители и заземители)</a>. Снимките са илюстративни, от различни обекти, не от една конкретна подстанция. Непроменените фотографии се показват с обозначено авторство и собствен лиценз; авторското право върху анимацията не отменя тези лицензи.</div></section>
 <div class="footer"><span>Учебна симулация · реалните превключвания се извършват само по действащите инструкции и нареждания, след необходимите мерки за безопасност</span><span>© 2026 доцент д-р инж. Величко Атанасов · Интерактивни учебни материали</span></div>
 </main>
 <script>
@@ -112,4 +161,183 @@ function preset(v){const variants={normal:{qsBus:true,qf:true,qsLine:true,earth:
 function reset(){S={...initial};render();flash('Възстановена е нормалната учебна схема.')}
 render();log('Отворена е Анимация 2.5. Избрана е нормална работа.');
 document.getElementById('scheme').addEventListener('contextmenu',e=>e.preventDefault());
+</script><script>(()=>{
+const el=id=>document.getElementById(id),ink='#234763',orange='#c96116',blue='#217aa2',green='#00806f',grey='#8199ab';
+const mech=[
+['Централно прекъсване','Хоризонтален разединител с централно прекъсване','Двете контактни рамена се завъртат заедно с опорните изолатори. В затворено положение контактите се срещат в средата между двете колони.','Проследете краищата на рамената. Между тях се образува една изолационна междина.'],
+['Двойно прекъсване','Хоризонтален разединител с двойно прекъсване','Двата крайни контакта са неподвижни. Средната колона завърта общ контактен нож, който свързва двата извода.','Двата края на ножа се отделят едновременно. В един полюс се образуват две последователни изолационни междини.'],
+['Странично отваряне','Разединител със странично отваряне','Един подвижен нож се завърта в хоризонтална равнина около оста на опорната колона. Другият контакт е неподвижен.','Свободният край описва дъга. За движението му е необходимо свободно пространство встрани от апарата.'],
+['Хоризонтален колянен','Хоризонтален колянен разединител','Подвижният токовод се състои от две рамена, свързани с шарнир. При отваряне рамената се сгъват в хоризонтална равнина.','Сравнете страничния ход на шарнира с траекторията на целия нож при странично отваряне.'],
+['Вертикално отваряне','Разединител с вертикално отваряне','Контактният нож се повдига около хоризонтална ос и се отделя от неподвижния контакт върху съседния изолатор.','При отваряне ножът заема пространство над апарата. Вижте от коя страна остава шарнирът.'],
+['Пантографен','Пантографен разединител','Две двойки шарнирно свързани рамена повдигат контактната глава до неподвижния контакт на горната шина. При отваряне механизмът се сгъва надолу.','Проследете вертикалния ход на контактната глава. Подвижната система свързва тоководи на различни нива.'],
+['Полупантографен','Полупантографен разединител','Една шарнирна система от две рамена свързва долния извод с горния контакт. При отваряне коляното се измества встрани и контактната глава се спуска.','Сравнете единичната шарнирна система с двете симетрични страни на пантографа.'],
+['Заземителен нож','Заземител с въртящ се нож','Заземителят свързва отделена и проверена за отсъствие на напрежение част от уредбата със заземителната инсталация. Показан е самостоятелен механизъм.','Долният край е свързан със земя. Вградените заземители могат да бъдат от едната или от двете страни на разединителя.']
+];
+const fn=[
+['Шинен','Шинен разединител','Свързва присъединението със събирателната шина. При двойна шинна система отделни шинни разединители позволяват избор на шината.','Вижте мястото на QS между шината и прекъсвача QF.'],
+['Линеен','Линеен разединител','Отделя присъединението откъм въздушната или кабелната линия.','Отвореният линеен разединител не изключва възможността за захранване от другия край на линията.'],
+['Трансформаторен','Трансформаторен разединител','Отделя силовия трансформатор от уредбата на съответната страна на напрежение.','Проследете връзката от разединителя QS до символа на трансформатора T. Другите намотки могат да имат отделни източници на захранване.'],
+['Секционен','Секционен разединител','Свързва или разделя две секции на една шинна система при допустим за апарата режим. Показана е опростена схема без секционен прекъсвач.','Двете секции са част от една шинна система. Разединителят не поема функцията на секционен прекъсвач.'],
+['Обходен','Обходен разединител','Свързва линейното присъединение с обходната шина. Обходният прекъсвач може да замества прекъсвача на извода при предвидена за това схема.','Проследете паралелния клон през обходния прекъсвач QFо. На схемата е показано нормално положение с отворен обходен разединител.'],
+['Заземител','Заземител на линията','Свързва линейната страна със заземителната инсталация. Той има различна функция от разединителя.','Обърнете внимание към коя страна на линейния разединител е присъединен заземителят QE. Положението на ножа само по себе си не удостоверява безопасност.']
+];
+let mode=0,n=0,t=0,frame=0,target=1;
+const L=(x,y,u,v,c=ink,w=5)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>',
+C=(x,y,r,c=ink,f='white',w=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>',
+T=(x,y,s,c=ink,z=19)=>'<text x="'+x+'" y="'+y+'" font-family="DejaVu Sans,Arial,sans-serif" font-size="'+z+'" font-weight="600" text-anchor="middle" fill="'+c+'">'+s+'</text>';
+function ground(x,y){return L(x,y,x,y+30,green)+[32,21,10].map((w,j)=>L(x-w,y+30+j*10,x+w,y+30+j*10,green,4)).join('')}
+function draw(n,t){
+let s='',a=t*Math.PI/2,d=Math.cos(a),e=Math.sin(a);
+function arm(x,y,u,v,col=orange){s+=L(x,y,u,v,col,14)+L(x,y-2,u,v-2,'#ffffff70',3)+C(u,v,7,col,'#fff3d4',4)}
+function pin(x,y){s+=C(x,y,10,ink,'#fff')+C(x,y,3,ink,ink)}
+function base(x,y){s+=L(x,y,x,355,'#6589a0',23);for(let m=338;m>y+8;m-=13)s+=L(x-23,m,x+23,m,ink,6);s+=L(x-38,359,x+38,359,grey,11)+L(x-24,y,x+24,y,ink,12)}
+function post(x,y){s+=C(x,y,36,grey,'#e1ebf2',3)+C(x,y,26,ink,'#f5f8fa',3)+C(x,y,15,blue,blue)}
+if(n<4){
+let l=[220,223,258,210][n],r=760-l,y=n<2?205:325;
+s+=L(52,y,l,y,blue,9)+L(r,y,708,y,blue,9)+T(99,y-24,'Извод 1')+T(660,y-24,'Извод 2');
+post(l,y);post(r,y);
+if(n===0){arm(l,y,l+160*d,y-160*e);arm(r,y,r-160*d,y+160*e);pin(l,y);pin(r,y)}
+if(n===1){post(380,y);arm(380-157*d,y+157*e,380+157*d,y-157*e);pin(380,y)}
+if(n===2){arm(l,y,l+244*d,y-244*e);pin(l,y)}
+if(n===3){let x=l+170*Math.cos(a*.94),v=y-170*Math.sin(a*.94);arm(l,y,x,v);arm(x,v,2*x-l,y);pin(l,y);pin(x,v)}
+}else{
+s+=L(60,369,700,369,'#c4d4df',4);
+if(n===4){base(250,298);base(510,298);s+=L(65,298,250,298,blue,8)+L(510,298,695,298,blue,8);arm(250,298,250+260*d,298-260*e);pin(250,298)}
+if(n===5||n===6){let h=220-172*t,w=Math.sqrt(126**2-h*h/4),y=282;
+base(380,y);s+=L(112,42,648,42,blue,11)+L(380,42,380,62,blue,12)+L(92,y,380,y,blue,8)+T(535,29,'Горна шина')+T(165,264,'Долен извод');
+for(let sign of n===5?[-1,1]:[1]){let x=380+sign*w;arm(380,y,x,y-h/2);arm(x,y-h/2,380,y-h);pin(x,y-h/2)}pin(380,y);s+=L(360,y-h,400,y-h,orange,10)}
+if(n===7){s+=L(104,65,652,65,blue,10)+L(380,65,380,87,blue,12)+ground(380,310)+T(385,39,'Линейна страна')+T(259,351,'Земя',green);arm(380,310,380+223*e,310-223*d,green);pin(380,310)}
+}return s}
+function diagram(i){
+let s='',x=310;
+function qs(y,k,name,closed=true){let c=i===k?orange:ink;if(i===k)s+=C(x,y,48,'#ffdea6','#fff4df',2);
+s+=L(x,y+30,x+(closed?0:45),y+(closed?-30:-18),c,7)+C(x,y-30,6,c)+C(x,y+30,6,c)+T(x+134,y+7,name,c,21)}
+function cb(u,y,label){s+='<rect x="'+(u-20)+'" y="'+(y-20)+'" width="40" height="40" stroke="'+ink+'" fill="white" stroke-width="4"/>'+L(u-12,y-12,u+12,y+12,ink,3)+L(u-12,y+12,u+12,y-12,ink,3)+T(u-60,y+7,label)}
+if(i===3){return L(70,206,339,206,blue,11)+L(421,206,690,206,blue,11)+C(380,206,59,'#ffdea6','#fff4df',2)+L(339,206,421,206,orange,8)+C(339,206,6,orange)+C(421,206,6,orange)+T(185,173,'I секция')+T(575,173,'II секция')+T(380,307,'Секционен QS',orange,23)}
+if(i===4){s+=L(92,54,660,54,blue,11)+T(376,32,'Работна шина')+L(190,54,190,290)+L(190,290,562,290)+L(190,290,190,365)+T(190,394,'Линия')+L(562,54,562,162)+L(453,162,692,162,blue,10)+T(410,143,'Обходна шина')+L(562,162,562,195)+L(562,255,562,290);cb(190,168,'QF');cb(562,91,'QFо');x=562;qs(225,4,'QSо',false);return s}
+s+=L(85,42,665,42,blue,11)+T(540,26,'Събирателна шина')+L(x,42,x,65)+L(x,125,x,150)+L(x,190,x,219)+L(x,279,x,310);
+qs(95,0,'Шинен QS');cb(x,170,'QF');qs(249,i===2?2:1,i===2?'QS към T':'Линеен QS',i!==5);
+if(i===2)s+=C(x,332,22,ink,'none')+C(x,361,22,ink,'none')+T(x+85,352,'T');
+else s+=L(x,310,x,374)+L(x-12,358,x,374)+L(x+12,358,x,374)+T(x-65,374,'Линия');
+if(i===5)s+=L(x,307,503,307)+C(536,307,45,'#ffdea6','#fff4df',2)+L(503,307,569,307,orange,7)+C(503,307,5,orange)+C(569,307,5,orange)+L(569,307,635,307,green)+ground(635,307)+T(535,382,'QE',orange);
+return s}
+function model(k,u,yaw,elev,zoom,W,H,buf){
+const cs=Math.cos,sn=Math.sin,pi=Math.PI,add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,f)=>a.map(x=>x*f),sub=(a,b)=>add(a,mul(b,-1)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>mul(a,1/(Math.sqrt(dot(a,a))||1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const metal=0x9caebb,al=0xc9d5df,dark=0x3c5264,cer=0x59322b,cu=0xe08d45,bronze=0xad5a24,green=0x15967e;
+const F=[sn(yaw)*cs(elev),sn(elev),cs(yaw)*cs(elev)],R=[cs(yaw),0,-sn(yaw)],U=cross(F,R),sun=unit([-.45,.85,.58]),half=unit(add(sun,F)),pix=new Uint32Array(buf.buffer),zbuf=new Float32Array(W*H).fill(-100);
+const pack=(r,g,b)=>0xff000000|(Math.min(255,b)<<16)|(Math.min(255,g)<<8)|Math.min(255,r);
+let m=k<4?2.16:k===4?1.52:0,top=3.12;
+let origin=[0,k<2?1.97:k<4?2.16:k===4?3.12:k===7?1.75:2.9,k===2||k===3?-1.6:0];
+const scale=zoom*Math.min(W/(k<4?8.15:7.8),H/(k<2?6.1:k<4?7.2:k===7?5.2:7.3));
+function project(a){let p=sub(a,origin);return [W*.5+scale*dot(p,R),H*.5-scale*dot(p,U),dot(p,F)]}
+for(let j=0;j<H;j++){let v=218+26*j/H;pix.fill(pack(v,v+9,v+15),j*W,(j+1)*W)}
+function shadow(x,z,rx,rz,amount){
+let [a,b]=project([x,0,z]);rx*=scale;rz*=scale;
+for(let j=Math.max(0,Math.floor(b-rz));j<Math.min(H,b+rz);j++)for(let i=Math.max(0,Math.floor(a-rx));i<Math.min(W,a+rx);i++){let l=(i-a)**2/(rx*rx)+(j-b)**2/(rz*rz);if(l<1){let id=i+j*W,c=pix[id],f=1-amount*(1-l)**2;pix[id]=pack((c&255)*f,(c>>8&255)*f,(c>>16&255)*f)}}}
+shadow(0,0,m+2,.65,.16);
+function tri(A,B,C,color){
+let [x,y,z]=A,dx=B[0]-x,dy=B[1]-y,dz=B[2]-z,ex=C[0]-x,ey=C[1]-y,ez=C[2]-z,D=dx*ey-dy*ex;
+if(Math.abs(D)<.001)return;
+let x0=Math.max(0,Math.ceil(Math.min(x,B[0],C[0]))),x1=Math.min(W-1,Math.floor(Math.max(x,B[0],C[0]))),y0=Math.max(0,Math.ceil(Math.min(y,B[1],C[1]))),y1=Math.min(H-1,Math.floor(Math.max(y,B[1],C[1])));
+for(let j=y0;j<=y1;j++){let p=((x0-x)*ey-(j-y)*ex)/D,q=((j-y)*dx-(x0-x)*dy)/D;
+for(let i=x0;i<=x1;i++,p+=ey/D,q-=dy/D){if(p<-.00001||q<-.00001||p+q>1.00001)continue;let id=j*W+i,h=z+p*dz+q*ez;if(h>zbuf[id]){pix[id]=color;zbuf[id]=h}}}}
+function shade(n,c){let spec=Math.pow(Math.max(0,dot(n,half)),28)*112;let f=.48+.57*Math.max(0,dot(n,sun))+.13*n[1]+.12*(1-Math.abs(dot(n,F)));return pack((c>>16)*f+spec,(c>>8&255)*f+spec,(c&255)*f+spec)}
+function rod(A,B,r,c,N=16,r2=r){
+let axis=sub(B,A),length=Math.sqrt(dot(axis,axis)),Z=unit(axis),X=unit(cross(Z,Math.abs(Z[1])<.96?[0,1,0]:[1,0,0])),Y=cross(Z,X),a=project(A),b=project(B),P,Q,last,h=dot(Z,F)>0,cap=shade(h?Z:mul(Z,-1),c);
+for(let j=0;j<=N;j++){
+let phi=(j+(N===4?.5:0))*2*pi/N,v=add(mul(X,cs(phi)),mul(Y,sn(phi))),p=project(add(A,mul(v,r))),q=project(add(B,mul(v,r2)));
+if(j){let norm=unit(add(unit(add(last,v)),mul(Z,(r-r2)/length)));if(dot(norm,F)>0){let color=shade(norm,c);tri(P,p,q,color);tri(P,q,Q,color)}if(h)tri(b,q,Q,cap);else tri(a,P,p,cap)}
+P=p;Q=q;last=v}}
+function box(x,y,z,w,h,d,c){
+for(let i=0;i<3;i++){let size=[w,h,d],j=(i+1)%3,l=(i+2)%3,N=[0,0,0];N[i]=F[i]<0?-1:1;
+let points=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([p,q])=>{let v=[x,y,z];v[i]+=N[i]*size[i]/2;v[j]+=p*size[j]/2;v[l]+=q*size[l]/2;return project(v)}),color=shade(N,c);tri(points[0],points[1],points[2],color);tri(points[2],points[3],points[0],color)}}
+function vert(x,y,z,h,r,c,r2=r,N=20){rod([x,y,z],[x,y+h,z],r,c,N,r2)}
+function mount(x,post=true){
+shadow(x,0,1.05,.32,.38);box(x,.09,0,.92,.18,.84,0xaab3b8);box(x,.2,0,.69,.07,.63,dark);
+for(let a of [-1,1])for(let b of [-1,1])vert(x+a*.27,.22,b*.24,.08,.048,al,.048,6);
+box(x,.54,0,.28,.62,.27,metal);box(x,.54,.144,.20,.57,.02,dark);box(x,.86,0,.55,.09,.55,al);
+if(!post)return;
+vert(x,.94,0,.15,.25,dark);vert(x,1.09,0,.1,.215,al);
+vert(x,1.18,0,1.63,.133,cer);
+for(let i=0;i<14;i++){let y=1.19+i*.115,r=i%2?.227:.256;vert(x,y,0,.027,r*.95,0x38211e,r);vert(x,y+.027,0,.061,r,cer,.138)}
+vert(x,2.8,0,.115,.185,metal);vert(x,2.91,0,.07,.223,dark);box(x,3,0,.43,.075,.36,al);
+for(let a of [-1,1])for(let b of [-1,1])vert(x+a*.157,3.04,b*.12,.04,.031,dark,.031,6)}
+function end(x,sign){
+rod([x,2.95,0],[x+sign*.99,2.95,0],.061,metal);
+box(x+sign*.37,2.95,0,.37,.135,.21,al);
+for(let j of [.25,.46])vert(x+sign*j,3,0,.07,.044,dark,.044,6)}
+function joint(P){let [x,y,z]=P;rod([x,y,z-.165],[x,y,z+.165],.125,dark);rod([x,y,z-.18],[x,y,z+.18],.082,cu);rod([x,y,z-.195],[x,y,z+.195],.046,al,6)}
+function blade(A,B,tip=true){
+let v=sub(B,A),p=add(A,mul(v,.84));rod(A,p,.094,al);rod(p,B,.071,tip?cu:al);for(let f of [.13,.79])rod(add(A,mul(v,f)),add(A,mul(v,f+.048)),.106,dark)}
+function socket(x){box(x,top,0,.23,.17,.23,bronze);box(x,top+.085,0,.28,.046,.24,cu)}
+let a=u*pi/2,d=cs(a),e=sn(a),L=[-m,top,0],T=[m,top,0];
+if(m){mount(-m);mount(m);if(k===1)mount(0);end(-m,-1);end(m,1);
+for(let z of [-.16,.16])box(0,.94,z,2*m+.68,.155,.095,metal);
+box(-m+.32,.615,.27,.54,.54,.32,metal);box(-m+.32,.615,.44,.47,.47,.024,al);box(-m+.47,.615,.47,.04,.12,.04,dark);
+rod([-m,.76,.32],[-m+Math.cos(a)*.32,.76,.32+Math.sin(a)*.32],.045,cu);
+if(k===0){blade(L,[-m+m*d,top,m*e]);blade(T,[m-m*d,top,-m*e]);for(let x of [-m,m])vert(x,3.04,0,.20,.137,dark)}
+if(k===1){for(let s of [-1,1]){socket(m*s);blade([0,top,0],[s*m*d,top,s*m*e])}vert(0,3.04,0,.2,.14,dark)}
+if(k===2){socket(m);blade(L,[-m+2*m*d,top,-2*m*e]);vert(-m,3.04,0,.20,.138,dark)}
+if(k===3){socket(m);let h=a*.92,M=[-m+m*cs(h),top,-m*sn(h)];blade(L,M,false);blade(M,[-m+2*m*cs(h),top,0]);for(let P of [M,L])vert(P[0],3.02,P[2],.235,.123,dark)}
+if(k===4){socket(m);blade(L,[-m+2*m*d,top+2*m*e,0]);joint(L)}
+}else if(k<7){
+mount(0);end(0,-1);let hi=2.74-2.28*u,w=Math.sqrt(1.56**2-hi**2/4),b=top+hi;
+rod([-3,5.99,0],[3,5.99,0],.112,al);box(0,5.9,0,.56,.14,.23,bronze);
+for(let sign of k===5?[-1,1]:[1]){let M=[sign*w,top+hi/2,0];for(let z of [-.083,.083]){rod([0,top,z],[M[0],M[1],z],.052,metal);rod([M[0],M[1],z],[0,b,z],.052,al)}joint(M)}
+joint([0,top,0]);box(0,b,0,.65,.11,.27,cu);box(0,b-.09,0,.35,.08,.24,dark)
+}else{mount(0);end(0,-1);box(0,top,.28,.24,.16,.68,cu);box(0,.91,.36,.33,.13,.49,dark);let A=[0,.97,.495],B=[2.15*e,.97+2.15*d,.495];blade(A,B);joint(A);rod([0,.97,.48],[0,.24,.48],.042,green);rod([0,.24,.48],[-1.28,.24,.48],.042,green);rod([-1.28,.24,.48],[-1.28,0,.48],.042,green)}
+}
+
+const surface=el('solid'),ctx=surface.getContext('2d',{alpha:false});
+let spatial=!!ctx,yaw=0,elev=0,zoom=1,grab=null,cache;
+function restore(){yaw=n<2?-.38:n<4?-.63:n===7?-.78:.29;elev=n<2?.53:n<4?.64:.23;zoom=1}
+function redraw(){
+let active=mode===0&&spatial;
+surface.hidden=!active;el('machine').toggleAttribute('hidden',active);
+el('cameras').hidden=mode!==0;el('rotatehelp').hidden=!active;
+el('view').textContent=mode?'Опростена еднолинейна схема':active?'3D модел · един полюс':n<4?'Изглед отгоре':'Страничен изглед';
+el('flat').textContent=spatial?'Схема':'3D модел';
+for(let id of ['home3','above','side3','zin','zout'])el(id).hidden=!active;
+if(active){
+let w=frame||grab?640:1280,h=w*5/8;
+if(!cache||cache.width!==w){surface.width=w;surface.height=h;cache=ctx.createImageData(w,h)}
+model(n,t*t*(3-2*t),yaw,elev,zoom,w,h,cache.data);ctx.putImageData(cache,0,0);
+}else el('machine').innerHTML=mode?diagram(n):draw(n,t);
+}
+surface.onpointerdown=e=>{if(grab)return;surface.setPointerCapture(e.pointerId);grab=[e.pointerId,e.clientX,e.clientY,yaw,elev]};
+surface.onpointermove=e=>{if(!grab||e.pointerId!==grab[0])return;yaw=grab[3]-(e.clientX-grab[1])*4.8/surface.clientWidth;elev=Math.max(.015,Math.min(1.569,grab[4]+(e.clientY-grab[2])*3/surface.clientWidth));if(!frame)redraw()};
+surface.onlostpointercapture=()=>{grab=null;redraw()};
+surface.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();yaw+=e.key==='ArrowLeft'?.14:e.key==='ArrowRight'?-.14:0;elev=Math.max(.015,Math.min(1.569,elev+(e.key==='ArrowUp'?.14:e.key==='ArrowDown'?-.14:0)));redraw()};
+el('flat').onclick=()=>{spatial=!spatial;choose(n,false,true)};
+el('home3').onclick=()=>{restore();redraw()};
+el('above').onclick=()=>{yaw=0;elev=1.569;zoom=1;redraw()};
+el('side3').onclick=()=>{yaw=0;elev=.015;zoom=1;redraw()};
+el('zin').onclick=()=>{zoom=Math.min(2.5,zoom*1.17);redraw()};
+el('zout').onclick=()=>{zoom=Math.max(.6,zoom/1.17);redraw()};
+
+function paint(){
+redraw();
+el('position').textContent=mode?'Място в схемата':t===0?'Затворено':t===1?'Отворено':'Междинно положение';
+el('travel').value=Math.round(t*1000);el('swing').textContent=frame?'Пауза':t===0?'Отвори':t===1?'Затвори':'Продължи'}
+function stop(){cancelAnimationFrame(frame);frame=0}
+function play(){
+if(frame){stop();paint();return}
+if(t===0)target=1;if(t===1)target=0;
+let last=performance.now();
+function tick(now){let delta=Math.max(0,now-last)/(el('slow').checked?6400:2600);last=now;t=target?Math.min(1,t+delta):Math.max(0,t-delta);frame=t===target?0:requestAnimationFrame(tick);paint()}
+frame=requestAnimationFrame(tick)}
+function choose(j,animate=true,keep=false){if(!keep)stop();const list=mode?fn:mech;n=(j+list.length)%list.length;if(!keep){t=0;target=1;restore()}
+const [key,title,desc,note]=list[n];
+el('count').textContent=(mode?'ПРЕДНАЗНАЧЕНИЕ':'КОНСТРУКЦИЯ')+' · '+(n+1)+' / '+list.length;
+el('device').textContent=title;surface.setAttribute('aria-label',title);el('machine').setAttribute('aria-label',title);el('descr').textContent=desc;el('question').textContent=mode?'Връзка в схемата':'Какво да проследите';el('look').textContent=note;
+el('view').textContent=mode?'Опростена еднолинейна схема':n<4?'Изглед отгоре':'Страничен изглед';
+el('motion').hidden=!!mode;
+el('keys').innerHTML=(mode?[[orange,'Избран апарат'],[blue,'Шина']]:spatial?[['#59322b','Изолатор'],['#859aaa','Метална конструкция'],['#c47735','Контакти и шарнири']]:[[n===7?green:orange,'Подвижна част'],[blue,'Токовод'],[ink,'Опора / шарнир']]).map(([color,label])=>'<span><i style="background:'+color+'"></i>'+label+'</span>').join('');
+Array.from(el('types').children).forEach((b,k)=>b.setAttribute('aria-pressed',k===n));paint();if(animate&&!mode&&!matchMedia('(prefers-reduced-motion: reduce)').matches)play()}
+const tabs=[...el('modes').children];
+function panel(i){stop();mode=i;tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));el('lab').hidden=i>1;el('old').hidden=i!==2;el('pics').hidden=i!==3;
+if(i>1)return;
+el('types').replaceChildren();(i?fn:mech).forEach((row,j)=>{let b=document.createElement('button');b.textContent=row[0];b.onclick=()=>choose(j);el('types').append(b)});choose(0)}
+tabs.forEach((b,j)=>b.onclick=()=>panel(j));el('before').onclick=()=>choose(n-1);el('after').onclick=()=>choose(n+1);el('swing').onclick=play;el('again').onclick=()=>{stop();t=0;play()};el('travel').oninput=e=>{stop();t=+e.target.value/1000;paint()};panel(0)
+})();
 </script></body></html>

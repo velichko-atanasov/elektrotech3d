@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///C:/Users/velic/Downloads/Neutrala_3D_V2.html -->
+<html lang="bg"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="доцент д-р инж. Величко Атанасов"><title>Заземяване и режими на неутралата · 110/20 kV</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#183346;font:16px/1.45 system-ui,Arial,sans-serif}main{max-width:1460px;margin:auto;padding:20px}header,.row,nav,.tools,.stat,.head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+small,.hint{color:#486276;font-size:13px}header b,.cap{font-size:12px;letter-spacing:1.6px;color:#00756c;font-weight:750}
+h1{font-size:clamp(23px,2.4vw,34px);line-height:1.2;letter-spacing:-.7px;margin:6px 0 16px}
+button,input,select{font:inherit;cursor:pointer;accent-color:#007d78}
+button,select{background:white;border:1px solid #c4d2de;color:#20435b;border-radius:9px;padding:9px 13px;font-size:14px;font-weight:650}
+button:hover{border-color:#00897e}button[aria-pressed=true]{background:#153e58;color:white;border-color:#153e58}
+nav button{flex:1;white-space:nowrap}nav{margin-bottom:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(322px,1fr);gap:14px}
+article,aside,details{background:#fff;border:1px solid #d5e0e7;border-radius:15px;overflow:hidden;min-width:0}
+.head{padding:12px;gap:6px}.row{justify-content:flex-start}.row button{padding:7px 10px}
+#fault[aria-pressed=true]{background:#af381d;border-color:#af381d}
+#normal[aria-pressed=true]{background:#00756c;border-color:#00756c}
+#stage{position:relative;background:linear-gradient(#dbe7ee,#f6fbff);aspect-ratio:1.75;touch-action:none;cursor:grab}#stage:active{cursor:grabbing}
+canvas,#over,#scheme{width:100%;height:100%;position:absolute;inset:0;display:block}
+#over{pointer-events:none}#scheme{background:#f4f9fc}
+.tools{padding:10px 14px;font-size:14px;background:#f8fbfc;border-bottom:1px solid #dfe7ed}
+.tools button{padding:6px 11px}#legend{padding:12px 16px;font-size:14px;color:#36566b}
+aside{padding:17px}h2{font-size:20px;margin:4px 0 10px;line-height:1.24}p{margin:8px 0 12px}aside p{font-size:15px}select{width:100%;margin:4px 0 8px}#note{background:#e8f6f3;border-left:3px solid #008379;padding:10px 12px;font-size:14px;margin:12px 0}
+.stat{border-radius:11px;padding:12px 14px;background:#12384e;color:#fff}.stat strong{font-size:26px;font-variant-numeric:tabular-nums}.stat span{font-size:14px}.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.nums div{padding:8px 5px;text-align:center;background:#f0f5f8;border-radius:8px;font-size:13px}.nums b{display:block;font-size:16px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.bottom article{padding:16px}
+input[type=range]{width:100%;margin:8px 0 13px}output{color:#006e65;font-weight:700}
+details{padding:14px 18px;font-size:15px}summary{cursor:pointer;font-weight:bold}footer{margin:14px 0;font-size:13px;color:#476374}a{color:#116686}label{cursor:pointer}
+[hidden]{display:none!important}.blink{animation:beat 1.8s ease-in-out infinite}@keyframes beat{0%,100%{opacity:.22}50%{opacity:1}}.paused .blink{animation-play-state:paused}
+@media(max-width:940px){.grid,.bottom{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}main{padding:10px}#stage{aspect-ratio:1.45}nav button{white-space:normal;padding:8px 4px}header small{font-size:11px}.row button{font-size:13px;padding:7px}.tools{font-size:13px}.head{padding:9px}.bottom article,aside{padding:13px}.stat strong{font-size:22px}}
+</style>
+</head><body><main><header><b>ГЛАВА 2 · ПОДСТАНЦИИ</b><small>110/20 kV · 50 Hz</small></header>
+<h1>Заземяване и режими на неутралата</h1>
+<nav id="modes"><button aria-pressed="false">Активно съпротивление</button><button aria-pressed="false">Изолирана неутрала</button><button aria-pressed="false">Петерсенова бобина</button><button aria-pressed="true">Комбиниран режим</button></nav>
+<div class="row" style="margin-bottom:13px" role="group" aria-label="Избор на звезден център"><button id="nativeN" aria-pressed="true">Естествен звезден център</button><button id="izcBtn" title="Изкуствен звезден център" aria-pressed="false">ИЗЦ</button><small id="sourceLabel">Т1 · звезда с изведена неутрала (yn)</small></div>
+<div class="grid"><article>
+<div class="head"><div class="row"><button id="real" aria-pressed="false">3D изглед</button><button id="circ" aria-pressed="true">Токови пътища</button></div><div class="row"><button id="normal" aria-pressed="true">Нормална работа</button><button id="fault" aria-pressed="false">Земно съединение L1</button></div></div>
+<div id="stage"><canvas id="plant" aria-label="Триизмерен модел на подстанция 110/20 kV" width="1440" height="823" hidden=""></canvas><svg xmlns="http://www.w3.org/2000/svg" id="over" viewBox="0 0 1440 823" style="display: none;"><path d="M325.12658068236465 549.6219803019078L325.12658068236465 513.6219803019078" stroke="#00705a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><rect x="224.04965760544155" y="493.1296726096001" width="202.15384615384616" height="40.98461538461539" rx="6" fill="#00705a" stroke="#00705a" stroke-width="2"></rect><text x="325.12658068236465" y="523.0373649172924" font-size="27.692307692307693" text-anchor="middle" fill="white" font-weight="650">Заземители</text><path d="M470.688851247009 374.17940617939627L470.688851247009 338.17940617939627" stroke="#143a51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><rect x="439.3965435547013" y="317.6870984870886" width="62.58461538461538" height="40.98461538461539" rx="6" fill="#143a51" stroke="#143a51" stroke-width="2"></rect><text x="470.688851247009" y="347.59479079478086" font-size="27.692307692307693" text-anchor="middle" fill="white" font-weight="650">T1</text><path d="M383.20822580956434 120.00218902053967L383.20822580956434 84.00218902053967" stroke="#143a51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><rect x="317.02361042494897" y="63.509881328231984" width="132.36923076923077" height="40.98461538461539" rx="6" fill="#143a51" stroke="#143a51" stroke-width="2"></rect><text x="383.20822580956434" y="93.41757363592428" font-size="27.692307692307693" text-anchor="middle" fill="white" font-weight="650">110 kV</text><path d="M891.3185822569518 290.8718137320091L891.3185822569518 254.87181373200912" stroke="#143a51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><rect x="860.0262745646442" y="234.37950603970143" width="62.58461538461538" height="40.98461538461539" rx="6" fill="#143a51" stroke="#143a51" stroke-width="2"></rect><text x="891.3185822569518" y="264.2871983473937" font-size="27.692307692307693" text-anchor="middle" fill="white" font-weight="650">L1</text><path d="M1000.4463192255791 273.81646440628384L1000.4463192255791 237.81646440628384" stroke="#143a51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><rect x="969.1540115332715" y="217.32415671397615" width="62.58461538461538" height="40.98461538461539" rx="6" fill="#143a51" stroke="#143a51" stroke-width="2"></rect><text x="1000.4463192255791" y="247.23184902166847" font-size="27.692307692307693" text-anchor="middle" fill="white" font-weight="650">L2</text><path d="M1114.058640934908 257.62539098417096L1114.058640934908 221.62539098417096" stroke="#143a51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><rect x="1082.7663332426002" y="201.13308329186327" width="62.58461538461538" height="40.98461538461539" rx="6" fill="#143a51" stroke="#143a51" stroke-width="2"></rect><text x="1114.058640934908" y="231.0407755995556" font-size="27.692307692307693" text-anchor="middle" fill="white" font-weight="650">L3</text><path d="M501.2492935434728 274.8500374634087L501.2492935434728 238.85003746340868" stroke="#143a51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><rect x="478.680062774242" y="218.357729771101" width="45.138461538461534" height="40.98461538461539" rx="6" fill="#143a51" stroke="#143a51" stroke-width="2"></rect><text x="501.2492935434728" y="248.2654220787933" font-size="27.692307692307693" text-anchor="middle" fill="white" font-weight="650">N</text><path d="M583.8734304599465 491.4685320052795L583.8734304599465 455.4685320052795" stroke="#143a51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><rect x="561.3041996907157" y="434.9762243129718" width="45.138461538461534" height="40.98461538461539" rx="6" fill="#143a51" stroke="#143a51" stroke-width="2"></rect><text x="583.8734304599465" y="464.8839166206641" font-size="27.692307692307693" text-anchor="middle" fill="white" font-weight="650">R</text><path d="M840.1354156428966 540.855726497422L840.1354156428966 504.855726497422" stroke="#143a51" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><rect x="817.5661848736659" y="484.3634188051143" width="45.138461538461534" height="40.98461538461539" rx="6" fill="#143a51" stroke="#143a51" stroke-width="2"></rect><text x="840.1354156428966" y="514.2711111128066" font-size="27.692307692307693" text-anchor="middle" fill="white" font-weight="650">L</text></svg><svg xmlns="http://www.w3.org/2000/svg" id="scheme" viewBox="0 0 810 470" style="display: block;"><text x="400" y="31" font-size="21" text-anchor="middle" fill="#183c57" font-weight="650">Еквивалентна схема · 20 kV</text><rect x="29" y="66" width="139" height="170" rx="6" fill="#e1edf6" stroke="#7597aa" stroke-width="2"></rect><text x="99" y="113" font-size="24" text-anchor="middle" fill="#183c57" font-weight="650">Т1</text><text x="99" y="146" font-size="17" text-anchor="middle" fill="#193c55" font-weight="650">YN · 20 kV</text><text x="99" y="186" font-size="17" text-anchor="middle" fill="#193c55" font-weight="650">Източник</text><path d="M168 91H753" stroke="#b03921" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><text x="448" y="81" font-size="17" text-anchor="middle" fill="#b03921" font-weight="650">L1</text><path d="M486 91V316m-20 0h40m-40 12h40m-20 0V405" stroke="#1166a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><text x="486" y="301" font-size="17" text-anchor="middle" fill="#1166a5" font-weight="650">C1</text><circle cx="486" cy="91" r="6" fill="#b03921"></circle><path d="M168 151H753" stroke="#956910" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><text x="448" y="141" font-size="17" text-anchor="middle" fill="#956910" font-weight="650">L2</text><path d="M580 151V316m-20 0h40m-40 12h40m-20 0V405" stroke="#1166a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><text x="580" y="301" font-size="17" text-anchor="middle" fill="#1166a5" font-weight="650">C2</text><circle cx="580" cy="151" r="6" fill="#956910"></circle><path d="M168 211H753" stroke="#1166a5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><text x="448" y="201" font-size="17" text-anchor="middle" fill="#1166a5" font-weight="650">L3</text><path d="M674 211V316m-20 0h40m-40 12h40m-20 0V405" stroke="#1166a5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><text x="674" y="301" font-size="17" text-anchor="middle" fill="#1166a5" font-weight="650">C3</text><circle cx="674" cy="211" r="6" fill="#1166a5"></circle><path d="M38 405H757" stroke="#087965" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><text x="585" y="443" font-size="17" text-anchor="middle" fill="#087965" font-weight="650">Земя</text><path d="M395 405v18m-23 0h46m-37 9h28m-21 9h14" stroke="#087965" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M99 236V305H111" stroke="#b66612" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M111 305H305" stroke="#b66612" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><text x="70" y="302" font-size="22" text-anchor="middle" fill="#b66612" font-weight="650">N</text><path d="M111 305V322m0 62V405" stroke="#b66612" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><rect x="96" y="322" width="30" height="62" rx="6" fill="#feebd7" stroke="#b66612" stroke-width="2"></rect><text x="67" y="360" font-size="22" text-anchor="middle" fill="#b66612" font-weight="650">R</text><path d="M305 305v11a11 11 0 0 1 0 22a11 11 0 0 1 0 22a11 11 0 0 1 0 22a11 11 0 0 1 0 22V405" stroke="#087965" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><text x="271" y="362" font-size="22" text-anchor="middle" fill="#087965" font-weight="650">L</text></svg></div>
+<div class="tools"><div id="cam" class="row" hidden=""><button id="home">Начало</button><button id="topview">Отгоре</button><button id="minus" aria-label="Намали">−</button><button id="plus" aria-label="Увеличи">+</button></div><label id="earthopt" hidden=""><input id="under" type="checkbox" checked="">Прозрачна земя</label><button id="demo">▶ Демонстрация</button><button id="pause">Пауза</button></div>
+<div id="explain" hidden="" style="background:#16425b;color:white;padding:10px 15px;font-size:15px"></div><div id="legend"><b>Еквивалентни капацитети C1, C2 и C3.</b> Всеки представя общия капацитет на една фаза към земя. Пресичане без точка означава липса на връзка. <br>Изберете „Земно съединение L1“, за да сравните токовете и фазните напрежения.</div>
+</article><aside>
+<div class="cap">СТРАНА 20 kV</div><h2 id="heading">Резистор и бобина</h2>
+<p id="info">Резисторът R и бобината L са свързани паралелно между N и земя. Бобината компенсира капацитивната съставка, а резисторът осигурява активен ток.</p><div id="note">Неутралата N е изведена от звездата на Т1. Заземяващото устройство се свързва направо към нея.</div>
+<div class="stat"><span>Ток на повредата Iз</span><strong id="total">0,0 A</strong></div>
+<div class="nums" id="amps"><div>I<sub>C</sub><b>0,0 A</b></div><div>I<sub>R</sub><b>0,0 A</b></div><div>I<sub>L</sub><b>0,0 A</b></div></div>
+<div class="hint">Напрежения спрямо земя · kV</div><div id="volts" class="nums"><div>L1<b>11,55</b></div><div>L2<b>11,55</b></div><div>L3<b>11,55</b></div></div>
+<small id="status">При симетрия зарядните токове на трите фази се компенсират векторно.</small></aside></div>
+<div class="bottom"><article><h2>Параметри на мрежата</h2>
+<div class="head2"><div class="head" style="padding:0"><label for="cap">Капацитет на една фаза към земя</label><output id="cv">2,0 µF</output></div><input id="cap" type="range" min=".2" max="6" step=".1" value="2"></div>
+<div id="res"><div class="head" style="padding:0"><label for="ohm">Активно съпротивление R</label><output id="rv">60 Ω</output></div><input id="ohm" type="range" min="20" max="200" value="60" step="5"></div>
+<div id="coil"><div class="head" style="padding:0"><label for="tune">Компенсация I<sub>L</sub> / I<sub>C</sub></label><output id="lv">100 %</output></div><input id="tune" type="range" min="50" max="150" value="100" step="1"><div class="head" style="padding:0"><small id="ind">L = 1,689 H</small><button id="resonance">Резонанс · 100%</button></div></div>
+<p class="hint">Капацитетът обхваща всички включени изводи на свързаната мрежа. Бобината следва зададената степен на компенсация при промяна на капацитета.</p>
+</article>
+<article><h2>Как се променя токът при повреда?</h2><div id="compare"><div class="row" style="margin:10px 0;justify-content:space-between;font-size:14px"><span>Резистор</span><b>193,7 A</b></div><div style="background:#edf3f7;height:7px;margin-bottom:10px;border-radius:4px"><div style="height:100%;border-radius:4px;width:100%;background:#7397b0"></div></div><div class="row" style="margin:10px 0;justify-content:space-between;font-size:14px"><span>Изолирана</span><b>21,8 A</b></div><div style="background:#edf3f7;height:7px;margin-bottom:10px;border-radius:4px"><div style="height:100%;border-radius:4px;width:11.238088690190718%;background:#7397b0"></div></div><div class="row" style="margin:10px 0;justify-content:space-between;font-size:14px"><span>Бобина</span><b>0,0 A</b></div><div style="background:#edf3f7;height:7px;margin-bottom:10px;border-radius:4px"><div style="height:100%;border-radius:4px;width:0%;background:#7397b0"></div></div><div class="row" style="margin:10px 0;justify-content:space-between;font-size:14px"><span>● R и L</span><b>192,5 A</b></div><div style="background:#edf3f7;height:7px;margin-bottom:10px;border-radius:4px"><div style="height:100%;border-radius:4px;width:99.36652033049867%;background:#007a70"></div></div></div><small>Сравнение при едно и също плътно земно съединение на L1. Стойностите са изчислени дори когато на модела е избрана нормална работа.</small></article></div>
+<details><summary>Изчислителен модел и граници на приложимост</summary>
+<p>Разглежда се симетрична трифазна мрежа 20 kV с идеален източник. При плътно еднофазно земно съединение напрежението на неутралата спрямо земята по модул е Uф = 20 000/√3 V. Пренебрегнати са надлъжните импеданси, импедансът на ИЗЦ, активните утечки, загубите в бобината и преходните процеси.</p>
+<p>При ω = 2πf и Cф във фаради сумарната капацитивна съставка е I<sub>C</sub> = 3ωCфUф. За включените клонове I<sub>R</sub> = Uф/R и I<sub>L</sub> = Uф/(ωL). За липсващ клон се приема нулев ток. Токът в мястото на повредата е Iз = √[I<sub>R</sub>² + (I<sub>C</sub> − I<sub>L</sub>)²]. При резонанс идеалният модел дава нула само ако няма активна съставка. В действителна мрежа остава остатъчен ток.</p>
+<p>При симетрична нормална работа всяка фаза има заряден ток, но векторната им сума е нула. Показаният I<sub>C</sub> е резултантната капацитивна съставка при повреда. Мрежата 110 kV е показана само като захранване. ИЗЦ е средство за извеждане на неутрална точка. В комбинирания пример R и L работят едновременно в паралел.</p>
+<p>Източници · <a href="https://www.electrical-installation.org/enwiki/Some_practical_issues_concerning_MV_distribution_networks">Schneider Electric</a> · <a href="https://www.hitachienergy.com/us/en/products-and-solutions/transformers/distribution-transformers/dry-type-transformers/earthing-transformers">Hitachi Energy</a> · <a href="https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=19203">Наредба № 9, чл. 810–820</a></p></details>
+<footer>© 2026 доцент д-р инж. Величко Атанасов · Учебна симулация. Параметрите са илюстративни и не служат за избор на реални настройки или оперативни действия.</footer>
+</main><script>
+function model(k,u,yaw,elev,zoom,W,H,buf){
+const cs=Math.cos,sn=Math.sin,pi=Math.PI,add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,f)=>a.map(x=>x*f),sub=(a,b)=>add(a,mul(b,-1)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>mul(a,1/(Math.sqrt(dot(a,a))||1)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const metal=0x9caebb,al=0xc9d5df,dark=0x3c5264,cer=0x59322b,cu=0xe08d45,bronze=0xad5a24,green=0x15967e;
+const F=[sn(yaw)*cs(elev),sn(elev),cs(yaw)*cs(elev)],R=[cs(yaw),0,-sn(yaw)],U=cross(F,R),sun=unit([-.45,.85,.58]),half=unit(add(sun,F)),pix=new Uint32Array(buf.buffer),zbuf=new Float32Array(W*H).fill(-100);
+const pack=(r,g,b)=>0xff000000|(Math.min(255,b)<<16)|(Math.min(255,g)<<8)|Math.min(255,r);
+let origin=[0,1.26,0];
+const scale=zoom*Math.min(W/(13.9*Math.abs(cs(yaw))+8*Math.abs(sn(yaw))+.35),H/(6.2*cs(elev)+(7.6*Math.abs(cs(yaw))+13.5*Math.abs(sn(yaw)))*sn(elev)+.65));
+function project(a){let p=sub(a,origin);return [W*.5+scale*dot(p,R),H*.5-scale*dot(p,U),dot(p,F)]}
+for(let j=0;j<H;j++){let v=218+26*j/H;pix.fill(pack(v,v+9,v+15),j*W,(j+1)*W)}
+function shadow(x,z,rx,rz,amount){
+let [a,b]=project([x,0,z]);rx*=scale;rz*=scale;
+for(let j=Math.max(0,Math.floor(b-rz));j<Math.min(H,b+rz);j++)for(let i=Math.max(0,Math.floor(a-rx));i<Math.min(W,a+rx);i++){let l=(i-a)**2/(rx*rx)+(j-b)**2/(rz*rz);if(l<1){let id=i+j*W,c=pix[id],f=1-amount*(1-l)**2;pix[id]=pack((c&255)*f,(c>>8&255)*f,(c>>16&255)*f)}}}
+shadow(0,0,7,3,.12);
+function tri(A,B,C,color){
+let [x,y,z]=A,dx=B[0]-x,dy=B[1]-y,dz=B[2]-z,ex=C[0]-x,ey=C[1]-y,ez=C[2]-z,D=dx*ey-dy*ex;
+if(Math.abs(D)<.001)return;
+let x0=Math.max(0,Math.ceil(Math.min(x,B[0],C[0]))),x1=Math.min(W-1,Math.floor(Math.max(x,B[0],C[0]))),y0=Math.max(0,Math.ceil(Math.min(y,B[1],C[1]))),y1=Math.min(H-1,Math.floor(Math.max(y,B[1],C[1])));
+for(let j=y0;j<=y1;j++){let p=((x0-x)*ey-(j-y)*ex)/D,q=((j-y)*dx-(x0-x)*dy)/D;
+for(let i=x0;i<=x1;i++,p+=ey/D,q-=dy/D){if(p<-.00001||q<-.00001||p+q>1.00001)continue;let id=j*W+i,h=z+p*dz+q*ez;if(h>zbuf[id]){pix[id]=color;zbuf[id]=h}}}}
+function shade(n,c){let spec=Math.pow(Math.max(0,dot(n,half)),28)*112;let f=.48+.57*Math.max(0,dot(n,sun))+.13*n[1]+.12*(1-Math.abs(dot(n,F)));return pack((c>>16)*f+spec,(c>>8&255)*f+spec,(c&255)*f+spec)}
+function rod(A,B,r,c,N=16,r2=r){
+if(A.every((v,i)=>v===B[i]))return;let axis=sub(B,A),length=Math.sqrt(dot(axis,axis)),Z=unit(axis),X=unit(cross(Z,Math.abs(Z[1])<.96?[0,1,0]:[1,0,0])),Y=cross(Z,X),a=project(A),b=project(B),P,Q,last,h=dot(Z,F)>0,cap=shade(h?Z:mul(Z,-1),c);
+for(let j=0;j<=N;j++){
+let phi=(j+(N===4?.5:0))*2*pi/N,v=add(mul(X,cs(phi)),mul(Y,sn(phi))),p=project(add(A,mul(v,r))),q=project(add(B,mul(v,r2)));
+if(j){let norm=unit(add(unit(add(last,v)),mul(Z,(r-r2)/length)));if(dot(norm,F)>0){let color=shade(norm,c);tri(P,p,q,color);tri(P,q,Q,color)}if(h)tri(b,q,Q,cap);else tri(a,P,p,cap)}
+P=p;Q=q;last=v}}
+function box(x,y,z,w,h,d,c){
+for(let i=0;i<3;i++){let size=[w,h,d],j=(i+1)%3,l=(i+2)%3,N=[0,0,0];N[i]=F[i]<0?-1:1;
+let points=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([p,q])=>{let v=[x,y,z];v[i]+=N[i]*size[i]/2;v[j]+=p*size[j]/2;v[l]+=q*size[l]/2;return project(v)}),color=shade(N,c);tri(points[0],points[1],points[2],color);tri(points[2],points[3],points[0],color)}}
+function vert(x,y,z,h,r,c,r2=r,N=20){rod([x,y,z],[x,y+h,z],r,c,N,r2)}
+const earth=0x137f6c,wire=0xdf771c,red=0xc12d32,slate=0x536e7c,white=0xe6edf2;
+const routes=[],tags=[],g=-.49,hasR=k===1||k===3,hasL=k>=2,zn=u.zn;
+function pipe(points,c,r=.038){for(let j=1;j<points.length;j++)rod(points[j-1],points[j],r,c,10)}
+function path(points,c,id){pipe(points,c,.046);routes.push([id,points.map(project)])}
+function tag(t,p){tags.push([t,project(p)])}
+function bush(x,y,z,h,c=cer){vert(x,y,z,h,.079,c);for(let j=0;j<Math.floor(h*7);j++)vert(x,y+.045+j*.14,z,.066,.147,c,.085,12);vert(x,y+h-.06,z,.09,.078,al)}
+function bond(x,y,z,X,Z){pipe([[x,y,z],[X,y,z],[X,y,Z],[X,g,Z]],earth,.047)}
+function pad(x,z,w,d){box(x,.09,z,w,.18,d,0xa6b3b8)}
+function mount(x,z){pad(x,z,.59,.56);box(x,1.27,z,.175,2.25,.18,slate);box(x,.2,z,.36,.15,.37,metal)}
+for(let x=-5;x<=5;x+=2)rod([x,g,-3],[x,g,3],.044,earth,8);
+for(let z=-3;z<=3;z+=1.5)rod([-5,g,z],[5,g,z],.044,earth,8);
+for(let x of [-5,-1,5])for(let z of [-3,3]){vert(x,-1.55,z,1.1,.055,earth);vert(x,g-.075,z,.14,.088,cu)}
+if(!u.see)box(0,-.116,0,13.6,.23,7.5,0xbcc6c6);
+else{
+for(let z of [-3.65,3.65])pipe([[-6.65,0,z],[6.65,0,z]],0x93abb3,.016);
+for(let x of [-6.65,6.65])pipe([[x,0,-3.65],[x,0,3.65]],0x93abb3,.016);
+tag('PE',[-5,g,3])}
+let x=-3.52,z=-1.05;
+pad(x,z,3.12,3.27);
+for(let f of [-1,1])box(x+f*.79,.35,z,.26,.38,2.7,dark);
+box(x,1.28,z,2.41,1.75,2.55,0x839da3);
+for(let h of [.46,2.15])box(x,h,z,2.59,.104,2.68,metal);
+for(let i=0;i<18;i++)box(x-1.11+i*.131,1.28,.45,.069,1.46,.46,0x9aaeb0);
+for(let h of [.6,1.93])pipe([[x-1.2,h,.42],[x+1.2,h,.42]],slate,.06);
+box(-4.52,1.27,.71,.46,.63,.24,al);box(-4.52,1.27,.84,.38,.55,.04,metal);
+for(let a of [-4.25,-2.83])box(a,2.39,-2.23,.12,.58,.14,dark);
+rod([-4.58,2.85,-2.29],[-2.42,2.85,-2.29],.32,metal,30);
+for(let a of [-4.46,-2.68])rod([a,2.85,-2.29],[a+.08,2.85,-2.29],.332,slate);
+bond(-4.45,.64,.65,-5,1.5);
+tag('T1',[-3.62,1.51,.7]);
+for(let xx of [1.86,5.47]){
+for(let zz of [-2.7,.1]){mount(xx,zz);bond(xx,.48,zz,xx>4?5:1,zz<0?-3:0)}
+box(xx,2.47,-1.31,.21,.17,3.28,metal);
+box(xx,2.54,-1.31,.26,.047,3.31,dark)}
+for(let j=0;j<3;j++){
+let zz=-.32-j*1.04,h=3.64;
+bush(-4.15,2.2,-.12-j*.82,1.47);
+pipe([[-4.15,3.67,-.12-j*.82],[-5.37,3.84,zz],[-6.49,4.24,zz]],slate,.035);
+bush(-2.78,2.2,-.12-j*.82,.84);
+for(let xx of [1.86,5.47])bush(xx,2.56,zz,1.08,0x304d60);
+let p=[[-2.78,3.04,-.12-j*.82],[-2.21,h,zz],[5.98,h,zz]];
+path(p,[0xab4433,0xba8d21,0x2d6697][j],'P'+j);
+if(zn){bush(-.35,1.48,zz,.49);pipe([[-.35,h,zz],[-.35,1.97,zz]],slate,.033)}
+}
+tag('110',[-5.8,4.2,-1.4]);tag('L1',[2.55,3.64,-.32]);tag('L2',[3.85,3.64,-1.36]);tag('L3',[5.22,3.64,-2.4]);
+if(zn){
+pad(-.35,-1.35,1.93,2.95);box(-.35,.8,-1.35,1.7,1.24,2.64,slate);
+box(-.35,1.43,-1.35,1.81,.105,2.8,metal);
+for(let i=0;i<10;i++)box(-1.06+i*.156,.82,.04,.063,1.06,.28,metal);
+bond(-1.07,.5,.15,-1,0);tag('ИЗЦ',[-.35,.91,.26])}
+const N=zn?[.21,2.02,-.25]:[-3.43,2.82,-.04];
+bush(N[0],zn?1.48:2.20,N[2],zn?.54:.62,0x184563);
+tag('N',N);
+if(k){
+const br=[k===1?-1:.21,2.56,1.13];
+path([N,[N[0],2.56,1.13],br].filter((p,i)=>!zn||i!==1),wire,'N');
+for(let h of [1,2]){
+if(h===1?!hasR:!hasL)continue;
+let xx=h===1?-1:3,zz=2.16;
+pad(xx,zz,1.79,1.5);
+if(h===1){
+box(xx,1.01,zz,1.47,1.56,1.13,metal);box(xx,1.83,zz,1.66,.102,1.28,al);
+for(let i=0;i<12;i++)box(xx,.45+i*.103,zz+.577,1.23,.061,.05,dark);
+for(let a of [-.657,.657])box(xx+a,1.01,zz+.57,.06,1.52,.083,al)
+}else{
+vert(xx,.23,zz,1.52,.621,slate);
+for(let j=0;j<11;j++)vert(xx,.34+j*.129,zz,.064,.692,metal);
+vert(xx,1.76,zz,.12,.77,al);
+box(xx,1.03,zz+.68,.43,.54,.18,metal)
+}
+bush(xx,1.88,zz,.54);tag(h===1?'R':'L',[xx,1.26,zz+.74]);
+path([br,[xx,2.56,1.13],[xx,2.42,zz]],wire,h===1?'R':'L');
+let out=[[xx+.56,.54,zz],[xx+.87,.54,zz],[xx+.87,g,zz],[xx+.87,g,3],[xx,g,3]];
+path(out,wire,h===1?'R':'L');bond(xx-.55,.36,zz,xx,1.5)
+}}
+if(u.fault){
+let P=[[5.98,3.64,-.32],[6.25,2.22,-.32],[6.25,0,-.32]];path(P,red,'F');
+vert(6.25,0,-.32,.058,.28,red);tag('К1',[6.25,.26,-.32]);
+}
+return {routes,tags,ground:project([6.25,0,-.32])}
+}
+const $=s=>document.getElementById(s),buttons=[...$('modes').children],names=['Изолирана неутрала','Заземяване през активно съпротивление','Резонансно заземяване','Резистор и бобина'],short=['Изолирана','Резистор','Бобина','R и L'],fmt=(v,d=1)=>v.toFixed(d).replace('.',','),U=20000/Math.sqrt(3),w=100*Math.PI;
+const order=[1,0,2,3];let artificial=false,k=1,fault=false,diagram=false,paused=false,yaw=.37,el=.52,zoom=1,grab=null,pending=0,scene;
+const cn=$('plant'),ctx=cn.getContext('2d'),hasR=()=>k===1||k===3,hasL=()=>k>=2,delta=()=>artificial,izc=()=>artificial;
+function values(){let c=+ $('cap').value*1e-6,Ic=3*w*c*U,Ir=U/+$('ohm').value,Il=Ic*+$('tune').value/100,D=Ic-Il,A=[Ic,Math.hypot(Ic,Ir),Math.abs(D),Math.hypot(D,Ir)];return {Ic,Ir,Il,A}}
+const pressed=(id,b)=>$(id).setAttribute('aria-pressed',String(b));
+function label(x,y,t,col='#193c55',size=17){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="'+col+'" font-weight="650">'+t+'</text>'}
+function line(d,c,active=false,width=4){return '<path d="'+d+'" stroke="'+c+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'+(active?'<path class="blink" d="'+d+'" stroke="'+c+'" stroke-opacity=".35" stroke-width="'+(width+10)+'" stroke-linecap="round" fill="none"/>':'')}
+function rect(x,y,w,h,fill='#fff',stroke='#7597aa'){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2"/>'}
+function circuit(){
+const red='#b03921',teal='#087965',blue='#1166a5',o='#b66612',navy='#183c57',v=values();
+let s=label(400,31,'Еквивалентна схема · 20 kV',navy,21)+rect(29,66,139,170,'#e1edf6')+label(99,113,'Т1',navy,24)+label(99,146,delta()?'Δ · 20 kV':'YN · 20 kV')+label(99,186,'Източник');
+for(let j=0;j<3;j++){let y=91+60*j,x=486+94*j,c=[red,'#956910',blue][j];s+=line('M168 '+y+'H753',c,fault&&j!==0)+label(448,y-10,'L'+(j+1),c)+line('M'+x+' '+y+'V316m-20 0h40m-40 12h40m-20 0V405',blue,fault&&j!==0,3)+label(x,301,'C'+(j+1),blue)+'<circle cx="'+x+'" cy="'+y+'" r="6" fill="'+c+'"/>'}
+s+=line('M38 405H757',teal)+label(585,443,'Земя',teal)+line('M395 405v18m-23 0h46m-37 9h28m-21 9h14',teal);
+if(fault){s+=line('M753 91V405',red,v.A[k]>.001,5)+label(752,276,'К1',red,20)+rect(691,339,110,34,'#fff0ea',red)+label(746,362,fmt(v.A[k])+' A',red,16)}
+if(izc()){for(let j=0;j<3;j++){let x=235+47*j;s+=line('M'+x+' '+(91+j*60)+'V238',navy,false,3)+'<circle cx="'+x+'" cy="'+(91+j*60)+'" r="5" fill="'+navy+'"/>'}
+s+=rect(202,238,160,50,'#dfefed',teal)+label(282,269,'ИЗЦ · ZN',teal,20)+line(k?'M282 288V305H111':'M282 288V305',o,fault&&!!k)}
+else if(!delta()){s+=line('M99 236V305H111',o,fault&&!!k)}
+if(k){s+=line(hasL()?'M111 305H305':'M111 305h0',o,fault)+label(70,302,'N',o,22);
+if(hasR())s+=line('M111 305V322m0 62V405',o,fault)+rect(96,322,30,62,'#feebd7',o)+label(67,360,'R',o,22);
+if(hasL())s+=line('M305 305v11'+('a11 11 0 0 1 0 22').repeat(4)+'V405',teal,fault)+label(271,362,'L',teal,22)}
+else{s+=label(204,347,'N е изолирана от земя',navy,19)}
+$('scheme').innerHTML=s}
+function show3(){
+const W=grab?704:1440,H=Math.round(W*$('stage').clientHeight/Math.max(1,$('stage').clientWidth));
+cn.width=W;cn.height=H;
+let img=ctx.createImageData(W,H);scene=model(k,{zn:izc(),see:$('under').checked,fault},yaw,el,zoom,W,H,img.data);ctx.putImageData(img,0,0);
+let s='',v=values(),font=W/($('stage').clientWidth<560?34:52);
+let overlay=$('over');overlay.setAttribute('viewBox','0 0 '+W+' '+H);
+if(fault){
+let [x,y]=scene.ground;
+s+='<circle class="blink" cx="'+x+'" cy="'+y+'" r="'+font*1.1+'" stroke="#b53a20" fill="#ed442c33" stroke-width="4"/>';
+for(let [id,pts] of scene.routes){if(['F','N','P0'].includes(id)&&v.A[k]<.001)continue;
+let color=id==='R'?'#ff8b23':id==='L'?'#00a684':id==='P1'||id==='P2'?'#2989ca':'#ef4e25';
+s+='<path d="M'+pts.map(a=>a.slice(0,2).join(' ')).join('L')+'" class="blink" stroke="'+color+'" stroke-width="'+font*.45+'" fill="none" stroke-linecap="round"/>'}}
+let busy=[];
+for(let [t,p] of scene.tags){let [x,y]=p;if(x<0||x>W||y<0||y>H)continue;
+let c=t==='К1'?'#b03921':t==='PE'?'#00705a':'#143a51';
+if(t==='110')t='110 kV';if(t==='К1')t='L1–земя';if(t==='PE')t='Заземители';
+let b=(t.length*.63+1)*font,h=1.48*font,X=Math.max(b/2+3,Math.min(W-b/2-3,x)),Y=Math.max(h*.55,Math.min(H-h*.55,y-font*1.3));
+for(let j=0;j<12&&busy.some(([xx,yy,bb])=>Math.abs(X-xx)<(bb+b)/2+4&&Math.abs(Y-yy)<h+4);j++){Y+=h+5;if(Y>H-h/2)Y=h*.6}
+busy.push([X,Y,b]);s+=line('M'+x+' '+y+'L'+X+' '+Y,c,false,2)+rect(X-b/2,Y-h/2,b,h,c,c)+label(X,Y+.34*font,t,'white',font)}
+overlay.innerHTML=s}
+function queue(){if(!pending)pending=requestAnimationFrame(()=>{pending=0;if(!diagram)show3()})}
+function render(){
+let {Ic,Ir,Il,A}=values(),on=fault?1:0;
+buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(order[j]===k)));
+pressed('nativeN',!artificial);pressed('izcBtn',artificial);$('sourceLabel').textContent=artificial?'Т1 · триъгълник (Δ) + заземяващ трансформатор ZN':'Т1 · звезда с изведена неутрала (yn)';
+for(let [id,state] of [['normal',!fault],['fault',fault],['real',!diagram],['circ',diagram]])pressed(id,state);
+for(let id of ['plant','over','cam','earthopt'])$(id).hidden=diagram;
+$('scheme').style.display=diagram?'block':'none';$('over').style.display=diagram?'none':'block';$('res').hidden=!hasR();$('coil').hidden=!hasL();
+$('heading').textContent=names[k];
+$('info').textContent=['Неутралата няма преднамерена връзка със земята. Металните корпуси остават защитно заземени.','Резисторът R осигурява активна съставка на земния ток. При по-ниско съпротивление тази съставка нараства.','Дъгогасителната бобина L компенсира капацитивния ток. При точна настройка двата реактивни тока са равни по големина и противоположни по фаза.','Резисторът R и бобината L са свързани паралелно между N и земя. Бобината компенсира капацитивната съставка, а резисторът осигурява активен ток.'][k];
+$('note').textContent=izc()?'Намотката Δ няма звезден център. Заземяващият трансформатор със схема „зигзаг“ (ZN) е свързан към трите фази и създава изкуствен звезден център (ИЗЦ), означен с N.'+(k?'':' В този пример N остава несвързана със земя.'):delta()?'Намотката Δ няма звезден център. При този режим не е необходим ИЗЦ.':'Неутралата N е изведена от звездата на Т1. '+(k?'Заземяващото устройство се свързва направо към нея.':'Връзката от N към земя е отворена.');
+$('total').textContent=fmt(A[k]*on)+' A';
+$('amps').innerHTML=[Ic,hasR()?Ir:0,hasL()?Il:0].map((v,j)=>'<div>I<sub>'+['C','R','L'][j]+'</sub><b>'+fmt(v*on)+' A</b></div>').join('');
+$('volts').innerHTML=[0,1,2].map(j=>'<div>L'+(j+1)+'<b>'+fmt(fault?(j?20:0):U/1000,2)+'</b></div>').join('');
+$('status').textContent=!fault?'При симетрия зарядните токове на трите фази се компенсират векторно.':k===2&&A[k]<.001?'Идеална компенсация. В реална мрежа остава остатъчен ток. Повредата е налице.':'При плътно земно съединение напреженията на здравите фази спрямо земя достигат линейното напрежение.';
+$('cv').textContent=fmt(+$('cap').value)+' µF';$('rv').textContent=$('ohm').value+' Ω';$('lv').textContent=$('tune').value+' %';$('ind').textContent='L = '+fmt(U/w/Il,3)+' H';
+$('compare').innerHTML=order.map(j=>{const a=A[j];return '<div class="row" style="margin:10px 0;justify-content:space-between;font-size:14px"><span>'+(k===j?'● ':'')+short[j]+'</span><b>'+fmt(a)+' A</b></div><div style="background:#edf3f7;height:7px;margin-bottom:10px;border-radius:4px"><div style="height:100%;border-radius:4px;width:'+100*a/Math.max(...A)+'%;background:'+(j===k?'#007a70':'#7397b0')+'"></div></div>'}).join('');
+$('legend').innerHTML=(diagram?'<b>Еквивалентни капацитети C1, C2 и C3.</b> Всеки представя общия капацитет на една фаза към земя. Пресичане без точка означава липса на връзка. ':'<b>Зелено</b> · защитна заземителна мрежа и връзки към металните корпуси. <b>Оранжево</b> · връзка на неутралата през заземяващите устройства. ')+(fault?'<br><b>Повреда на L1.</b> '+['Токът се затваря през капацитетите на здравите фази, земята и повредата.','Активният ток през R и капацитивният ток се събират векторно.','Сравнете I<sub>C</sub> и I<sub>L</sub>. Токът на повредата е модулът на разликата им.','При пълна компенсация през мястото на повредата остава активният ток през R.'][k]+' Пулсацията обозначава участващите клонове, без да задава посока на променливия ток.':'<br>Изберете „Земно съединение L1“, за да сравните токовете и фазните напрежения.');
+if(diagram)circuit();else queue()}
+buttons.forEach((b,j)=>b.onclick=()=>{k=order[j];render()});
+$('nativeN').onclick=()=>{artificial=false;render()};$('izcBtn').onclick=()=>{artificial=!artificial;render()};
+for(let id of ['cap','tune','ohm','under'])$(id).oninput=render;
+$('resonance').onclick=()=>{$('tune').value=100;render()};
+$('real').onclick=()=>{diagram=false;render()};$('circ').onclick=()=>{diagram=true;render()};
+$('normal').onclick=()=>{fault=false;render()};$('fault').onclick=()=>{fault=true;render()};
+$('pause').onclick=()=>{paused=!paused;document.body.classList.toggle('paused',paused);$('pause').textContent=paused?'Продължи':'Пауза'};
+$('home').onclick=()=>{yaw=.37;el=.52;zoom=1;queue()};$('topview').onclick=()=>{yaw=0;el=1.57;zoom=1;queue()};
+$('plus').onclick=()=>{zoom=Math.min(2.4,zoom*1.2);queue()};$('minus').onclick=()=>{zoom=Math.max(.65,zoom/1.2);queue()};
+let stage=$('stage');stage.onpointerdown=e=>{if(diagram)return;stage.setPointerCapture(e.pointerId);grab=[e.clientX,e.clientY,yaw,el]};
+stage.onpointermove=e=>{if(!grab)return;yaw=grab[2]-(e.clientX-grab[0])*5/stage.clientWidth;el=Math.max(.06,Math.min(1.57,grab[3]+(e.clientY-grab[1])*3/stage.clientWidth));queue()};
+stage.onlostpointercapture=()=>{grab=null;queue()};window.onresize=queue;render()
+let demoTimer=0,step=0,spin=0;
+function endDemo(){clearInterval(demoTimer);demoTimer=0;$('demo').textContent='▶ Демонстрация';$('explain').hidden=true}
+function demoStep(){
+if(paused)return;
+let j=step++%12;
+k=[1,1,1,1,1,1,0,0,2,2,3,3][j];artificial=j===4||j===5;fault=j>0;diagram=j>1&&j%2===1;
+if(j===0){$('tune').value=100;$('under').checked=true;yaw=.37;el=.52;zoom=1}
+$('explain').textContent=(j+1)+' / 12 · '+['Резисторът R е свързан към естествения звезден център на Т1. ИЗЦ няма.','Фаза L1 се свързва със земята. Напреженията на L2 и L3 нарастват.','Проследете връзката от N на трансформатора през R до заземителната мрежа.','Резисторът е свързан между N и земя.','Пример с ИЗЦ. Резисторът свързва точка N със земята.','В тази схема N се извежда от заземяващия трансформатор ZN.','При изолирана неутрала защитното заземяване остава свързано.','Следете капацитетите C2 и C3 на здравите фази.','Бобината е настроена на резонанс. Повредата остава.','Реактивните токове се компенсират в идеалния модел.','В комбинираната схема бобината и резисторът работят паралелно.','Сравнете Iз с тока през резистора при пълна компенсация.'][j];
+render();if(j===11){clearInterval(demoTimer);demoTimer=0;$('demo').textContent='↻ Повтори'}}
+$('demo').onclick=()=>{if(demoTimer){endDemo();return}if(paused)$('pause').click();step=0;$('demo').textContent='■ Край';$('explain').hidden=false;demoStep();demoTimer=setInterval(demoStep,5500)};
+document.addEventListener('click',e=>{if(e.target.closest('button,select,input')&&!['pause','demo','home','plus','minus','topview'].includes(e.target.id))endDemo()},true);
+document.addEventListener('input',endDemo,true);
+</script></body></html>
